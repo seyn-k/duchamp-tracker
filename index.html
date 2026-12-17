@@ -4,10 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Duchamp update tracker</title>
-<meta name="claude:search" content="An update tracker for the POCO X6 Pro 5G and Redmi K70E (codename duchamp) that lists HyperOS internal test builds detected on Xiaomi's servers and public releases per region. A black, gothic-styled status board shows each region's current release, latest internal build and a timeline of recent builds, above a searchable build log and a table of official ROM downloads. A help chat answers questions about ROM links, update status, changelogs and flashing. Also called a firmware tracker, OTA tracker or HyperOS beta tracker.">
+<meta name="claude:search" content="An update tracker for the POCO X6 Pro 5G and Redmi K70E (codename duchamp) that lists HyperOS internal test builds detected on Xiaomi's servers and public releases per region. A black, gothic-styled status board shows each region's current release, latest internal build and a timeline of recent builds, above a searchable build log and a table of official ROM downloads. A help chat answers questions about ROM links, update status, changelogs and flashing, and a checker tells visitors whether their phone's version is the newest for its region, with security patch levels per region. Installable as an app, with an RSS feed of new builds. Also called a firmware tracker, OTA tracker or HyperOS beta tracker.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=UnifrakturCook:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#070607">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="alternate" type="application/rss+xml" title="duchamp builds" href="feed.xml">
 <style>
 /* All-black gothic theme in every viewer theme: near-black ground, bone text, one blood-red accent. */
 :root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#070607;--panel:#0e0c0d;--ink:#e9e3da;--mute:#8d857d;--rule:#262022;--line:#3a3134;--int:#cfc6bb;--rel:#c1121f}
@@ -84,6 +89,26 @@ details pre{white-space:pre-wrap;margin:6px 0 0;font:13px/1.45 ui-monospace,Cons
 footer{border-top:1px solid var(--rule);font-size:14px;color:var(--mute)}
 footer p{max-width:80ch}
 #err{display:none;background:var(--rel);color:#fff;padding:12px 16px;border-radius:8px;margin-top:18px}
+/* up-to-date checker, saved region, patch level, install */
+.checkin{background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:clamp(16px,2.4vw,28px)}
+#checkForm{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 10px}
+#myVer{flex:1 1 260px;font:600 16px ui-monospace,Consolas,monospace;min-height:48px;padding:0 14px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);text-transform:uppercase}
+#myVer::placeholder{color:#5d5650;text-transform:none}
+#checkForm button,#installBtn{min-height:48px;padding:0 22px;border:0;border-radius:6px;background:var(--rel);color:#fff;font:600 16px Inter,sans-serif;cursor:pointer}
+.myreg{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:14px;color:var(--mute)}
+.myreg select{min-height:40px}
+#checkOut .res{margin-top:16px;padding:14px 16px;border:1px solid var(--rule);border-left:3px solid var(--rel);border-radius:4px;background:#120e10;font-size:15px}
+#checkOut .res.ok{border-left-color:var(--int)}
+#checkOut .res div+div{margin-top:6px}
+#checkOut a{color:#ff6b74}
+#checkOut code{font-size:13px;background:#000;padding:1px 4px;border-radius:3px}
+#checkOut .res > div:first-child b{font:700 22px/1.15 "Cormorant Garamond",Georgia,serif}
+.row.mine{background:linear-gradient(90deg,rgba(193,18,31,.10),transparent 70%)}
+.you{display:inline-block;margin-left:8px;font:600 12px Inter,sans-serif;color:var(--rel);vertical-align:3px}
+.cell .patch{display:block;font-size:12.5px;color:var(--mute)}
+.cell .patch.old{color:#ff6b74}
+#installBtn{min-height:36px;padding:0 14px;font-size:14px;background:transparent;border:1px solid var(--rel);color:var(--ink)}
+
 /* help chat */
 #chatBtn{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:20;min-height:52px;padding:0 22px;border:1px solid #e03a45;border-radius:26px;background:var(--rel);color:#fff;font:600 16px Inter,sans-serif;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.6)}
 #chatBtn[aria-expanded=true]{display:none}
@@ -178,13 +203,26 @@ footer{padding-bottom:96px}
 
 <header id="top" class="band">
  <div class="wrap">
-  <div class="dev"><b>duchamp</b><span>POCO X6 Pro 5G · Redmi K70E</span><span id="fresh">Loading build data…</span></div>
+  <div class="dev"><b>duchamp</b><span>POCO X6 Pro 5G · Redmi K70E</span><span id="fresh">Loading build data…</span><button type="button" id="installBtn" hidden>Install app</button></div>
   <h1 id="headline">HyperOS builds for duchamp</h1>
   <p class="lede" id="lede">Internal test builds detected on Xiaomi's update server, and public releases, for every duchamp region.</p>
   <div class="figs" id="figs"></div>
   <div id="err" role="alert"></div>
  </div>
 </header>
+
+<section id="check" class="band">
+ <div class="wrap checkin">
+  <h2>Is my phone up to date?</h2>
+  <p class="note">On your phone open Settings › About phone and copy the HyperOS version, for example <code>OS3.0.10.0.WNLMIXM</code>.</p>
+  <form id="checkForm">
+   <input id="myVer" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Paste your HyperOS version" aria-label="Your HyperOS version">
+   <button type="submit">Check</button>
+  </form>
+  <div class="myreg"><label for="myRegion">My region</label><select id="myRegion"><option value="">Not set</option></select><span>Saved on this device. It pins your region on the board and answers in the chat.</span></div>
+  <div id="checkOut" aria-live="polite"></div>
+ </div>
+</section>
 
 <section id="board" class="band">
  <div class="wrap boardin">
@@ -247,6 +285,7 @@ footer{padding-bottom:96px}
  <div class="wrap">
   <p><strong>Sources.</strong> Internal and release posts: <a href="https://t.me/miui_download">HyperOS Updates Download by XiaomiTime</a> (public Telegram channel, tags <code>#internal</code> and <code>#release</code>). Official ROM files: <a href="https://github.com/XiaomiFirmwareUpdater/miui-updates-tracker">XiaomiFirmwareUpdater miui-updates-tracker</a>. Each log row links to its source post.</p>
   <p><strong>What “internal” means.</strong> An internal build was seen on Xiaomi's update server during testing. It cannot be downloaded, and Xiaomi may change, delay or drop it before any public release. Builds ending in <code>.PRE</code> are daily test builds; the six digits after <code>OS4.0.</code> are the build date (YYMMDD).</p>
+  <p><strong>Alerts.</strong> Follow new builds with the <a href="feed.xml">RSS feed</a> in any feed reader.</p>
   <p>Not affiliated with Xiaomi or POCO. Refresh the data with <code>node scripts/update.mjs</code>.</p>
  </div>
 </footer>
@@ -272,6 +311,28 @@ const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and 
 // Fewer rows per page on phones, where each build is a taller card.
 const PAGE = matchMedia('(max-width:600px)').matches ? 20 : 50;
 let builds = [], officialNow = [], state = { t: 'all', shown: PAGE };
+
+// The viewer's region and last checked version, kept only in this browser.
+const store = {
+  get: k => { try { return localStorage.getItem('duchamp.' + k) || ''; } catch { return ''; } },
+  set: (k, v) => { try { v ? localStorage.setItem('duchamp.' + k, v) : localStorage.removeItem('duchamp.' + k); } catch {} },
+};
+const myRegion = () => store.get('region');
+
+// Security patch month from release changelogs ("Updated the security patch to August 2026").
+const MONTH_NAMES = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+function patchOf(region) {
+  const rels = builds.filter(b => b.region === region && b.type === 'release');
+  for (let i = 0; i < rels.length; i++) {
+    const m = (rels[i].changelog || '').match(/security patch to (January|February|March|April|May|June|July|August|September|October|November|December) (\d{4})/i);
+    if (!m) continue;
+    const mon = MONTH_NAMES.findIndex(n => n.toLowerCase() === m[1].toLowerCase()), y = +m[2];
+    const t = today(), age = (t.getFullYear() * 12 + t.getMonth()) - (y * 12 + mon);
+    // Found in the newest release: exact. Found only in an older one: the newest has this patch or newer.
+    return { label: `${MONTHS[mon]} ${y}`, exact: i === 0, age, version: rels[i].version };
+  }
+  return null;
+}
 
 // Official ROMs from XiaomiFirmwareUpdater as release records, so a release the
 // Telegram channel never posted still counts.
@@ -332,16 +393,24 @@ function renderBoard(sum) {
   const DAYS = 180, end = today(), start = new Date(end - DAYS * 864e5);
   const pos = s => ((day(s) - start) / (end - start)) * 100;
   $('span').textContent = `${fmt(start.getFullYear() + '-' + (start.getMonth() + 1) + '-' + start.getDate())} to today`;
-  const cell = (b, label) => b
-    ? `<div class="cell" data-l="${label}"><b class="${+osOf(b.version) >= 4 ? 'os4' : ''}">${ver(b.version)}</b><span>${esc(fmt(b.date))} · ${esc(ago(b.date))}</span></div>`
+  const cell = (b, label, extra = '') => b
+    ? `<div class="cell" data-l="${label}"><b class="${+osOf(b.version) >= 4 ? 'os4' : ''}">${ver(b.version)}</b><span>${esc(fmt(b.date))} · ${esc(ago(b.date))}</span>${extra}</div>`
     : `<div class="cell" data-l="${label}"><span>None tracked</span></div>`;
+  const patchLine = r => {
+    const p = patchOf(r);
+    if (!p) return '';
+    const old = p.exact && p.age > 3;
+    return `<span class="patch${old ? ' old' : ''}">Security patch ${esc(p.label)}${p.exact ? '' : ' or newer'}${old ? ` · ${p.age} months old` : ''}</span>`;
+  };
+  const mine = myRegion();
+  sum = [...sum].sort((a, b) => (b.r === mine) - (a.r === mine));
   $('rows').innerHTML = sum.map(s => {
     const recent = s.mine.filter(b => day(b.date) >= start);
     const nInt = recent.filter(b => b.type === 'internal').length, nRel = recent.filter(b => b.type === 'release').length;
     const dots = s.mine.filter(b => day(b.date) >= start && (b.type === 'internal' || b.type === 'release'))
       .sort((a, b) => (a.type === 'release') - (b.type === 'release'))
       .map(b => `<span class="d ${b.type === 'release' ? 'r' : ''}" style="left:${pos(b.date).toFixed(2)}%" title="${esc(b.version)} · ${esc(fmt(b.date))}"></span>`).join('');
-    return `<div class="row"><span class="rg">${esc(s.r)}</span>${cell(s.rel, 'Release')}${cell(s.int, 'Internal')}<div class="lane" aria-label="${esc(s.r)} builds in the last ${DAYS} days">${dots}</div><p class="sum">Last ${DAYS} days: <b>${nInt}</b> internal · <b>${nRel}</b> release${nRel === 1 ? '' : 's'}</p></div>`;
+    return `<div class="row${s.r === mine ? ' mine' : ''}"><span class="rg">${esc(s.r)}${s.r === mine ? '<span class="you">Your region</span>' : ''}</span>${cell(s.rel, 'Release', patchLine(s.r))}${cell(s.int, 'Internal')}<div class="lane" aria-label="${esc(s.r)} builds in the last ${DAYS} days">${dots}</div><p class="sum">Last ${DAYS} days: <b>${nInt}</b> internal · <b>${nRel}</b> release${nRel === 1 ? '' : 's'}</p></div>`;
   }).join('');
   const ticks = [];
   for (let d = new Date(start.getFullYear(), start.getMonth() + 1, 1); d <= end; d.setMonth(d.getMonth() + 1)) {
@@ -431,8 +500,14 @@ async function start() {
     [$('fRegion').value, $('fOs').value] = keep;
     if ($('fRegion').selectedIndex < 0) $('fRegion').value = '';
     if ($('fOs').selectedIndex < 0) $('fOs').value = '';
+    const regs = regionsKnown();
+    $('myRegion').innerHTML = '<option value="">Not set</option>' + regs.map(r => `<option value="${esc(r)}">${esc(r)}</option>`).join('');
+    $('myRegion').value = regs.includes(myRegion()) ? myRegion() : '';
+    // First load only: start the build log on the saved region.
+    if (!live && myRegion() && regs.includes(myRegion()) && !$('fRegion').value) $('fRegion').value = myRegion();
     renderLog();
     renderOfficial(official, live);
+    if (store.get('version')) { $('myVer').value = store.get('version'); showCheck(store.get('version'), false); }
   };
   const stored = data.official || [];
   render(stored, false);
@@ -472,7 +547,7 @@ const findRegion = q => {
 };
 const findMethod = q => /\b(recovery|ota|zip)\b/.test(q) ? 'Recovery' : /\b(fastboot|tgz|mi ?flash|flash ?tool)\b/.test(q) ? 'Fastboot' : null;
 const regionChips = prefix => regionsKnown().map(r => `${prefix} ${r}`);
-const START_CHIPS = ['Global ROM download', 'Is HyperOS 4 out?', 'What is an internal build?', 'How do I flash a ROM?', 'Which region is my phone?'];
+const START_CHIPS = ['Is my phone up to date?', 'Global ROM download', 'Is HyperOS 4 out?', 'What is an internal build?', 'How do I flash a ROM?', 'Which region is my phone?'];
 let chatCtx = { pending: null };
 
 // A reply is a list of lines; a line is a list of pieces: text, {href, label} or {code}.
@@ -599,16 +674,20 @@ const REGION_HELP = () => [
 
 function answer(raw) {
   const q = raw.toLowerCase().trim();
-  const region = findRegion(q), method = findMethod(q);
+  const said = findRegion(q), method = findMethod(q);
+  const region = said || null, saved = myRegion();
   const v = raw.match(/\bOS\d[\w.]*?\.[A-Z]NL[A-Z]{2}XM(?:\.PRE)?\b/i);
   let intent =
-    v ? 'version'
+    v && /up.?to.?date|latest|newest|updat|behind|check/.test(q) ? 'check'
+    : v ? 'version'
     : /^(hi|hello|hey|help|menu|start|yo)\b|what can you|how does this work/.test(q) ? 'hello'
     : /\b(thank|thanks|thx|ty)\b/.test(q) ? 'thanks'
     : /\b(md5|checksum|hash|verify|corrupt)/.test(q) ? 'md5'
     : /\b(flash|install|sideload|how to update|how do i update|unlock|bootloader|mi ?flash)\b/.test(q) ? 'flash'
     : /\b(downgrade|rollback|roll back|older version)\b/.test(q) ? 'downgrade'
     : /\b(which region|my region|region code|what region|suffix)\b/.test(q) ? 'region'
+    : /\b(security|patch)\b/.test(q) ? 'patch'
+    : /\b(up.?to.?date|am i (on|up)|my version|my phone)\b/.test(q) ? 'check'
     : /\b(changelog|what'?s new|changes|features)\b/.test(q) ? 'changelog'
     : /\b(internal|beta|\.pre|test build|testing)\b/.test(q) ? 'internal'
     : /\b(rom|download|link|firmware|file|zip|tgz|recovery|fastboot)\b/.test(q) ? 'rom'
@@ -620,6 +699,13 @@ function answer(raw) {
   chatCtx.pending = null;
   switch (intent) {
     case 'version': return { lines: versionReply(v[0]) };
+    case 'check':
+      if (!v) return { lines: [L('Paste your HyperOS version from Settings › About phone, for example ', { code: 'OS3.0.10.0.WNLMIXM' }, ', and ask "is it up to date?". You can also use the "Is my phone up to date?" box at the top.')] };
+      return { lines: checkLines(v[0]).lines };
+    case 'patch': {
+      const rs = region ? [region] : saved ? [saved] : regionsKnown();
+      return { lines: rs.map(r => { const p = patchOf(r); return L({ b: r + ': ' }, p ? `security patch ${p.label}${p.exact ? '' : ' or newer'}` : 'no patch month stated in tracked changelogs'); }) };
+    }
     case 'hello': return { lines: [L('I answer from this tracker\'s data. Ask for a ROM link, update status, a version number, a changelog, or how to flash.')], chips: START_CHIPS };
     case 'thanks': return { lines: [L('You\'re welcome.')] };
     case 'md5': return { lines: MD5() };
@@ -627,13 +713,15 @@ function answer(raw) {
     case 'downgrade': return { lines: [L('Avoid downgrading. Xiaomi\'s anti-rollback protection can brick a phone flashed with an older build, and a Recovery ROM usually refuses older versions.'), L('Wait for a newer release instead.')] };
     case 'region': return { lines: REGION_HELP() };
     case 'changelog':
+      if (!region && saved) return { lines: changelogReply(saved) };
       if (!region) { chatCtx.pending = 'changelog'; return { lines: [L('Which region?')], chips: regionsKnown() }; }
       return { lines: changelogReply(region) };
     case 'internal': return { lines: internalReply(region) };
     case 'rom':
+      if (!region && saved) return { lines: [L(`For your saved region, ${saved}:`), ...romReply(saved, method)], chips: ['How do I flash a ROM?', 'How do I check the MD5?'] };
       if (!region) { chatCtx.pending = 'rom'; return { lines: [L('Which region is your phone? Pick one, or ask "Which region is my phone?".')], chips: regionsKnown() }; }
       return { lines: romReply(region, method), chips: ['How do I flash a ROM?', 'How do I check the MD5?'] };
-    case 'status': return { lines: statusReply(region) };
+    case 'status': return { lines: statusReply(region || (said === null && /\bmy\b/.test(q) ? saved : null)) };
     case 'device': return { lines: [L('duchamp is the codename of the POCO X6 Pro 5G and the Redmi K70E (China). They share the same HyperOS builds, split by region.')] };
     default: return { lines: [L('I don\'t know that one. I can help with ROM links, update status, internal builds, version numbers, changelogs, flashing and MD5 checks.')], chips: START_CHIPS };
   }
@@ -680,6 +768,84 @@ function openChat(open) {
     if (!$('chatLog').childElementCount) say('bot', { lines: [L('Ask me about duchamp updates. I answer from this site\'s data.')], chips: START_CHIPS });
     $('chatIn').focus();
   } else $('chatBtn').focus();
+}
+
+/* ---------- Is my phone up to date? ---------- */
+const VKEY = v => (v.match(/^OS(\d+)\.(\d+)\.(\d+)\.(\d+)/i) || []).slice(1).map(Number);
+const cmpKey = (a, b) => { for (let i = 0; i < 4; i++) if ((a[i] || 0) !== (b[i] || 0)) return (a[i] || 0) - (b[i] || 0); return 0; };
+
+function checkLines(raw) {
+  const v = raw.trim().toUpperCase();
+  if (/^V\d/.test(v) || /^MIUI/.test(v)) return { ok: false, lines: [L('That is a MIUI version. This tracker follows HyperOS builds (versions starting with OS).')] };
+  const m = v.match(/^OS(\d+)\.(\d+)\.(\d+)\.(\d+)\.([A-Z])([A-Z]{2})([A-Z]{2})XM(?:\.([A-Z]+))?$/);
+  if (!m) return { ok: false, lines: [L('That does not look like a HyperOS version. Copy it exactly from Settings › About phone, for example ', { code: 'OS3.0.10.0.WNLMIXM' }, '.')] };
+  if (m[6] !== 'NL') return { ok: false, lines: [L({ code: v }, ` is for another device (device code ${m[6]}). duchamp versions contain NL, for example `, { code: 'OS3.0.10.0.WNLMIXM' }, '.')] };
+  const region = SUFFIX[m[7]];
+  if (!region) return { ok: false, lines: [L(`Unknown region code ${m[7]}.`)] };
+  const rels = builds.filter(b => b.region === region && b.type === 'release');
+  const latest = rels[0];
+  const lines = [];
+  if (!latest) return { region, ok: false, lines: [L(`No ${region} releases are tracked yet.`)] };
+  const mine = builds.find(b => b.region === region && b.version.toUpperCase() === v);
+  const isInternal = !!m[8] || (mine && mine.type === 'internal' && !rels.some(r => r.version.toUpperCase() === v));
+  // Order by first-seen date when the version is tracked; otherwise by version number.
+  const newer = mine
+    ? rels.filter(r => r.date > mine.date && r.version.toUpperCase() !== v)
+    : rels.filter(r => cmpKey(VKEY(r.version), VKEY(v)) > 0);
+  if (isInternal) lines.push(L('You are on an internal test build. Internal builds are not meant for normal users.'));
+  if (!newer.length) {
+    lines.unshift(L({ b: 'Up to date.' }));
+    lines.push(L(`Newest ${region} release: `, { b: latest.version }, ` (${fmt(latest.date)}).`));
+  } else {
+    lines.unshift(L({ b: 'Update available.' }));
+    lines.push(L(`Newest ${region} release: `, { b: latest.version }, ` · Android ${latest.android} · ${fmt(latest.date)}. You are ${newer.length} release${newer.length === 1 ? '' : 's'} behind.`));
+    if (+osOf(latest.version) > +m[1]) lines.push(L(`It is a HyperOS ${osOf(latest.version)} update.`));
+    lines.push(L('Check Settings › About phone for the OTA first: Xiaomi rolls updates out in stages.'));
+    const off = officialNow.filter(o => o.region === region && o.version === latest.version);
+    const page = latest.roms.find(r => !r.src);
+    const links = [];
+    for (const o of off) links.push({ href: o.link, label: `Download ${o.method} ROM` }, o.size ? ` (${o.size})` : '', ' · ');
+    if (page) links.push({ href: page.link, label: `${page.method || ''} ROM page`.trim() }, ' · ');
+    const post = latest.posts.find(x => !x.src);
+    if (post) links.push({ href: post.url, label: 'Telegram post' }, ' · ');
+    // Drop only the trailing separator.
+    if (links.length) { links.pop(); lines.push(links); }
+  }
+  if (!mine) lines.push(L(`Your version is not in the tracked history, so it was compared by version number.`));
+  const next = builds.find(b => b.region === region && b.type === 'internal' && +osOf(b.version) > Math.max(+m[1], +osOf(latest.version)));
+  if (next) lines.push(L(`HyperOS ${osOf(next.version)} is in internal testing for ${region}: newest `, { code: next.version }, ` (${fmt(next.date)}). No release date is promised.`));
+  const p = patchOf(region);
+  if (p) lines.push(L(`${region} security patch: ${p.label}${p.exact ? '' : ' or newer'}.`));
+  return { region, ok: !newer.length, lines };
+}
+
+function showCheck(raw, save) {
+  const r = checkLines(raw);
+  const box = document.createElement('div');
+  box.className = 'res' + (r.ok ? ' ok' : '');
+  for (const line of r.lines) box.append(chatLine(line));
+  $('checkOut').replaceChildren(box);
+  if (save && r.region) {
+    store.set('version', raw.trim().toUpperCase());
+    if (r.region !== myRegion()) { store.set('region', r.region); $('myRegion').value = r.region; renderBoard(summary()); }
+  }
+}
+
+$('checkForm').addEventListener('submit', e => { e.preventDefault(); if ($('myVer').value.trim() && builds.length) showCheck($('myVer').value, true); });
+$('myRegion').addEventListener('change', () => { store.set('region', $('myRegion').value); renderBoard(summary()); });
+
+/* ---------- Installable app ---------- */
+let installEvt = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; $('installBtn').hidden = false; });
+addEventListener('appinstalled', () => { installEvt = null; $('installBtn').hidden = true; });
+$('installBtn').addEventListener('click', async () => {
+  if (!installEvt) return;
+  installEvt.prompt();
+  try { await installEvt.userChoice; } catch {}
+  installEvt = null; $('installBtn').hidden = true;
+});
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
 }
 
 $('chatBtn').addEventListener('click', () => openChat($('chat').hidden));

@@ -31,7 +31,9 @@ jobs:
       - name: Collect builds
         # Skip collection on plain code pushes; still deploy them.
         if: github.event_name != 'push'
-        run: node scripts/update.mjs
+        run: |
+          cp data/builds.json "$RUNNER_TEMP/previous.json"
+          node scripts/update.mjs
 
       - name: Commit data if builds changed
         if: github.event_name != 'push'
@@ -49,11 +51,21 @@ jobs:
             git push
           fi
 
+      - name: Telegram alerts for new builds
+        # Does nothing until the TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID secrets exist.
+        if: github.event_name != 'push'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: node scripts/notify.mjs "$RUNNER_TEMP/previous.json" data/builds.json
+
       - name: Prepare site
         run: |
           mkdir -p _site/data
-          cp index.html _site/
+          cp index.html sw.js manifest.webmanifest _site/
+          cp -r icons _site/
           cp data/builds.json _site/data/
+          node scripts/feed.mjs data/builds.json _site/feed.xml
 
       - uses: actions/configure-pages@v6
 

@@ -6,6 +6,25 @@ Tracks HyperOS builds for **duchamp** (POCO X6 Pro 5G / Redmi K70E): internal te
 
 The [Update data and deploy](.github/workflows/update.yml) workflow runs every 3 hours. It collects new builds, commits `data/builds.json` only when a build was added or changed, and redeploys the site to GitHub Pages. Start it by hand from the Actions tab with "Run workflow". GitHub pauses scheduled workflows after 60 days without repository activity; if that happens, re-enable it in the Actions tab.
 
+## Features
+
+- **Is my phone up to date?** Paste the HyperOS version from Settings › About phone. The page reads the region from the version suffix and compares it with that region's newest release. It links the ROM, says how many releases behind you are, and flags HyperOS internal testing for your region.
+- **My region** is saved in the browser (localStorage, nothing leaves the device). It pins that region to the top of the board, starts the build log on it, and lets the chat answer "I need rom" without asking.
+- **Security patch level** per region, read from release changelogs ("Updated the security patch to August 2026"). Red when the newest release's patch is more than 3 months old. "or newer" means the newest release's changelog does not state the patch, so an older release's month is shown.
+- **Ask** help chat: rule-based, answers from the page's own data (ROM links, update status, version checks, changelogs, flashing steps, MD5 checks, region codes, patch levels). No AI service.
+- **Installable app (PWA).** On Android Chrome use "Install app" in the header or the browser menu's "Add to Home screen". `sw.js` caches the page, data and fonts, network first, so the installed app opens offline with the last data it saw.
+- **Alerts.** Every deploy writes `feed.xml`, an RSS feed of the newest 60 builds, for any feed reader. Optional Telegram alerts: see below.
+
+## Telegram alerts (optional)
+
+The workflow posts each new build to a Telegram chat or channel once two repository secrets exist. Until then the step logs "Telegram alerts off" and does nothing.
+
+1. In Telegram, message @BotFather, send `/newbot`, and copy the bot token it gives you.
+2. Create a channel, add the bot as an administrator with permission to post, and note the channel's public name, for example `@duchamp_builds`.
+3. In the GitHub repo open Settings › Secrets and variables › Actions and add `TELEGRAM_BOT_TOKEN` (the token) and `TELEGRAM_CHAT_ID` (for example `@duchamp_builds`).
+
+At most 10 messages go out per run. Test the detection locally without sending anything: `DRY_RUN=1 node scripts/notify.mjs old.json data/builds.json`.
+
 ## Data sources
 
 | Data | Source | How |
@@ -41,7 +60,10 @@ Then open http://127.0.0.1:8765/.
 
 ## Files
 
-- `index.html`: the tracker page (no build step, no dependencies besides Google Fonts). It includes the "Ask" help chat: a rule-based assistant that answers from the page's own data (ROM links, update status, version lookups, changelogs, flashing steps, MD5 checks, region codes). It uses no AI service and sends nothing anywhere.
+- `index.html`: the tracker page (no build step, no dependencies besides Google Fonts), with the checker and help chat.
+- `manifest.webmanifest`, `sw.js`, `icons/`: the installable app. `python scripts/make_icons.py` redraws the icons (no dependencies).
+- `scripts/feed.mjs`: writes the RSS feed from `data/builds.json`; the workflow runs it on every deploy.
+- `scripts/notify.mjs`: sends Telegram alerts for builds new since the previous run.
 - `data/builds.json`: generated data
 - `scripts/update.mjs`: data collector
 
