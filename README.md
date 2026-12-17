@@ -2,6 +2,10 @@
 
 Tracks HyperOS builds for **duchamp** (POCO X6 Pro 5G / Redmi K70E): internal test builds detected on Xiaomi's update server, public releases, and the latest official ROM downloads, for every region (Global, EEA, India, Indonesia, Russia, Taiwan, China).
 
+**Live site:** https://seyn-k.github.io/duchamp-tracker/
+
+The [Update data and deploy](.github/workflows/update.yml) workflow runs every 3 hours. It collects new builds, commits `data/builds.json` only when a build was added or changed, and redeploys the site to GitHub Pages. Start it by hand from the Actions tab with "Run workflow". GitHub pauses scheduled workflows after 60 days without repository activity; if that happens, re-enable it in the Actions tab.
+
 ## Data sources
 
 | Data | Source | How |
