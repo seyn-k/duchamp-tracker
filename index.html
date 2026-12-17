@@ -76,15 +76,73 @@ summary{cursor:pointer;color:var(--mute)}
 details pre{white-space:pre-wrap;margin:6px 0 0;font:13px/1.45 ui-monospace,Consolas,monospace}
 .more{margin-top:16px;font:600 15px Inter,sans-serif;min-height:44px;padding:0 20px;border:1px solid var(--ink);border-radius:8px;background:transparent;color:var(--ink);cursor:pointer}
 .count{color:var(--mute);font-size:14px}
+.and{display:none}
 #official{background:var(--panel)}
 .note{color:var(--mute);font-size:14px;max-width:75ch}
 footer{border-top:1px solid var(--rule);font-size:14px;color:var(--mute)}
 footer p{max-width:80ch}
 #err{display:none;background:var(--rel);color:#fff;padding:12px 16px;border-radius:8px;margin-top:18px}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:96px;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:88px;margin-inline-start:-96px;white-space:normal;color:var(--mute);font:400 13px/1.5 Inter,sans-serif}.stack td:empty{display:none}}
+/* phones: compact header, one-line board cells, rows as cards */
+@media(max-width:600px){
+ .band{padding-block:24px}
+ .dev{font-size:14px;gap:4px 12px;margin-bottom:12px}
+ .dev b{font-size:16px}
+ h1{font-size:27px;line-height:1.1}
+ h2{font-size:23px}
+ .lede{font-size:15px;margin-top:10px}
+ .figs{margin-top:18px;gap:0}
+ .figs div{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"l" "v" "s";gap:0;padding:8px 0;border-bottom:1px solid rgba(0,0,0,.18)}
+ .figs span{grid-area:l;font-size:13px}
+ .figs strong{grid-area:v;font-size:19px}
+ .figs small{grid-area:s;font-size:13px}
+ #board{padding-top:0}
+ .boardin{padding:14px 14px 6px;border-radius:8px}
+ .bhead{margin-bottom:6px}
+ .key{font-size:13px;gap:4px 12px}
+ .row{grid-template-columns:minmax(0,1fr);gap:4px;padding:12px 0}
+ .rg{font-size:17px;margin-bottom:2px}
+ .cell{display:grid;grid-template-columns:66px minmax(0,1fr);column-gap:8px;align-items:baseline}
+ .cell::before{content:attr(data-l);display:block;font-size:13px;color:var(--mute)}
+ .cell b,.cell span{grid-column:2}
+ .cell b{font-size:13px}
+ .cell span{font-size:12.5px;line-height:1.35}
+ .lane{height:24px;margin-top:4px}
+ .tools{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:14px 0 10px}
+ .chips{grid-column:1/-1}
+ .chips button{flex:1;padding:0 8px}
+ select{width:100%;padding:0 8px}
+ #fq{grid-column:1/-1}
+ thead{display:none}
+ table,tbody{display:block}
+ td{border:0;padding:0}
+ #tb tr{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;grid-template-areas:"v v v t" "d r r r" "x x x x";gap:2px 0;padding:12px 0;border-bottom:1px solid var(--rule)}
+ #tb td:nth-child(1){grid-area:d;font-size:13px;color:var(--mute)}
+ #tb td:nth-child(2){grid-area:r;font-size:13px;color:var(--mute)}
+ #tb td:nth-child(2)::before{content:"\00a0·\00a0"}
+ .and{display:inline}
+ #tb td:nth-child(3){grid-area:v;font-size:14px}
+ #tb td:nth-child(3) br,#tb td:nth-child(3) .count{display:none}
+ #tb td:nth-child(4){grid-area:t;padding-left:8px}
+ #tb td:nth-child(5){grid-area:x;font-size:14px;margin-top:4px}
+ #tb td[colspan]{grid-column:1/-1}
+ #ob tr{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"g dl" "v dl" "m m" "h h";gap:2px 12px;padding:14px 0;border-bottom:1px solid var(--rule)}
+ #ob td:nth-child(1){grid-area:g;font-weight:600}
+ #ob td:nth-child(1)::after{content:attr(data-m);font-weight:400;color:var(--mute)}
+ #ob td:nth-child(2){grid-area:v;font-size:13px}
+ #ob td:nth-child(2) br,#ob td:nth-child(2) .count{display:none}
+ #ob td:nth-child(3){display:none}
+ #ob td:nth-child(4){grid-area:m;font-size:13px;color:var(--mute)}
+ #ob td:nth-child(4)::after{content:attr(data-s)}
+ #ob td:nth-child(5){display:none}
+ #ob td:nth-child(6){grid-area:h}
+ #ob td:nth-child(6) code{font-size:12px;color:var(--mute)}
+ #ob td:nth-child(6) code::before{content:"MD5 "}
+ #ob td:nth-child(7){grid-area:dl;align-self:center}
+ #ob td:nth-child(7) a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:8px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;font-size:14px}
+ #ob td[colspan]{grid-column:1/-1}
+}
 @media(prefers-reduced-motion:no-preference){.chips button,.more{transition:background .15s}}
 </style>
-<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 
@@ -120,12 +178,12 @@ footer p{max-width:80ch}
     <button type="button" data-t="release" aria-pressed="false">Releases</button>
    </div>
    <select id="fRegion" aria-label="Region"><option value="">All regions</option></select>
-   <select id="fOs" aria-label="HyperOS version"><option value="">All HyperOS versions</option></select>
+   <select id="fOs" aria-label="HyperOS version"><option value="">All versions</option></select>
    <input id="fq" type="search" placeholder="Search version or changelog" aria-label="Search builds">
   </div>
   <p class="count" id="count"></p>
   <div class="scroll">
-   <table class="stack" id="tbl">
+   <table id="tbl">
     <thead><tr><th>Date</th><th>Region</th><th>Version</th><th>Type</th><th>Details</th></tr></thead>
     <tbody id="tb"></tbody>
    </table>
@@ -139,7 +197,7 @@ footer p{max-width:80ch}
   <h2>Official ROM downloads</h2>
   <p class="note" id="offnote">Latest official Recovery and Fastboot ROM per region, from XiaomiFirmwareUpdater. Links go to Xiaomi's CDN. Check the MD5 after download.</p>
   <div class="scroll">
-   <table class="stack">
+   <table>
     <thead><tr><th>Region</th><th>Version</th><th>Type</th><th>Date</th><th>Size</th><th>MD5</th><th>Download</th></tr></thead>
     <tbody id="ob"></tbody>
    </table>
@@ -173,7 +231,9 @@ const rank = r => { const i = ORDER.indexOf(r); return i < 0 ? 99 : i; };
 const ver = v => esc(v).replace(/\./g, '.<wbr>');
 const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
 
-let builds = [], state = { t: 'all', shown: 50 };
+// Fewer rows per page on phones, where each build is a taller card.
+const PAGE = matchMedia('(max-width:600px)').matches ? 20 : 50;
+let builds = [], state = { t: 'all', shown: PAGE };
 
 // Official ROMs from XiaomiFirmwareUpdater as release records, so a release the
 // Telegram channel never posted still counts.
@@ -241,7 +301,7 @@ function renderBoard(sum) {
     const dots = s.mine.filter(b => day(b.date) >= start && (b.type === 'internal' || b.type === 'release'))
       .sort((a, b) => (a.type === 'release') - (b.type === 'release'))
       .map(b => `<span class="d ${b.type === 'release' ? 'r' : ''}" style="left:${pos(b.date).toFixed(2)}%" title="${esc(b.version)} · ${esc(fmt(b.date))}"></span>`).join('');
-    return `<div class="row"><span class="rg">${esc(s.r)}</span>${cell(s.rel, 'Public release')}${cell(s.int, 'Latest internal build')}<div class="lane" aria-label="${esc(s.r)} builds in the last ${DAYS} days">${dots}</div></div>`;
+    return `<div class="row"><span class="rg">${esc(s.r)}</span>${cell(s.rel, 'Release')}${cell(s.int, 'Internal')}<div class="lane" aria-label="${esc(s.r)} builds in the last ${DAYS} days">${dots}</div></div>`;
   }).join('');
   const ticks = [];
   for (let d = new Date(start.getFullYear(), start.getMonth() + 1, 1); d <= end; d.setMonth(d.getMonth() + 1)) {
@@ -265,9 +325,10 @@ function renderLog() {
     ].join(' · ');
     const rom = b.roms.map(r => ` · <a href="${esc(r.link)}">${esc(r.method ? r.method + ' ' : '')}${r.src ? 'ROM download' : 'ROM page'}</a>`).join('');
     const log = b.changelog ? `<details><summary>Changelog</summary><pre>${esc(b.changelog)}</pre></details>` : '';
-    return `<tr><td>${esc(fmt(b.date))}</td><td>${esc(b.region)}</td><td class="v">${ver(b.version)}<br><span class="count">Android ${esc(b.android)}</span></td><td><span class="tag ${esc(b.type)}">${b.type === 'internal' ? 'Internal' : b.type === 'release' ? 'Release' : esc(b.type)}</span></td><td>${posts}${rom}${log}</td></tr>`;
+    return `<tr><td>${esc(fmt(b.date))}</td><td>${esc(b.region)}<span class="and"> · Android ${esc(b.android)}</span></td><td class="v">${ver(b.version)}<br><span class="count">Android ${esc(b.android)}</span></td><td><span class="tag ${esc(b.type)}">${b.type === 'internal' ? 'Internal' : b.type === 'release' ? 'Release' : esc(b.type)}</span></td><td>${posts}${rom}${log}</td></tr>`;
   }).join('') || `<tr><td colspan="5">No builds match these filters.</td></tr>`;
   $('more').hidden = rows.length <= state.shown;
+  $('more').textContent = `Show ${Math.min(PAGE, rows.length - state.shown)} more`;
 }
 
 function renderOfficial(items, live) {
@@ -275,7 +336,7 @@ function renderOfficial(items, live) {
   const newest = new Map();
   for (const o of items) { const k = `${o.region}|${o.method}`; if (!newest.has(k) || o.date > newest.get(k).date) newest.set(k, o); }
   const rows = [...newest.values()].sort((a, b) => rank(a.region) - rank(b.region) || a.method.localeCompare(b.method));
-  $('ob').innerHTML = rows.map(o => `<tr><td>${esc(o.region)}</td><td class="v">${ver(o.version)}<br><span class="count">Android ${esc(String(o.android).replace(/\.0$/, ''))}</span></td><td>${esc(o.method)}</td><td>${esc(fmt(o.date))}</td><td>${esc(o.size)}</td><td><code>${esc(o.md5)}</code></td><td><a href="${esc(o.link)}">Download</a></td></tr>`).join('')
+  $('ob').innerHTML = rows.map(o => `<tr><td data-m=" · ${esc(o.method)}">${esc(o.region)}</td><td class="v">${ver(o.version)}<br><span class="count">Android ${esc(String(o.android).replace(/\.0$/, ''))}</span></td><td>${esc(o.method)}</td><td data-s=" · ${esc(o.size)}">${esc(fmt(o.date))}</td><td>${esc(o.size)}</td><td><code>${esc(o.md5)}</code></td><td><a href="${esc(o.link)}">Download</a></td></tr>`).join('')
     || '<tr><td colspan="7">No official ROM data.</td></tr>';
   if (live) $('offnote').textContent += ' Checked live just now.';
 }
@@ -295,13 +356,13 @@ function parseLatest(yml) {
 
 function bind() {
   for (const b of document.querySelectorAll('.chips button')) b.addEventListener('click', () => {
-    state.t = b.dataset.t; state.shown = 50;
+    state.t = b.dataset.t; state.shown = PAGE;
     for (const o of document.querySelectorAll('.chips button')) o.setAttribute('aria-pressed', String(o === b));
     renderLog();
   });
-  for (const id of ['fRegion', 'fOs']) $(id).addEventListener('change', () => { state.shown = 50; renderLog(); });
-  $('fq').addEventListener('input', () => { state.shown = 50; renderLog(); });
-  $('more').addEventListener('click', () => { state.shown += 50; renderLog(); });
+  for (const id of ['fRegion', 'fOs']) $(id).addEventListener('change', () => { state.shown = PAGE; renderLog(); });
+  $('fq').addEventListener('input', () => { state.shown = PAGE; renderLog(); });
+  $('more').addEventListener('click', () => { state.shown += PAGE; renderLog(); });
 }
 
 async function start() {
@@ -325,7 +386,7 @@ async function start() {
     const keep = [$('fRegion').value, $('fOs').value];
     $('fRegion').innerHTML = '<option value="">All regions</option>' + sum.map(s => `<option value="${esc(s.r)}">${esc(s.r)}</option>`).join('');
     const oss = [...new Set(builds.map(b => osOf(b.version)))].filter(Boolean).sort((a, b) => b - a);
-    $('fOs').innerHTML = '<option value="">All HyperOS versions</option>' + oss.map(o => `<option value="${esc(o)}">HyperOS ${esc(o)}</option>`).join('');
+    $('fOs').innerHTML = '<option value="">All versions</option>' + oss.map(o => `<option value="${esc(o)}">HyperOS ${esc(o)}</option>`).join('');
     [$('fRegion').value, $('fOs').value] = keep;
     if ($('fRegion').selectedIndex < 0) $('fRegion').value = '';
     if ($('fOs').selectedIndex < 0) $('fOs').value = '';
