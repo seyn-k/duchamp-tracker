@@ -41,7 +41,7 @@ Then open http://127.0.0.1:8765/.
 
 ## Files
 
-- `index.html`: the tracker page (no build step, no dependencies besides Google Fonts)
+- `index.html`: the tracker page (no build step, no dependencies besides Google Fonts). It includes the "Ask" help chat: a rule-based assistant that answers from the page's own data (ROM links, update status, version lookups, changelogs, flashing steps, MD5 checks, region codes). It uses no AI service and sends nothing anywhere.
 - `data/builds.json`: generated data
 - `scripts/update.mjs`: data collector
 

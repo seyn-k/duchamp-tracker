@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Duchamp update tracker</title>
-<meta name="claude:search" content="An update tracker for the POCO X6 Pro 5G and Redmi K70E (codename duchamp) that lists HyperOS internal test builds detected on Xiaomi's servers and public releases per region. A black, gothic-styled status board shows each region's current release, latest internal build and a timeline of recent builds, above a searchable build log and a table of official ROM downloads. Also called a firmware tracker, OTA tracker or HyperOS beta tracker.">
+<meta name="claude:search" content="An update tracker for the POCO X6 Pro 5G and Redmi K70E (codename duchamp) that lists HyperOS internal test builds detected on Xiaomi's servers and public releases per region. A black, gothic-styled status board shows each region's current release, latest internal build and a timeline of recent builds, above a searchable build log and a table of official ROM downloads. A help chat answers questions about ROM links, update status, changelogs and flashing. Also called a firmware tracker, OTA tracker or HyperOS beta tracker.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=UnifrakturCook:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -84,6 +84,32 @@ details pre{white-space:pre-wrap;margin:6px 0 0;font:13px/1.45 ui-monospace,Cons
 footer{border-top:1px solid var(--rule);font-size:14px;color:var(--mute)}
 footer p{max-width:80ch}
 #err{display:none;background:var(--rel);color:#fff;padding:12px 16px;border-radius:8px;margin-top:18px}
+/* help chat */
+#chatBtn{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:20;min-height:52px;padding:0 22px;border:1px solid #e03a45;border-radius:26px;background:var(--rel);color:#fff;font:600 16px Inter,sans-serif;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.6)}
+#chatBtn[aria-expanded=true]{display:none}
+#chat{position:fixed;right:16px;bottom:16px;z-index:21;width:min(400px,calc(100vw - 32px));height:min(600px,calc(100dvh - 32px));display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:0 12px 48px rgba(0,0,0,.75)}
+#chat[hidden]{display:none}
+#chat header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 12px 12px 16px;border-bottom:1px solid var(--rule)}
+#chat header strong{display:block;font:700 22px/1.1 "Cormorant Garamond",Georgia,serif}
+#chat header small{color:var(--mute);font-size:13px}
+#chatX{width:44px;height:44px;border:0;border-radius:6px;background:transparent;color:var(--ink);font-size:18px;cursor:pointer}
+#chatLog{flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
+.msg{max-width:92%;padding:10px 12px;border-radius:8px;font-size:14.5px;line-height:1.5;overflow-wrap:anywhere}
+.msg div+div{margin-top:6px}
+.msg.bot{background:#161214;border:1px solid var(--rule);align-self:flex-start}
+.msg.me{background:#3b0a10;border:1px solid #5a1018;align-self:flex-end}
+.msg a{color:#ff6b74}
+.msg code{font-size:12.5px;background:#000;padding:1px 4px;border-radius:3px}
+.msg pre{white-space:pre-wrap;margin:4px 0 0;font:12.5px/1.45 ui-monospace,Consolas,monospace;color:var(--mute)}
+#chatChips{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 10px}
+#chatChips:empty{display:none}
+#chatChips button{min-height:36px;padding:0 12px;border:1px solid var(--line);border-radius:18px;background:transparent;color:var(--ink);font:500 13.5px Inter,sans-serif;cursor:pointer}
+#chatChips button:hover{border-color:var(--rel)}
+#chatForm{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--rule)}
+#chatIn{flex:1;font:16px Inter,sans-serif;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+#chatForm button{min-height:44px;padding:0 16px;border:0;border-radius:6px;background:var(--rel);color:#fff;font:600 15px Inter,sans-serif;cursor:pointer}
+footer{padding-bottom:96px}
+
 /* phones: compact header, one-line board cells, rows as cards */
 @media(max-width:600px){
  .band{padding-block:24px}
@@ -143,6 +169,7 @@ footer p{max-width:80ch}
  #ob td:nth-child(7){grid-area:dl;align-self:center}
  #ob td:nth-child(7) a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:6px;background:var(--rel);color:#fff;text-decoration:none;font-weight:600;font-size:14px}
  #ob td[colspan]{grid-column:1/-1}
+ #chat{right:0;left:0;bottom:0;width:100%;height:min(88dvh,640px);border-radius:12px 12px 0 0;border-bottom:0;padding-bottom:env(safe-area-inset-bottom,0px)}
 }
 @media(prefers-reduced-motion:no-preference){.chips button,.more{transition:background .15s}}
 </style>
@@ -208,6 +235,14 @@ footer p{max-width:80ch}
  </div>
 </section>
 
+<button type="button" id="chatBtn" aria-expanded="false" aria-controls="chat">Ask</button>
+<section id="chat" role="dialog" aria-label="Help chat" hidden>
+ <header><div><strong>Ask the tracker</strong><small>Answers from this site's data, not AI</small></div><button type="button" id="chatX" aria-label="Close chat">✕</button></header>
+ <div id="chatLog" aria-live="polite"></div>
+ <div id="chatChips"></div>
+ <form id="chatForm"><input id="chatIn" type="text" autocomplete="off" placeholder="Ask about ROMs, updates, flashing…" aria-label="Your question"><button type="submit">Send</button></form>
+</section>
+
 <footer class="band">
  <div class="wrap">
   <p><strong>Sources.</strong> Internal and release posts: <a href="https://t.me/miui_download">HyperOS Updates Download by XiaomiTime</a> (public Telegram channel, tags <code>#internal</code> and <code>#release</code>). Official ROM files: <a href="https://github.com/XiaomiFirmwareUpdater/miui-updates-tracker">XiaomiFirmwareUpdater miui-updates-tracker</a>. Each log row links to its source post.</p>
@@ -236,7 +271,7 @@ const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and 
 
 // Fewer rows per page on phones, where each build is a taller card.
 const PAGE = matchMedia('(max-width:600px)').matches ? 20 : 50;
-let builds = [], state = { t: 'all', shown: PAGE };
+let builds = [], officialNow = [], state = { t: 'all', shown: PAGE };
 
 // Official ROMs from XiaomiFirmwareUpdater as release records, so a release the
 // Telegram channel never posted still counts.
@@ -384,6 +419,7 @@ async function start() {
     return;
   }
   const render = (official, live) => {
+    officialNow = official;
     builds = group([...(data.telegram || []), ...official.map(fromOfficial)]);
     const sum = summary();
     renderTop(sum, data.generatedAt);
@@ -413,6 +449,243 @@ async function start() {
     }
   } catch {}
 }
+
+/* ---------- Help chat ----------
+   Rule-based: answers come only from this page's data (builds, officialNow) and fixed help text.
+   No AI and nothing leaves the browser. */
+const REGION_WORDS = [
+  ['Global', /\b(global|mixm|international|worldwide)\b/],
+  ['EEA', /\b(eea|eu|euxm|europe|european)\b/],
+  ['India', /\b(india|indian|inxm)\b/],
+  ['Indonesia', /\b(indonesia|indonesian|idxm)\b/],
+  ['Russia', /\b(russia|russian|ru|ruxm)\b/],
+  ['Taiwan', /\b(taiwan|tw|twxm)\b/],
+  ['China', /\b(china|chinese|cn|cnxm)\b/],
+];
+const SUFFIX = { MI: 'Global', EU: 'EEA', IN: 'India', ID: 'Indonesia', RU: 'Russia', TW: 'Taiwan', CN: 'China', JP: 'Japan', TR: 'Turkey' };
+const regionsKnown = () => [...new Set([...builds.map(b => b.region), ...officialNow.map(o => o.region)])].sort((a, b) => rank(a) - rank(b));
+const findRegion = q => {
+  const v = q.match(/\.[a-z]nl([a-z]{2})xm/i);
+  if (v && SUFFIX[v[1].toUpperCase()]) return SUFFIX[v[1].toUpperCase()];
+  const hit = REGION_WORDS.find(([, re]) => re.test(q));
+  return hit ? hit[0] : null;
+};
+const findMethod = q => /\b(recovery|ota|zip)\b/.test(q) ? 'Recovery' : /\b(fastboot|tgz|mi ?flash|flash ?tool)\b/.test(q) ? 'Fastboot' : null;
+const regionChips = prefix => regionsKnown().map(r => `${prefix} ${r}`);
+const START_CHIPS = ['Global ROM download', 'Is HyperOS 4 out?', 'What is an internal build?', 'How do I flash a ROM?', 'Which region is my phone?'];
+let chatCtx = { pending: null };
+
+// A reply is a list of lines; a line is a list of pieces: text, {href, label} or {code}.
+const L = (...p) => p;
+
+function newestOfficial(region, method) {
+  const m = new Map();
+  for (const o of officialNow) if (o.region === region && (!method || o.method === method)) {
+    if (!m.has(o.method) || o.date > m.get(o.method).date) m.set(o.method, o);
+  }
+  return [...m.values()].sort((a, b) => a.method.localeCompare(b.method));
+}
+
+function romReply(region, method) {
+  const offs = newestOfficial(region, method);
+  const rel = builds.find(b => b.region === region && b.type === 'release');
+  const lines = [];
+  if (offs.length) {
+    lines.push(L(`Official ${region} ROM${offs.length > 1 ? 's' : ''} (direct from Xiaomi's servers):`));
+    for (const o of offs) {
+      lines.push(L({ b: `${o.method}: ${o.version}` }, ` · Android ${String(o.android).replace(/\.0$/, '')} · ${o.size} · ${fmt(o.date)}`));
+      lines.push(L({ href: o.link, label: `Download ${o.method} ROM` }, ' · MD5 ', { code: o.md5 }));
+    }
+  }
+  // A release posted on Telegram can be newer than the last file XiaomiFirmwareUpdater picked up.
+  if (rel && (!offs.length || offs.every(o => o.version !== rel.version && rel.date > o.date))) {
+    const page = rel.roms.find(r => !r.src);
+    lines.push(L(`Newer release seen: `, { b: rel.version }, ` (${fmt(rel.date)}).`));
+    if (page) lines.push(L({ href: page.link, label: `${page.method || ''} ROM page`.trim() }, ' · ', { href: rel.posts.find(p => !p.src)?.url || rel.url, label: 'Telegram post' }));
+    else lines.push(L('No download link is tracked for it yet.'));
+  }
+  if (!lines.length) return [L(`No ROM is tracked for ${region}.`)];
+  lines.push(L('Only flash a ROM for your own region. Check your region with "Which region is my phone?".'));
+  return lines;
+}
+
+function statusReply(region) {
+  const sum = summary().filter(s => !region || s.r === region);
+  if (!sum.length) return [L(`Nothing is tracked for ${region}.`)];
+  const lines = region ? [] : [L({ b: $('headline').textContent + '.' })];
+  for (const s of sum) {
+    const parts = [{ b: s.r + ': ' }];
+    parts.push(s.rel ? `release ${s.rel.version} (${fmt(s.rel.date)})` : 'no release tracked');
+    // Show the internal build when it is newer, or belongs to a higher HyperOS than the release.
+    if (s.int && (!s.rel || s.int.date > s.rel.date || +osOf(s.int.version) > +osOf(s.rel.version))) parts.push(`; newest internal ${s.int.version} (${fmt(s.int.date)})`);
+    lines.push(parts);
+  }
+  lines.push(L('Internal builds are only test builds; a release date is never promised.'));
+  return lines;
+}
+
+function internalReply(region) {
+  const lines = [
+    L('An internal build is a test build seen on Xiaomi\'s update server. It cannot be downloaded, and Xiaomi may change or drop it before release.'),
+    L('Names ending in ', { code: '.PRE' }, ' are daily builds; the six digits after ', { code: 'OS4.0.' }, ' are the build date (YYMMDD).'),
+  ];
+  const ints = builds.filter(b => b.type === 'internal' && (!region || b.region === region));
+  if (ints[0]) {
+    lines.push(L(`Newest internal build${region ? ' for ' + region : ''}: `, { b: ints[0].version }, ` (${ints[0].region}, ${fmt(ints[0].date)}, ${ago(ints[0].date)}).`));
+    const p = ints[0].posts.find(x => !x.src);
+    if (p) lines.push(L({ href: p.url, label: 'Source post' }));
+  }
+  return lines;
+}
+
+function versionReply(v) {
+  const hits = builds.filter(b => b.version.toLowerCase() === v.toLowerCase());
+  if (!hits.length) return [L({ code: v }, ' is not in the tracked data. Check the spelling, or it may be older than the tracked history.')];
+  const lines = [];
+  for (const b of hits) {
+    lines.push(L({ b: b.version }, ` · ${b.type === 'internal' ? 'internal test build' : 'public release'} · ${b.region} · Android ${b.android} · ${fmt(b.date)}`));
+    const links = [];
+    for (const r of b.roms) links.push({ href: r.link, label: `${r.method ? r.method + ' ' : ''}${r.src ? 'ROM download' : 'ROM page'}` }, ' · ');
+    const p = b.posts.find(x => !x.src);
+    if (p) links.push({ href: p.url, label: 'Telegram post' });
+    else if (links.length) links.pop();
+    if (links.length) lines.push(links);
+    if (b.changelog) lines.push(L({ pre: b.changelog.length > 600 ? b.changelog.slice(0, 600) + '…' : b.changelog }));
+    if (b.type === 'internal') lines.push(L('Internal builds cannot be downloaded.'));
+  }
+  return lines;
+}
+
+function changelogReply(region) {
+  const rel = builds.find(b => b.region === region && b.type === 'release' && b.changelog);
+  if (!rel) return [L(`No changelog is tracked for ${region}.`)];
+  return [L(`Changelog for `, { b: rel.version }, ` (${region}, ${fmt(rel.date)}):`),
+    L({ pre: rel.changelog.length > 900 ? rel.changelog.slice(0, 900) + '…' : rel.changelog })];
+}
+
+const FLASH = method => [
+  ...(method !== 'Fastboot' ? [
+    L({ b: 'Recovery ROM (.zip)' }, ' keeps your data and needs no bootloader unlock:'),
+    L('1. Back up your phone and charge it above 50%.'),
+    L('2. Download the Recovery ROM for your own region and check its MD5.'),
+    L('3. Copy the .zip into the phone\'s internal storage (for example Downloads).'),
+    L('4. Open Settings > About phone and tap the HyperOS version. On most builds, tapping the HyperOS logo about 10 times unlocks the ⋮ menu with "Choose update package".'),
+    L('5. Pick the .zip and let the phone install and reboot.'),
+  ] : []),
+  ...(method !== 'Recovery' ? [
+    L({ b: 'Fastboot ROM (.tgz)' }, ' needs an unlocked bootloader and a Windows PC:'),
+    L('1. Unlock the bootloader through Xiaomi\'s official process. Unlocking wipes the phone.'),
+    L('2. Download the Fastboot ROM for your region, check its MD5, and extract it on the PC.'),
+    L('3. Install Xiaomi\'s Mi Flash Tool. Power the phone off, then hold Power + Volume down to enter fastboot.'),
+    L('4. Connect USB, select the extracted folder, and choose "clean all" (wipes data) or "save user data".'),
+    L('5. Do not choose "clean all and lock" unless the ROM matches the phone\'s original region.'),
+  ] : []),
+  L('Flashing is at your own risk. Never downgrade to an older version: Xiaomi\'s anti-rollback protection can brick the phone.'),
+];
+
+const MD5 = () => [
+  L('The MD5 proves the download is complete and untouched. Compare it with the MD5 shown here.'),
+  L('Windows PowerShell: ', { code: 'Get-FileHash .\\file.zip -Algorithm MD5' }),
+  L('Linux or macOS: ', { code: 'md5sum file.zip' }, ' or ', { code: 'md5 file.zip' }),
+  L('If the values differ, delete the file and download again.'),
+];
+
+const REGION_HELP = () => [
+  L('Open Settings > About phone and read the HyperOS version, for example ', { code: 'OS3.0.10.0.WNLMIXM' }, '.'),
+  L('The two letters before ', { code: 'XM' }, ' are the region: MI Global, EU EEA, IN India, ID Indonesia, RU Russia, TW Taiwan, CN China.'),
+  L('The letter before ', { code: 'NL' }, ' is the Android version: U 14, V 15, W 16, X 17.'),
+  L('Flash only ROMs with your own region code.'),
+];
+
+function answer(raw) {
+  const q = raw.toLowerCase().trim();
+  const region = findRegion(q), method = findMethod(q);
+  const v = raw.match(/\bOS\d[\w.]*?\.[A-Z]NL[A-Z]{2}XM(?:\.PRE)?\b/i);
+  let intent =
+    v ? 'version'
+    : /^(hi|hello|hey|help|menu|start|yo)\b|what can you|how does this work/.test(q) ? 'hello'
+    : /\b(thank|thanks|thx|ty)\b/.test(q) ? 'thanks'
+    : /\b(md5|checksum|hash|verify|corrupt)/.test(q) ? 'md5'
+    : /\b(flash|install|sideload|how to update|how do i update|unlock|bootloader|mi ?flash)\b/.test(q) ? 'flash'
+    : /\b(downgrade|rollback|roll back|older version)\b/.test(q) ? 'downgrade'
+    : /\b(which region|my region|region code|what region|suffix)\b/.test(q) ? 'region'
+    : /\b(changelog|what'?s new|changes|features)\b/.test(q) ? 'changelog'
+    : /\b(internal|beta|\.pre|test build|testing)\b/.test(q) ? 'internal'
+    : /\b(rom|download|link|firmware|file|zip|tgz|recovery|fastboot)\b/.test(q) ? 'rom'
+    : /\b(hyperos ?\d|android ?\d+|latest|newest|status|out|release|update|when|eta|stable)\b/.test(q) ? 'status'
+    : /\b(codename|duchamp|device|model|k70e|x6 pro)\b/.test(q) ? 'device'
+    : null;
+  // A bare region ("Global") answers the question asked just before.
+  if (!intent && region && chatCtx.pending) intent = chatCtx.pending;
+  chatCtx.pending = null;
+  switch (intent) {
+    case 'version': return { lines: versionReply(v[0]) };
+    case 'hello': return { lines: [L('I answer from this tracker\'s data. Ask for a ROM link, update status, a version number, a changelog, or how to flash.')], chips: START_CHIPS };
+    case 'thanks': return { lines: [L('You\'re welcome.')] };
+    case 'md5': return { lines: MD5() };
+    case 'flash': return { lines: FLASH(method), chips: ['Global ROM download', 'How do I check the MD5?', 'Which region is my phone?'] };
+    case 'downgrade': return { lines: [L('Avoid downgrading. Xiaomi\'s anti-rollback protection can brick a phone flashed with an older build, and a Recovery ROM usually refuses older versions.'), L('Wait for a newer release instead.')] };
+    case 'region': return { lines: REGION_HELP() };
+    case 'changelog':
+      if (!region) { chatCtx.pending = 'changelog'; return { lines: [L('Which region?')], chips: regionsKnown() }; }
+      return { lines: changelogReply(region) };
+    case 'internal': return { lines: internalReply(region) };
+    case 'rom':
+      if (!region) { chatCtx.pending = 'rom'; return { lines: [L('Which region is your phone? Pick one, or ask "Which region is my phone?".')], chips: regionsKnown() }; }
+      return { lines: romReply(region, method), chips: ['How do I flash a ROM?', 'How do I check the MD5?'] };
+    case 'status': return { lines: statusReply(region) };
+    case 'device': return { lines: [L('duchamp is the codename of the POCO X6 Pro 5G and the Redmi K70E (China). They share the same HyperOS builds, split by region.')] };
+    default: return { lines: [L('I don\'t know that one. I can help with ROM links, update status, internal builds, version numbers, changelogs, flashing and MD5 checks.')], chips: START_CHIPS };
+  }
+}
+
+function chatLine(line) {
+  const p = document.createElement('div');
+  for (const part of line) {
+    if (typeof part === 'string') p.append(part);
+    else if (part.href) { const a = document.createElement('a'); a.href = part.href; a.textContent = part.label; a.target = '_blank'; a.rel = 'noopener'; p.append(a); }
+    else if (part.code) { const c = document.createElement('code'); c.textContent = part.code; p.append(c); }
+    else if (part.b) { const b = document.createElement('b'); b.textContent = part.b; p.append(b); }
+    else if (part.pre) { const pre = document.createElement('pre'); pre.textContent = part.pre; p.append(pre); }
+  }
+  return p;
+}
+
+function say(who, reply) {
+  const box = document.createElement('div');
+  box.className = 'msg ' + who;
+  if (who === 'me') box.append(chatLine([reply]));
+  else for (const line of reply.lines) box.append(chatLine(line));
+  $('chatLog').append(box);
+  const chips = $('chatChips');
+  chips.replaceChildren(...(who === 'bot' ? (reply.chips || []) : []).map(t => {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = t;
+    b.addEventListener('click', () => ask(t));
+    return b;
+  }));
+  $('chatLog').scrollTop = $('chatLog').scrollHeight;
+}
+
+function ask(text) {
+  const t = text.trim();
+  if (!t) return;
+  say('me', t);
+  say('bot', builds.length ? answer(t) : { lines: [L('Build data is still loading. Try again in a moment.')] });
+}
+
+function openChat(open) {
+  $('chat').hidden = !open;
+  $('chatBtn').setAttribute('aria-expanded', String(open));
+  if (open) {
+    if (!$('chatLog').childElementCount) say('bot', { lines: [L('Ask me about duchamp updates. I answer from this site\'s data.')], chips: START_CHIPS });
+    $('chatIn').focus();
+  } else $('chatBtn').focus();
+}
+
+$('chatBtn').addEventListener('click', () => openChat($('chat').hidden));
+$('chatX').addEventListener('click', () => openChat(false));
+$('chat').addEventListener('keydown', e => { if (e.key === 'Escape') openChat(false); });
+$('chatForm').addEventListener('submit', e => { e.preventDefault(); ask($('chatIn').value); $('chatIn').value = ''; });
 
 start();
 }
