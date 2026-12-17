@@ -1,0 +1,72 @@
+name: Update data and deploy
+
+on:
+  schedule:
+    # Every 3 hours, at minute 17 (GitHub delays runs at :00 most).
+    - cron: '17 */3 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore: ['README.md']
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: update-and-deploy
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Collect builds
+        # Skip collection on plain code pushes; still deploy them.
+        if: github.event_name != 'push'
+        run: node scripts/update.mjs
+
+      - name: Commit data if builds changed
+        if: github.event_name != 'push'
+        run: |
+          # generatedAt changes on every run; commit only when a build was added or changed.
+          if git diff --quiet -I '"generatedAt"' -- data/builds.json; then
+            echo "No new builds."
+            git checkout -- data/builds.json 2>/dev/null || true
+            node -e "const f='data/builds.json',d=require('./'+f);d.generatedAt=new Date().toISOString();require('fs').writeFileSync(f,JSON.stringify(d,null,1))"
+          else
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add data/builds.json
+            git commit -m "data: new duchamp builds"
+            git push
+          fi
+
+      - name: Prepare site
+        run: |
+          mkdir -p _site/data
+          cp index.html _site/
+          cp data/builds.json _site/data/
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: update
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

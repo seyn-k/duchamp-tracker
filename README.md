@@ -1,0 +1,44 @@
+# duchamp update tracker
+
+Tracks HyperOS builds for **duchamp** (POCO X6 Pro 5G / Redmi K70E): internal test builds detected on Xiaomi's update server, public releases, and the latest official ROM downloads, for every region (Global, EEA, India, Indonesia, Russia, Taiwan, China).
+
+## Data sources
+
+| Data | Source | How |
+| --- | --- | --- |
+| Internal builds (`#internal`) and releases (`#release`) | [HyperOS Updates Download by XiaomiTime](https://t.me/miui_download), public Telegram channel | `scripts/update.mjs` reads the channel's public web preview (`t.me/s/miui_download?q=…`) |
+| Latest official Recovery / Fastboot ROM per region, size, MD5, changelog | [XiaomiFirmwareUpdater/miui-updates-tracker](https://github.com/XiaomiFirmwareUpdater/miui-updates-tracker) (`data/latest.yml`, `rss/duchamp.xml`) | `scripts/update.mjs`, plus a live re-check from the page when the host allows it |
+
+An internal build cannot be downloaded. Xiaomi may change, delay or drop it before release.
+
+## Update the data
+
+```powershell
+node scripts/update.mjs
+```
+
+Needs Node 18 or later and no packages. The script merges new posts into `data/builds.json` and keeps older ones, so history grows with each run.
+
+Telegram's preview search returns only about 22 hits per query. The script runs one query per build suffix (for example `XNLMIXM` = HyperOS 4 Global), so each region and HyperOS version keeps its newest ~22 posts. To also walk the whole channel back N days (about 7 pages per day):
+
+```powershell
+node scripts/update.mjs --backfill=30
+```
+
+## View it
+
+The page loads `data/builds.json`, so serve the folder over HTTP:
+
+```powershell
+python -m http.server 8765 --bind 127.0.0.1
+```
+
+Then open http://127.0.0.1:8765/.
+
+## Files
+
+- `index.html`: the tracker page (no build step, no dependencies besides Google Fonts)
+- `data/builds.json`: generated data
+- `scripts/update.mjs`: data collector
+
+Not affiliated with Xiaomi or POCO.

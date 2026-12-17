@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Duchamp update tracker</title>
+<meta name="claude:search" content="An update tracker for the POCO X6 Pro 5G and Redmi K70E (codename duchamp) that lists HyperOS internal test builds detected on Xiaomi's servers and public releases per region. A yellow status board shows each region's current release, latest internal build and a timeline of recent builds, above a searchable build log and a table of official ROM downloads. Also called a firmware tracker, OTA tracker or HyperOS beta tracker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#111111,#f2f2f2);--mute:light-dark(#5c5c5c,#a8a8a8);--rule:light-dark(#e3e3e3,#2c2c2c);--panel:light-dark(#f5f5f3,#1b1b1b);--y:#ffd400;--yi:#111111;--int:light-dark(#111111,#f2f2f2);--rel:#e2001a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(30px,4.6vw,50px);font-weight:800;max-width:22ch}
+h2{font-size:clamp(24px,3vw,32px);font-weight:700}
+a{color:inherit;text-underline-offset:3px}
+code{font:13px/1.4 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+.scroll{overflow-x:auto}
+
+/* top band */
+#top{background:var(--y);color:var(--yi)}
+#top a{color:var(--yi)}
+.dev{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;font-weight:600;margin-bottom:18px}
+.dev b{font-family:"Inter Tight",sans-serif;font-size:18px;background:var(--yi);color:var(--y);padding:2px 10px;border-radius:4px}
+.lede{font-size:17px;max-width:62ch;margin:14px 0 0}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:2px;margin-top:28px;border-top:2px solid var(--yi)}
+.figs div{padding:12px 16px 4px 0}
+.figs span{display:block;font-size:14px;font-weight:500}
+.figs strong{display:block;font-family:"Inter Tight",sans-serif;font-size:clamp(20px,2.4vw,28px);font-weight:700;line-height:1.15}
+.figs small{font-size:14px}
+
+/* board */
+#board{background:var(--y);color:var(--yi);padding-top:0}
+.boardin{background:var(--bg);color:var(--ink);border-radius:10px;padding:clamp(14px,2vw,24px);box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.bhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;align-items:end;margin-bottom:14px}
+.key{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.ki{background:var(--int)}.kr{background:var(--rel)}
+.row{display:grid;grid-template-columns:92px minmax(0,1.1fr) minmax(0,1.1fr) minmax(0,2.4fr);gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--rule)}
+.row.h{border-top:0;padding:0 0 6px;font-size:13px;color:var(--mute);font-weight:500}
+.rg{font-family:"Inter Tight",sans-serif;font-weight:700;font-size:18px}
+.cell b{display:block;font:600 14px/1.3 ui-monospace,Consolas,monospace}
+.cell span{font-size:13px;color:var(--mute)}
+.cell .os4{color:var(--rel)}
+.lane{position:relative;height:30px;border-bottom:1px solid var(--rule)}
+.lane .d{position:absolute;bottom:4px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--int);opacity:.75}
+.lane .d.r{width:14px;height:14px;margin-left:-7px;bottom:1px;background:var(--rel);opacity:1;border:2px solid var(--bg)}
+.ticks{position:relative;height:18px;font-size:13px;color:var(--mute)}
+.ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+@media(max-width:760px){.row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.row .rg{grid-column:1/-1}.row .lane{grid-column:1/-1}.row.h{display:none}.ticks{display:none}.cell::before{content:attr(data-l);display:block;font-size:13px;color:var(--mute)}}
+
+/* log */
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.chips{display:flex;border:1px solid var(--ink);border-radius:8px;overflow:hidden}
+.chips button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+select,input[type=search]{font:16px Inter,sans-serif;min-height:44px;padding:0 12px;border:1px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink)}
+input[type=search]{flex:1 1 220px}
+:focus-visible{outline:3px solid var(--rel);outline-offset:2px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:13px;font-weight:500;color:var(--mute);padding:6px 10px 6px 0;border-bottom:2px solid var(--ink)}
+td{padding:10px 10px 10px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+td.v{font:600 14px/1.35 ui-monospace,Consolas,monospace}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;border-radius:999px;white-space:nowrap}
+.tag.internal{background:var(--ink);color:var(--bg)}
+.tag.release{background:var(--rel);color:#fff}
+.tag.beta,.tag.other{border:1px solid var(--ink)}
+details{font-size:14px}
+summary{cursor:pointer;color:var(--mute)}
+details pre{white-space:pre-wrap;margin:6px 0 0;font:13px/1.45 ui-monospace,Consolas,monospace}
+.more{margin-top:16px;font:600 15px Inter,sans-serif;min-height:44px;padding:0 20px;border:1px solid var(--ink);border-radius:8px;background:transparent;color:var(--ink);cursor:pointer}
+.count{color:var(--mute);font-size:14px}
+#official{background:var(--panel)}
+.note{color:var(--mute);font-size:14px;max-width:75ch}
+footer{border-top:1px solid var(--rule);font-size:14px;color:var(--mute)}
+footer p{max-width:80ch}
+#err{display:none;background:var(--rel);color:#fff;padding:12px 16px;border-radius:8px;margin-top:18px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:96px;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:88px;margin-inline-start:-96px;white-space:normal;color:var(--mute);font:400 13px/1.5 Inter,sans-serif}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.chips button,.more{transition:background .15s}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header id="top" class="band">
+ <div class="wrap">
+  <div class="dev"><b>duchamp</b><span>POCO X6 Pro 5G · Redmi K70E</span><span id="fresh">Loading build data…</span></div>
+  <h1 id="headline">HyperOS builds for duchamp</h1>
+  <p class="lede" id="lede">Internal test builds detected on Xiaomi's update server, and public releases, for every duchamp region.</p>
+  <div class="figs" id="figs"></div>
+  <div id="err" role="alert"></div>
+ </div>
+</header>
+
+<section id="board" class="band">
+ <div class="wrap boardin">
+  <div class="bhead">
+   <h2>Where each region stands</h2>
+   <div class="key"><span><i class="ki"></i>Internal build detected</span><span><i class="kr"></i>Public release</span><span id="span"></span></div>
+  </div>
+  <div class="row h"><span>Region</span><span>Public release</span><span>Latest internal build</span><span>Last 180 days</span></div>
+  <div id="rows"></div>
+  <div class="row h" style="padding-top:4px"><span></span><span></span><span></span><div class="ticks" id="ticks"></div></div>
+ </div>
+</section>
+
+<section id="log" class="band">
+ <div class="wrap">
+  <h2>Build log</h2>
+  <div class="tools">
+   <div class="chips" role="group" aria-label="Build type">
+    <button type="button" data-t="all" aria-pressed="true">All</button>
+    <button type="button" data-t="internal" aria-pressed="false">Internal</button>
+    <button type="button" data-t="release" aria-pressed="false">Releases</button>
+   </div>
+   <select id="fRegion" aria-label="Region"><option value="">All regions</option></select>
+   <select id="fOs" aria-label="HyperOS version"><option value="">All HyperOS versions</option></select>
+   <input id="fq" type="search" placeholder="Search version or changelog" aria-label="Search builds">
+  </div>
+  <p class="count" id="count"></p>
+  <div class="scroll">
+   <table class="stack" id="tbl">
+    <thead><tr><th>Date</th><th>Region</th><th>Version</th><th>Type</th><th>Details</th></tr></thead>
+    <tbody id="tb"></tbody>
+   </table>
+  </div>
+  <button type="button" class="more" id="more" hidden>Show 50 more</button>
+ </div>
+</section>
+
+<section id="official" class="band">
+ <div class="wrap">
+  <h2>Official ROM downloads</h2>
+  <p class="note" id="offnote">Latest official Recovery and Fastboot ROM per region, from XiaomiFirmwareUpdater. Links go to Xiaomi's CDN. Check the MD5 after download.</p>
+  <div class="scroll">
+   <table class="stack">
+    <thead><tr><th>Region</th><th>Version</th><th>Type</th><th>Date</th><th>Size</th><th>MD5</th><th>Download</th></tr></thead>
+    <tbody id="ob"></tbody>
+   </table>
+  </div>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="wrap">
+  <p><strong>Sources.</strong> Internal and release posts: <a href="https://t.me/miui_download">HyperOS Updates Download by XiaomiTime</a> (public Telegram channel, tags <code>#internal</code> and <code>#release</code>). Official ROM files: <a href="https://github.com/XiaomiFirmwareUpdater/miui-updates-tracker">XiaomiFirmwareUpdater miui-updates-tracker</a>. Each log row links to its source post.</p>
+  <p><strong>What “internal” means.</strong> An internal build was seen on Xiaomi's update server during testing. It cannot be downloaded, and Xiaomi may change, delay or drop it before any public release. Builds ending in <code>.PRE</code> are daily test builds; the six digits after <code>OS4.0.</code> are the build date (YYMMDD).</p>
+  <p>Not affiliated with Xiaomi or POCO. Refresh the data with <code>node scripts/update.mjs</code>.</p>
+ </div>
+</footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const ORDER = ['Global','EEA','India','Indonesia','Russia','Taiwan','Japan','Turkey','China'];
+const OFFICIAL_LIVE = 'https://raw.githubusercontent.com/XiaomiFirmwareUpdater/miui-updates-tracker/master/data/latest.yml';
+// Date-only strings are calendar days: build them as local dates, never parse as UTC.
+const day = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const fmt = s => { const d = day(s); return `${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`; };
+const today = () => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); };
+const ago = s => { const n = Math.round((today() - day(s)) / 864e5); return n <= 0 ? 'today' : n === 1 ? 'yesterday' : `${n} days ago`; };
+const osOf = v => (v.match(/^OS(\d+)/) || [])[1];
+const rank = r => { const i = ORDER.indexOf(r); return i < 0 ? 99 : i; };
+// Version strings may only break after a dot, never inside a segment.
+const ver = v => esc(v).replace(/\./g, '.<wbr>');
+const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+
+let builds = [], state = { t: 'all', shown: 50 };
+
+// Official ROMs from XiaomiFirmwareUpdater as release records, so a release the
+// Telegram channel never posted still counts.
+const XFU = 'https://github.com/XiaomiFirmwareUpdater/miui-updates-tracker';
+const fromOfficial = o => ({ id: 0, url: XFU, src: 'XiaomiFirmwareUpdater', date: o.date, region: o.region,
+  version: o.version, android: String(o.android).replace(/\.0$/, ''), type: 'release', method: o.method, link: o.link, changelog: o.changelog || '' });
+
+// One row per (region, version, type): a build is often posted more than once
+// (Recovery and Fastboot, a repost, or both sources). Keep the earliest date, every source, any changelog.
+function group(posts) {
+  const m = new Map();
+  for (const p of [...posts].sort((a, b) => a.date.localeCompare(b.date) || a.id - b.id)) {
+    const k = `${p.region}|${p.version}|${p.type}`;
+    const g = m.get(k);
+    if (!g) m.set(k, { ...p, posts: [p], roms: p.link ? [p] : [] });
+    else {
+      g.posts.push(p);
+      if (p.link && !g.roms.some(r => r.link === p.link)) g.roms.push(p);
+      if ((p.changelog || '').length > (g.changelog || '').length) g.changelog = p.changelog;
+      g.id = Math.max(g.id, p.id);
+    }
+  }
+  return [...m.values()].sort((a, b) => b.date.localeCompare(a.date) || b.id - a.id);
+}
+
+function summary() {
+  const regions = [...new Set(builds.map(b => b.region))].sort((a, b) => rank(a) - rank(b));
+  return regions.map(r => {
+    const mine = builds.filter(b => b.region === r);
+    return { r, rel: mine.find(b => b.type === 'release'), int: mine.find(b => b.type === 'internal'), mine };
+  });
+}
+
+function renderTop(sum, generatedAt) {
+  const top = Math.max(...builds.map(b => +osOf(b.version) || 0));
+  const out = sum.filter(s => s.rel && +osOf(s.rel.version) === top).map(s => s.r);
+  const testing = sum.filter(s => !(s.rel && +osOf(s.rel.version) === top) && s.int && +osOf(s.int.version) === top).map(s => s.r);
+  const name = `HyperOS ${top}`;
+  $('headline').textContent = out.length && testing.length
+    ? `${name} is out in ${list(out)}; ${list(testing)} still on internal builds`
+    : out.length ? `${name} is out in ${list(out)}`
+    : testing.length ? `${name} is in internal testing for ${list(testing)}`
+    : `HyperOS builds for duchamp`;
+  const lastInt = builds.find(b => b.type === 'internal');
+  const lastRel = builds.find(b => b.type === 'release');
+  const topInt = builds.filter(b => b.type === 'internal' && +osOf(b.version) === top).length;
+  const figs = [
+    lastInt && ['Newest internal build', lastInt.version, `${lastInt.region} · ${fmt(lastInt.date)} · ${ago(lastInt.date)}`],
+    lastRel && ['Newest public release', lastRel.version, `${lastRel.region} · ${fmt(lastRel.date)} · ${ago(lastRel.date)}`],
+    [`${name} internal builds tracked`, String(topInt), `across ${new Set(builds.filter(b => b.type === 'internal' && +osOf(b.version) === top).map(b => b.region)).size} regions`],
+  ].filter(Boolean);
+  $('figs').innerHTML = figs.map(([a, b, c]) => `<div><span>${esc(a)}</span><strong>${ver(b)}</strong><small>${esc(c)}</small></div>`).join('');
+  const g = new Date(generatedAt);
+  $('fresh').textContent = `Checked ${g.getDate()} ${MONTHS[g.getMonth()]} ${g.getFullYear()}, ${String(g.getHours()).padStart(2, '0')}:${String(g.getMinutes()).padStart(2, '0')}`;
+}
+
+function renderBoard(sum) {
+  const DAYS = 180, end = today(), start = new Date(end - DAYS * 864e5);
+  const pos = s => ((day(s) - start) / (end - start)) * 100;
+  $('span').textContent = `${fmt(start.getFullYear() + '-' + (start.getMonth() + 1) + '-' + start.getDate())} to today`;
+  const cell = (b, label) => b
+    ? `<div class="cell" data-l="${label}"><b class="${+osOf(b.version) >= 4 ? 'os4' : ''}">${ver(b.version)}</b><span>${esc(fmt(b.date))} · ${esc(ago(b.date))}</span></div>`
+    : `<div class="cell" data-l="${label}"><span>None tracked</span></div>`;
+  $('rows').innerHTML = sum.map(s => {
+    const dots = s.mine.filter(b => day(b.date) >= start && (b.type === 'internal' || b.type === 'release'))
+      .sort((a, b) => (a.type === 'release') - (b.type === 'release'))
+      .map(b => `<span class="d ${b.type === 'release' ? 'r' : ''}" style="left:${pos(b.date).toFixed(2)}%" title="${esc(b.version)} · ${esc(fmt(b.date))}"></span>`).join('');
+    return `<div class="row"><span class="rg">${esc(s.r)}</span>${cell(s.rel, 'Public release')}${cell(s.int, 'Latest internal build')}<div class="lane" aria-label="${esc(s.r)} builds in the last ${DAYS} days">${dots}</div></div>`;
+  }).join('');
+  const ticks = [];
+  for (let d = new Date(start.getFullYear(), start.getMonth() + 1, 1); d <= end; d.setMonth(d.getMonth() + 1)) {
+    const p = ((d - start) / (end - start)) * 100;
+    if (p > 4 && p < 96) ticks.push(`<span style="left:${p.toFixed(2)}%">${MONTHS[d.getMonth()]}</span>`);
+  }
+  $('ticks').innerHTML = ticks.join('');
+}
+
+function renderLog() {
+  const r = $('fRegion').value, os = $('fOs').value, q = $('fq').value.trim().toLowerCase();
+  const rows = builds.filter(b =>
+    (state.t === 'all' || b.type === state.t) && (!r || b.region === r) && (!os || osOf(b.version) === os) &&
+    (!q || `${b.version} ${b.changelog} ${b.region}`.toLowerCase().includes(q)));
+  $('count').textContent = `${rows.length} build${rows.length === 1 ? '' : 's'}`;
+  $('tb').innerHTML = rows.slice(0, state.shown).map(b => {
+    const tg = b.posts.filter(p => !p.src);
+    const posts = [
+      ...tg.map((p, i) => `<a href="${esc(p.url)}">Telegram post${tg.length > 1 ? ' ' + (i + 1) : ''}</a>`),
+      ...(b.posts.some(p => p.src) ? [`<a href="${XFU}">XiaomiFirmwareUpdater</a>`] : []),
+    ].join(' · ');
+    const rom = b.roms.map(r => ` · <a href="${esc(r.link)}">${esc(r.method ? r.method + ' ' : '')}${r.src ? 'ROM download' : 'ROM page'}</a>`).join('');
+    const log = b.changelog ? `<details><summary>Changelog</summary><pre>${esc(b.changelog)}</pre></details>` : '';
+    return `<tr><td>${esc(fmt(b.date))}</td><td>${esc(b.region)}</td><td class="v">${ver(b.version)}<br><span class="count">Android ${esc(b.android)}</span></td><td><span class="tag ${esc(b.type)}">${b.type === 'internal' ? 'Internal' : b.type === 'release' ? 'Release' : esc(b.type)}</span></td><td>${posts}${rom}${log}</td></tr>`;
+  }).join('') || `<tr><td colspan="5">No builds match these filters.</td></tr>`;
+  $('more').hidden = rows.length <= state.shown;
+}
+
+function renderOfficial(items, live) {
+  // Newest ROM per region and type (items may hold older ones kept from earlier runs).
+  const newest = new Map();
+  for (const o of items) { const k = `${o.region}|${o.method}`; if (!newest.has(k) || o.date > newest.get(k).date) newest.set(k, o); }
+  const rows = [...newest.values()].sort((a, b) => rank(a.region) - rank(b.region) || a.method.localeCompare(b.method));
+  $('ob').innerHTML = rows.map(o => `<tr><td>${esc(o.region)}</td><td class="v">${ver(o.version)}<br><span class="count">Android ${esc(String(o.android).replace(/\.0$/, ''))}</span></td><td>${esc(o.method)}</td><td>${esc(fmt(o.date))}</td><td>${esc(o.size)}</td><td><code>${esc(o.md5)}</code></td><td><a href="${esc(o.link)}">Download</a></td></tr>`).join('')
+    || '<tr><td colspan="7">No official ROM data.</td></tr>';
+  if (live) $('offnote').textContent += ' Checked live just now.';
+}
+
+// Same flat YAML format the update script reads.
+function parseLatest(yml) {
+  const items = []; let cur = null;
+  for (const raw of yml.split('\n')) {
+    const m = raw.match(/^(- |  )([a-z0-9_]+): ?(.*)$/);
+    if (!m) continue;
+    if (m[1] === '- ') items.push(cur = {});
+    if (cur) cur[m[2]] = m[3].replace(/^'(.*)'$/, '$1').replace(/^"(.*)"$/, '$1');
+  }
+  return items.filter(i => /^duchamp(_|$)/.test(i.codename || '')).map(i => ({ ...i,
+    region: (i.name || '').replace(/^(POCO X6 Pro 5G|Redmi K70E)\s*/, '') || 'China' }));
+}
+
+function bind() {
+  for (const b of document.querySelectorAll('.chips button')) b.addEventListener('click', () => {
+    state.t = b.dataset.t; state.shown = 50;
+    for (const o of document.querySelectorAll('.chips button')) o.setAttribute('aria-pressed', String(o === b));
+    renderLog();
+  });
+  for (const id of ['fRegion', 'fOs']) $(id).addEventListener('change', () => { state.shown = 50; renderLog(); });
+  $('fq').addEventListener('input', () => { state.shown = 50; renderLog(); });
+  $('more').addEventListener('click', () => { state.shown += 50; renderLog(); });
+}
+
+async function start() {
+  bind();
+  let data;
+  try {
+    const res = await fetch('data/builds.json', { cache: 'no-store' });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    data = await res.json();
+  } catch (e) {
+    $('err').style.display = 'block';
+    $('err').textContent = `Could not load data/builds.json (${e.message}). Serve this folder over HTTP, for example: python -m http.server`;
+    $('fresh').textContent = 'No data';
+    return;
+  }
+  const render = (official, live) => {
+    builds = group([...(data.telegram || []), ...official.map(fromOfficial)]);
+    const sum = summary();
+    renderTop(sum, data.generatedAt);
+    renderBoard(sum);
+    const keep = [$('fRegion').value, $('fOs').value];
+    $('fRegion').innerHTML = '<option value="">All regions</option>' + sum.map(s => `<option value="${esc(s.r)}">${esc(s.r)}</option>`).join('');
+    const oss = [...new Set(builds.map(b => osOf(b.version)))].filter(Boolean).sort((a, b) => b - a);
+    $('fOs').innerHTML = '<option value="">All HyperOS versions</option>' + oss.map(o => `<option value="${esc(o)}">HyperOS ${esc(o)}</option>`).join('');
+    [$('fRegion').value, $('fOs').value] = keep;
+    if ($('fRegion').selectedIndex < 0) $('fRegion').value = '';
+    if ($('fOs').selectedIndex < 0) $('fOs').value = '';
+    renderLog();
+    renderOfficial(official, live);
+  };
+  const stored = data.official || [];
+  render(stored, false);
+  // Official ROMs can also refresh live where the host allows it (GitHub raw sends CORS headers).
+  try {
+    const res = await fetch(OFFICIAL_LIVE, { cache: 'no-store' });
+    if (res.ok) {
+      const live = parseLatest(await res.text());
+      const byLink = new Map(stored.map(o => [o.link, o]));
+      let added = 0;
+      for (const o of live) if (!byLink.has(o.link)) { byLink.set(o.link, o); added++; }
+      render([...byLink.values()], true);
+      if (added) $('offnote').textContent += ` ${added} new since the last data refresh.`;
+    }
+  } catch {}
+}
+
+start();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
