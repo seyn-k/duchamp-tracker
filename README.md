@@ -31,6 +31,9 @@ At most 10 messages go out per run. Test the detection locally without sending a
 | --- | --- | --- |
 | Internal builds (`#internal`) and releases (`#release`) | [HyperOS Updates Download by XiaomiTime](https://t.me/miui_download), public Telegram channel | `scripts/update.mjs` reads the channel's public web preview (`t.me/s/miui_download?q=…`) |
 | Latest official Recovery / Fastboot ROM per region, size, MD5, changelog | [XiaomiFirmwareUpdater/miui-updates-tracker](https://github.com/XiaomiFirmwareUpdater/miui-updates-tracker) (`data/latest.yml`, `rss/duchamp.xml`) | `scripts/update.mjs`, plus a live re-check from the page when the host allows it |
+| Rollout stage (Ready, Mi Pilot, Public), security patch, OTA size, direct ROM links | [Tech Mukul](https://t.me/tech_mukul), public Telegram channel | `scripts/update.mjs` searches `#Duchamp`, `#POCOX6Pro`, `#REDMIK70E` and each `?NL??XM` suffix, and keeps posts whose version has duchamp's `NL` device code |
+
+Stages, from Tech Mukul: **Ready** ("Stable Update Ready") means Xiaomi has finished a stable build but is not rolling it out. **Mi Pilot** means it goes to beta testers first. **Release** means everyone can get it. A release with no Tech Mukul post is counted as public. duchamp has no separate public beta channel.
 
 An internal build cannot be downloaded. Xiaomi may change, delay or drop it before release.
 

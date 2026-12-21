@@ -46,6 +46,23 @@ for (const o of data.official || []) {
   });
 }
 
+const STAGE = { ready: 'Stable build ready (not rolling out yet)', pilot: 'Mi Pilot release (beta testers first)', public: 'Public release' };
+for (const m of data.mukul || []) {
+  items.push({
+    guid: m.url,
+    link: m.url,
+    when: m.postedAt || `${m.date}T00:00:00Z`,
+    title: `${m.stage === 'ready' ? 'Ready' : m.stage === 'pilot' ? 'Mi Pilot' : 'Release'}: ${m.version} (${m.region}, Android ${m.android})`,
+    body: [
+      `${STAGE[m.stage]} for POCO X6 Pro 5G / Redmi K70E (duchamp), ${m.region}.`,
+      m.patch ? `Security patch: ${m.patch}` : '',
+      m.size ? `OTA size: ${m.size}` : '',
+      ...m.roms.map(r => `${r.method} ROM: ${r.link}`),
+      `Source: Tech Mukul (${m.url})`,
+    ].filter(Boolean).join('\n\n'),
+  });
+}
+
 items.sort((a, b) => b.when.localeCompare(a.when));
 const top = items.slice(0, MAX_ITEMS);
 

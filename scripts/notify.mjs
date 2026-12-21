@@ -43,6 +43,20 @@ for (const b of [...curr.telegram].reverse()) {
     site ? `Tracker: ${site}` : '',
   ].filter(Boolean).join('\n'));
 }
+// Tech Mukul stage posts (ready / Mi Pilot / public). Skip on the first run that has this source.
+const seenStages = new Set((prev.mukul || []).map(m => m.id));
+const STAGE = { ready: 'Stable build ready (not rolling out yet)', pilot: 'Mi Pilot release (beta testers first)', public: 'Public release' };
+if ((prev.mukul || []).length) for (const m of [...(curr.mukul || [])].reverse()) {
+  if (seenStages.has(m.id)) continue;
+  messages.push([
+    `${STAGE[m.stage]} · POCO X6 Pro / Redmi K70E (duchamp)`,
+    `${m.version} · ${m.region} · Android ${m.android} · ${m.date}`,
+    m.patch ? `Security patch: ${m.patch}` : '',
+    ...m.roms.map(r => `${r.method} ROM: ${r.link}`),
+    `Source: ${m.url}`,
+    site ? `Tracker: ${site}` : '',
+  ].filter(Boolean).join('\n'));
+}
 for (const o of curr.official || []) {
   if (seenRoms.has(o.link)) continue;
   messages.push([

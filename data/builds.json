@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-17T07:41:45.511Z",
+ "generatedAt": "2026-12-21T06:39:14.978Z",
  "device": {
   "codename": "duchamp",
   "names": [
@@ -9,7 +9,8 @@
  },
  "sources": {
   "telegram": "https://t.me/miui_download",
-  "official": "https://raw.githubusercontent.com/XiaomiFirmwareUpdater/miui-updates-tracker/master/data/latest.yml"
+  "official": "https://raw.githubusercontent.com/XiaomiFirmwareUpdater/miui-updates-tracker/master/data/latest.yml",
+  "stages": "https://t.me/tech_mukul"
  },
  "telegram": [
   {
@@ -5279,6 +5280,1439 @@
    "md5": "5ec33e2aa17d1c801b73fca0dcea8ec8",
    "link": "https://cdnorg.d.miui.com/OS3.0.301.0.WNLTWXM/duchamp_tw_global_images_OS3.0.301.0.WNLTWXM_20260811.0000.00_16.0_tw_5ec33e2aa1.tgz",
    "changelog": "[System]\nUpdated the security patch to August 2026. Increased system security."
+  }
+ ],
+ "mukul": [
+  {
+   "id": 85717,
+   "url": "https://t.me/tech_mukul/85717",
+   "postedAt": "2026-12-16T09:35:17+00:00",
+   "date": "2026-12-16",
+   "region": "EEA",
+   "version": "OS4.0.1.0.XNLEUXM",
+   "android": "17",
+   "stage": "pilot",
+   "status": "Mi Pilot Release",
+   "patch": "November 2026",
+   "size": "6.7GB",
+   "roms": [
+    {
+     "method": "Recovery",
+     "link": "https://cdnorg.d.miui.com/OS4.0.1.0.XNLEUXM/duchamp_eea_global-ota_full-OS4.0.1.0.XNLEUXM-user-17.0-928b96ae80.zip"
+    }
+   ],
+   "changelogUrl": "https://t.me/TECH_MUKUL/82565"
+  },
+  {
+   "id": 85699,
+   "url": "https://t.me/tech_mukul/85699",
+   "postedAt": "2026-12-16T04:23:50+00:00",
+   "date": "2026-12-16",
+   "region": "Global",
+   "version": "OS3.0.305.0.WNLMIXM",
+   "android": "16",
+   "stage": "pilot",
+   "status": "Mi Pilot Release",
+   "patch": "November 2026",
+   "size": "2.3GB",
+   "roms": [
+    {
+     "method": "Recovery",
+     "link": "https://cdnorg.d.miui.com/OS3.0.305.0.WNLMIXM/duchamp_global-ota_full-OS3.0.305.0.WNLMIXM-user-16.0-42030e8258.zip"
+    }
+   ],
+   "changelogUrl": null
+  },
+  {
+   "id": 85450,
+   "url": "https://t.me/tech_mukul/85450",
+   "postedAt": "2026-12-11T13:11:43+00:00",
+   "date": "2026-12-11",
+   "region": "China",
+   "version": "OS4.0.1.0.XNLCNXM",
+   "android": "17",
+   "stage": "public",
+   "status": "Public Release",
+   "patch": "November 2026",
+   "size": "7.4GB",
+   "roms": [
+    {
+     "method": "Recovery",
+     "link": "https://cdnorg.d.miui.com/OS4.0.1.0.XNLCNXM/duchamp-ota_full-OS4.0.1.0.XNLCNXM-user-17.0-615c5c10a4.zip"
+    }
+   ],
+   "changelogUrl": "https://t.me/TECH_MUKUL/81339"
+  },
+  {
+   "id": 85198,
+   "url": "https://t.me/tech_mukul/85198",
+   "postedAt": "2026-12-07T10:15:08+00:00",
+   "date": "2026-12-07",
+   "region": "China",
+   "version": "OS4.0.1.0.XNLCNXM",
+   "android": "17",
+   "stage": "pilot",
+   "status": "Mi Pilot Release",
+   "patch": "November 2026",
+   "size": "7.4GB",
+   "roms": [
+    {
+     "method": "Recovery",
+     "link": "https://cdnorg.d.miui.com/OS4.0.1.0.XNLCNXM/duchamp-ota_full-OS4.0.1.0.XNLCNXM-user-17.0-615c5c10a4.zip"
+    }
+   ],
+   "changelogUrl": "https://t.me/TECH_MUKUL/81339"
+  },
+  {
+   "id": 85135,
+   "url": "https://t.me/tech_mukul/85135",
+   "postedAt": "2026-12-05T13:47:43+00:00",
+   "date": "2026-12-05",
+   "region": "EEA",
+   "version": "OS4.0.1.0.XNLEUXM",
+   "android": "17",
+   "stage": "ready",
+   "status": "Stable Update Ready",
+   "patch": null,
+   "size": null,
+   "roms": [],
+   "changelogUrl": null
+  },
+  {
+   "id": 84981,
+   "url": "https://t.me/tech_mukul/84981",
+   "postedAt": "2026-12-02T14:05:36+00:00",
+   "date": "2026-12-02",
+   "region": "Global",
+   "version": "OS3.0.305.0.WNLMIXM",
+   "android": "16",
+   "stage": "ready",
+   "status": "Stable Update Ready",
+   "patch": null,
+   "size": null,
+   "roms": [],
+   "changelogUrl": null
+  },
+  {
+   "id": 84786,
+   "url": "https://t.me/tech_mukul/84786",
+   "postedAt": "2026-11-27T17:00:47+00:00",
+   "date": "2026-11-27",
+   "region": "Global",
+   "version": "OS3.0.304.0.WNLMIXM",
+   "android": "16",
+   "stage": "ready",
+   "status": "Stable Update Ready",
+   "patch": null,
+   "size": null,
+   "roms": [],
+   "changelogUrl": null
+  },
+  {
+   "id": 84488,
+   "url": "https://t.me/tech_mukul/84488",
+   "postedAt": "2026-11-20T11:53:30+00:00",
+   "date": "2026-11-20",
+   "region": "China",
+   "version": "OS4.0.1.0.XNLCNXM",
+   "android": "17",
+   "stage": "ready",
+   "status": "Stable Update Ready",
+   "patch": null,
+   "size": null,
+   "roms": [],
+   "changelogUrl": null
+  },
+  {
+   "id": 83853,
+   "url": "https://t.me/tech_mukul/83853",
+   "postedAt": "2026-11-04T06:53:51+00:00",
+   "date": "2026-11-04",
+   "region": "EEA",
+   "version": "OS3.0.307.0.WNLEUXM",
+   "android": "16",
+   "stage": "public",
+   "status": "Public Release",
+   "patch": "October 2026",
+   "size": "6GB",
+   "roms": [
+    {
+     "method": "Recovery",
+     "link": "https://cdnorg.d.miui.com/OS3.0.307.0.WNLEUXM/duchamp_eea_global-ota_full-OS3.0.307.0.WNLEUXM-user-16.0-24a163d4d0.zip"
+    }
+   ],
+   "changelogUrl": null
+  },
+  {
+   "id": 83851,
+   "url": "https://t.me/tech_mukul/83851",
+   "postedAt": "2026-11-04T06:52:15+00:00",
+   "date": "2026-11-04",
+   "region": "India",
+   "version": "OS3.0.303.0.WNLINXM",
+   "android": "16",
+   "stage": "ready",
+   "status": "Stable Update Ready",
+   "patch": null,
+   "size": null,
+   "roms": [],
+   "changelogUrl": null
+  },
+  {
+   "id": 83850,
+   "url": "https://t.me/tech_mukul/83850",
+   "postedAt": "2026-11-04T06:51:16+00:00",
+   "date": "2026-11-04",
+   "region": "Global",
+   "version": "OS3.0.301.0.WNLMIXM",
+   "android": "16",
+   "stage": "ready",
+   "status": "Stable Update Ready",
+   "patch": null,
+   "size": null,
+   "roms": [],
+   "changelogUrl": null
+  },
+  {
+   "id": 83181,
+   "url": "https://t.me/tech_mukul/83181",
+   "postedAt": "2026-10-09T16:52:57+00:00",
+   "date": "2026-10-09",
+   "region": "Global",
+   "version": "OS3.0.10.0.WNLMIXM",
+   "android": "16",
+   "stage": "public",
+   "status": "Public Release",
+   "patch": "August 2026",
+   "size": "99MB",
+   "roms": [
+    {
+     "method": "Recovery",
+     "link": "https://cdnorg.d.miui.com/OS3.0.10.0.WNLMIXM/duchamp_global-ota_full-OS3.0.10.0.WNLMIXM-user-16.0-91604fa25b.zip"
+    }
+   ],
+   "changelogUrl": null
+  },
+  {
+   "id": 82992,
+   "url": "https://t.me/tech_mukul/82992",
+   "postedAt": "2026-09-28T09:54:12+00:00",
+   "date": "2026-09-28",
+   "region": "China",
+   "version": "OS3.0.305.0.WNLCNXM",
+   "android": "16",
+   "stage": "public",
+   "status": "Public Release",
+   "patch": "August 2026",
+   "size": "1.4GB",
+   "roms": [
+    {
+     "method": "Recovery",
+     "link": "https://cdnorg.d.miui.com/OS3.0.305.0.WNLCNXM/duchamp-ota_full-OS3.0.305.0.WNLCNXM-user-16.0-1448ea3121.zip"
+    }
+   ],
+   "changelogUrl": null
+  },
+  {
+   "id": 82938,
+   "url": "https://t.me/tech_mukul/82938",
+   "postedAt": "2026-09-24T16:55:43+00:00",
+   "date": "2026-09-24",
+   "region": "China",
+   "version": "OS3.0.305.0.WNLCNXM",
+   "android": "16",
+   "stage": "pilot",
+   "status": "Mi Pilot Release",
+   "patch": "August 2026",
+   "size": "1.4GB",
+   "roms": [
+    {
+     "method": "Recovery",
+     "link": "https://cdnorg.d.miui.com/OS3.0.305.0.WNLCNXM/duchamp-ota_full-OS3.0.305.0.WNLCNXM-user-16.0-1448ea3121.zip"
+    }
+   ],
+   "changelogUrl": null
+  },
+  {
+   "id": 82332,
+   "url": "https://t.me/tech_mukul/82332",
+   "postedAt": "2026-09-07T14:25:45+00:00",
+   "date": "2026-09-07",
+   "region": "EEA",
+   "version": "OS3.0.304.0.WNLEUXM",
+   "android": "16",
+   "stage": "public",
+   "status": "Public Release",
+   "patch": "August 2026",
+   "size": "75MB",
+   "roms": [
+    {
+     "method": "Recovery",
+     "link": "https://cdnorg.d.miui.com/OS3.0.304.0.WNLEUXM/duchamp_eea_global-ota_full-OS3.0.304.0.WNLEUXM-user-16.0-2b08f54434.zip"
+    }
+   ],
+   "changelogUrl": null
+  },
+  {
+   "id": 82066,
+   "url": "https://t.me/tech_mukul/82066",
+   "postedAt": "2026-08-31T04:24:25+00:00",
+   "date": "2026-08-31",
+   "region": "Taiwan",
+   "version": "OS3.0.301.0.WNLTWXM",
+   "android": "16",
+   "stage": "public",
+   "status": "Public Release",
+   "patch": "August 2026",
+   "size": "1.2GB",
+   "roms": [
+    {
+     "method": "Recovery",
+     "link": "https://cdnorg.d.miui.com/OS3.0.301.0.WNLTWXM/duchamp_tw_global-ota_full-OS3.0.301.0.WNLTWXM-user-16.0-f2ccb23ed2.zip"
+    }
+   ],
+   "changelogUrl": null
+  },
+  {
+   "id": 82065,
+   "url": "https://t.me/tech_mukul/82065",
+   "postedAt": "2026-08-31T04:23:34+00:00",
+   "date": "2026-08-31",
+   "region": "Russia",
+   "version": "OS3.0.302.0.WNLRUXM",
+   "android": "16",
+   "stage": "public",
+   "status": "Public Release",
+   "patch": "August 2026",
+   "size": "1.2GB",
+   "roms": [
+    {
+     "method": "Recovery",
+     "link": "https://cdnorg.d.miui.com/OS3.0.302.0.WNLRUXM/duchamp_ru_global-ota_full-OS3.0.302.0.WNLRUXM-user-16.0-3593ea299b.zip"
+    }
+   ],
+   "changelogUrl": null
+  },
+  {
+   "id": 82064,
+   "url": "https://t.me/tech_mukul/82064",
+   "postedAt": "2026-08-31T04:22:59+00:00",
+   "date": "2026-08-31",
+   "region": "Indonesia",
+   "version": "OS3.0.302.0.WNLIDXM",
+   "android": "16",
+   "stage": "public",
+   "status": "Public Release",
+   "patch": "August 2026",
+   "size": "1.2GB",
+   "roms": [
+    {
+     "method": "Recovery",
+     "link": "https://cdnorg.d.miui.com/OS3.0.302.0.WNLIDXM/duchamp_id_global-ota_full-OS3.0.302.0.WNLIDXM-user-16.0-6538a5fb9d.zip"
+    }
+   ],
+   "changelogUrl": null
+  },
+  {
+   "id": 82060,
+   "url": "https://t.me/tech_mukul/82060",
+   "postedAt": "2026-08-31T04:20:26+00:00",
+   "date": "2026-08-31",
+   "region": "India",
+   "version": "OS3.0.302.0.WNLINXM",
+   "android": "16",
+   "stage": "public",
+   "status": "Public Release",
+   "patch": "August 2026",
+   "size": "1.2GB",
+   "roms": [
+    {
+     "method": "Recovery",
+     "link": "https://cdnorg.d.miui.com/OS3.0.302.0.WNLINXM/duchamp_in_global-ota_full-OS3.0.302.0.WNLINXM-user-16.0-1d9b6b6a3f.zip"
+    }
+   ],
+   "changelogUrl": null
+  },
+  {
+   "id": 81951,
+   "url": "https://t.me/tech_mukul/81951",
+   "postedAt": "2026-08-27T15:15:32+00:00",
+   "date": "2026-08-27",
+   "region": "EEA",
+   "version": "OS3.0.304.0.WNLEUXM",
+   "android": "16",
+   "stage": "ready",
+   "status": "Stable Update Ready",
+   "patch": null,
+   "size": null,
+   "roms": [],
+   "changelogUrl": null
+  },
+  {
+   "id": 81943,
+   "url": "https://t.me/tech_mukul/81943",
+   "postedAt": "2026-08-27T14:02:14+00:00",
+   "date": "2026-08-27",
+   "region": "India",
+   "version": "OS3.0.302.0.WNLINXM",
+   "android": "16",
+   "stage": "pilot",
+   "status": "Mi Pilot Release",
+   "patch": "August 2026",
+   "size": "1.2GB",
+   "roms": [
+    {
+     "method": "Recovery",
+     "link": "https://cdnorg.d.miui.com/OS3.0.302.0.WNLINXM/duchamp_in_global-ota_full-OS3.0.302.0.WNLINXM-user-16.0-1d9b6b6a3f.zip"
+    }
+   ],
+   "changelogUrl": null
+  },
+  {
+   "id": 81505,
+   "url": "https://t.me/tech_mukul/81505",
+   "postedAt": "2026-08-17T15:18:07+00:00",
+   "date": "2026-08-17",
+   "region": "Russia",
+   "version": "OS3.0.302.0.WNLRUXM",
+   "android": "16",
+   "stage": "ready",
+   "status": "Stable Update Ready",
+   "patch": null,
+   "size": null,
+   "roms": [],
+   "changelogUrl": null
+  },
+  {
+   "id": 81504,
+   "url": "https://t.me/tech_mukul/81504",
+   "postedAt": "2026-08-17T15:16:56+00:00",
+   "date": "2026-08-17",
+   "region": "Indonesia",
+   "version": "OS3.0.302.0.WNLIDXM",
+   "android": "16",
+   "stage": "ready",
+   "status": "Stable Update Ready",
+   "patch": null,
+   "size": null,
+   "roms": [],
+   "changelogUrl": null
+  },
+  {
+   "id": 81503,
+   "url": "https://t.me/tech_mukul/81503",
+   "postedAt": "2026-08-17T15:14:46+00:00",
+   "date": "2026-08-17",
+   "region": "India",
+   "version": "OS3.0.302.0.WNLINXM",
+   "android": "16",
+   "stage": "ready",
+   "status": "Stable Update Ready",
+   "patch": null,
+   "size": null,
+   "roms": [],
+   "changelogUrl": null
+  },
+  {
+   "id": 81298,
+   "url": "https://t.me/tech_mukul/81298",
+   "postedAt": "2026-08-13T12:51:54+00:00",
+   "date": "2026-08-13",
+   "region": "Global",
+   "version": "OS3.0.9.0.WNLMIXM",
+   "android": "16",
+   "stage": "public",
+   "status": "Public Release",
+   "patch": "August 2026",
+   "size": "99MB",
+   "roms": [
+    {
+     "method": "Recovery",
+     "link": "https://cdnorg.d.miui.com/OS3.0.9.0.WNLMIXM/duchamp_global-ota_full-OS3.0.9.0.WNLMIXM-user-16.0-20cd32d00e.zip"
+    }
+   ],
+   "changelogUrl": null
+  },
+  {
+   "id": 81255,
+   "url": "https://t.me/tech_mukul/81255",
+   "postedAt": "2026-08-12T17:59:20+00:00",
+   "date": "2026-08-12",
+   "region": "Taiwan",
+   "version": "OS3.0.301.0.WNLTWXM",
+   "android": "16",
+   "stage": "ready",
+   "status": "Stable Update Ready",
+   "patch": null,
+   "size": null,
+   "roms": [],
+   "changelogUrl": null
+  },
+  {
+   "id": 81176,
+   "url": "https://t.me/tech_mukul/81176",
+   "postedAt": "2026-08-10T16:34:19+00:00",
+   "date": "2026-08-10",
+   "region": "Global",
+   "version": "OS3.0.9.0.WNLMIXM",
+   "android": "16",
+   "stage": "pilot",
+   "status": "Mi Pilot Release",
+   "patch": "August 2026",
+   "size": "99MB",
+   "roms": [
+    {
+     "method": "Recovery",
+     "link": "https://cdnorg.d.miui.com/OS3.0.9.0.WNLMIXM/duchamp_global-ota_full-OS3.0.9.0.WNLMIXM-user-16.0-20cd32d00e.zip"
+    }
+   ],
+   "changelogUrl": null
+  },
+  {
+   "id": 80740,
+   "url": "https://t.me/tech_mukul/80740",
+   "postedAt": "2026-07-29T14:50:30+00:00",
+   "date": "2026-07-29",
+   "region": "Global",
+   "version": "OS3.0.9.0.WNLMIXM",
+   "android": "16",
+   "stage": "ready",
+   "status": "Stable Update Ready",
+   "patch": null,
+   "size": null,
+   "roms": [],
+   "changelogUrl": null
+  },
+  {
+   "id": 79973,
+   "url": "https://t.me/tech_mukul/79973",
+   "postedAt": "2026-07-14T01:31:55+00:00",
+   "date": "2026-07-14",
+   "region": "Indonesia",
+   "version": "OS3.0.5.0.WNLIDXM",
+   "android": "16",
+   "stage": "public",
+   "status": "Public Release",
+   "patch": "June 2026",
+   "size": "5.9GB",
+   "roms": [
+    {
+     "method": "Recovery",
+     "link": "https://cdnorg.d.miui.com/OS3.0.5.0.WNLIDXM/duchamp_id_global-ota_full-OS3.0.5.0.WNLIDXM-user-16.0-93a91f3385.zip"
+    }
+   ],
+   "changelogUrl": null
+  },
+  {
+   "id": 79912,
+   "url": "https://t.me/tech_mukul/79912",
+   "postedAt": "2026-07-13T03:21:05+00:00",
+   "date": "2026-07-13",
+   "region": "China",
+   "version": "OS3.0.304.0.WNLCNXM",
+   "android": "16",
+   "stage": "public",
+   "status": "Full Release",
+   "patch": "June 2026",
+   "size": "152MB",
+   "roms": [
+    {
+     "method": "Recovery",
+     "link": "https://cdnorg.d.miui.com/OS3.0.304.0.WNLCNXM/duchamp-ota_full-OS3.0.304.0.WNLCNXM-user-16.0-5dc5bd9579.zip"
+    },
+    {
+     "method": "Fastboot",
+     "link": "https://cdnorg.d.miui.com/OS3.0.304.0.WNLCNXM/duchamp_images_OS3.0.304.0.WNLCNXM_20260617.0000.00_16.0_cn_e6fa23dfda.tgz"
+    }
+   ],
+   "changelogUrl": null
+  },
+  {
+   "id": 79826,
+   "url": "https://t.me/tech_mukul/79826",
+   "postedAt": "2026-07-10T10:40:32+00:00",
+   "date": "2026-07-10",
+   "region": "Indonesia",
+   "version": "OS3.0.3.0.WNLIDXM",
+   "android": "16",
+   "stage": "public",
+   "status": "Full Release",
+   "patch": "May 2026",
+   "size": "5.8GB",
+   "roms": [
+    {
+     "method": "Recovery",
+     "link": "https://cdnorg.d.miui.com/OS3.0.3.0.WNLIDXM/duchamp_id_global-ota_full-OS3.0.3.0.WNLIDXM-user-16.0-2ed5ebc274.zip"
+    },
+    {
+     "method": "Fastboot",
+     "link": "https://cdnorg.d.miui.com/OS3.0.3.0.WNLIDXM/duchamp_id_global_images_OS3.0.3.0.WNLIDXM_20260509.0000.00_16.0_id_630a7261c9.tgz"
+    }
+   ],
+   "changelogUrl": null
+  },
+  {
+   "id": 79651,
+   "url": "https://t.me/tech_mukul/79651",
+   "postedAt": "2026-07-06T12:03:28+00:00",
+   "date": "2026-07-06",
+   "region": "China",
+   "version": "OS3.0.304.0.WNLCNXM",
+   "android": "16",
+   "stage": "public",
+   "status": "Public Release",
+   "patch": "June 2026",
+   "size": "152MB",
+   "roms": [
+    {
+     "method": "Recovery",
+     "link": "https://cdnorg.d.miui.com/OS3.0.304.0.WNLCNXM/duchamp-ota_full-OS3.0.304.0.WNLCNXM-user-16.0-5dc5bd9579.zip"
+    }
+   ],
+   "changelogUrl": null
+  },
+  {
+   "id": 79648,
+   "url": "https://t.me/tech_mukul/79648",
+   "postedAt": "2026-07-06T12:00:59+00:00",
+   "date": "2026-07-06",
+   "region": "EEA",
+   "version": "OS3.0.302.0.WNLEUXM",
+   "android": "16",
+   "stage": "public",
+   "status": "Full Release",
+   "patch": null,
+   "size": "1.2GB",
+   "roms": [
+    {
+     "method": "Recovery",
+     "link": "https://cdnorg.d.miui.com/OS3.0.302.0.WNLEUXM/duchamp_eea_global-ota_full-OS3.0.302.0.WNLEUXM-user-16.0-d59a5ae41e.zip"
+    },
+    {
+     "method": "Fastboot",
+     "link": "https://cdnorg.d.miui.com/OS3.0.302.0.WNLEUXM/duchamp_eea_global_images_OS3.0.302.0.WNLEUXM_20260601.0000.00_16.0_eea_7cdacc194e.tgz"
+    }
+   ],
+   "changelogUrl": null
+  },
+  {
+   "id": 79549,
+   "url": "https://t.me/tech_mukul/79549",
+   "postedAt": "2026-07-04T00:39:42+00:00",
+   "date": "2026-07-04",
+   "region": "China",
+   "version": "OS3.0.304.0.WNLCNXM",
+   "android": "16",
+   "stage": "pilot",
+   "status": "Mi Pilot Release",
+   "patch": "June 2026",
+   "size": "152MB",
+   "roms": [
+    {
+     "method": "Recovery",
+     "link": "https://cdnorg.d.miui.com/OS3.0.304.0.WNLCNXM/duchamp-ota_full-OS3.0.304.0.WNLCNXM-user-16.0-5dc5bd9579.zip"
+    }
+   ],
+   "changelogUrl": null
+  },
+  {
+   "id": 79222,
+   "url": "https://t.me/tech_mukul/79222",
+   "postedAt": "2026-06-25T11:43:49+00:00",
+   "date": "2026-06-25",
+   "region": "EEA",
+   "version": "OS3.0.302.0.WNLEUXM",
+   "android": "16",
+   "stage": "public",
+   "status": "Public Release",
+   "patch": null,
+   "size": "1.2GB",
+   "roms": [
+    {
+     "method": "Recovery",
+     "link": "https://cdnorg.d.miui.com/OS3.0.302.0.WNLEUXM/duchamp_eea_global-ota_full-OS3.0.302.0.WNLEUXM-user-16.0-d59a5ae41e.zip"
+    }
+   ],
+   "changelogUrl": null
+  },
+  {
+   "id": 79094,
+   "url": "https://t.me/tech_mukul/79094",
+   "postedAt": "2026-06-22T11:11:15+00:00",
+   "date": "2026-06-22",
+   "region": "EEA",
+   "version": "OS3.0.302.0.WNLEUXM",
+   "android": "16",
+   "stage": "pilot",
+   "status": "Mi Pilot Release",
+   "patch": null,
+   "size": "1.2GB",
+   "roms": [
+    {
+     "method": "Recovery",
+     "link": "https://cdnorg.d.miui.com/OS3.0.302.0.WNLEUXM/duchamp_eea_global-ota_full-OS3.0.302.0.WNLEUXM-user-16.0-d59a5ae41e.zip"
+    }
+   ],
+   "changelogUrl": null
+  },
+  {
+   "id": 79001,
+   "url": "https://t.me/tech_mukul/79001",
+   "postedAt": "2026-06-19T01:44:51+00:00",
+   "date": "2026-06-19",
+   "region": "Indonesia",
+   "version": "OS3.0.5.0.WNLIDXM",
+   "android": "16",
+   "stage": "ready",
+   "status": "Stable Update Ready",
+   "patch": null,
+   "size": null,
+   "roms": [],
+   "changelogUrl": null
+  },
+  {
+   "id": 78974,
+   "url": "https://t.me/tech_mukul/78974",
+   "postedAt": "2026-06-18T04:54:44+00:00",
+   "date": "2026-06-18",
+   "region": "Indonesia",
+   "version": "OS3.0.4.0.WNLIDXM",
+   "android": "16",
+   "stage": "ready",
+   "status": "Stable Update Ready",
+   "patch": null,
+   "size": null,
+   "roms": [],
+   "changelogUrl": null
+  },
+  {
+   "id": 78962,
+   "url": "https://t.me/tech_mukul/78962",
+   "postedAt": "2026-06-17T16:00:24+00:00",
+   "date": "2026-06-17",
+   "region": "China",
+   "version": "OS3.0.304.0.WNLCNXM",
+   "android": "16",
+   "stage": "ready",
+   "status": "Stable Update Ready",
+   "patch": null,
+   "size": null,
+   "roms": [],
+   "changelogUrl": null
+  },
+  {
+   "id": 78881,
+   "url": "https://t.me/tech_mukul/78881",
+   "postedAt": "2026-06-15T15:24:19+00:00",
+   "date": "2026-06-15",
+   "region": "EEA",
+   "version": "OS3.0.6.0.WNLEUXM",
+   "android": "16",
+   "stage": "public",
+   "status": "Full Release",
+   "patch": null,
+   "size": "130MB",
+   "roms": [
+    {
+     "method": "Recovery",
+     "link": "https://cdnorg.d.miui.com/OS3.0.6.0.WNLEUXM/duchamp_eea_global-ota_full-OS3.0.6.0.WNLEUXM-user-16.0-080cd885c5.zip"
+    },
+    {
+     "method": "Fastboot",
+     "link": "https://cdnorg.d.miui.com/OS3.0.6.0.WNLEUXM/duchamp_eea_global_images_OS3.0.6.0.WNLEUXM_20260519.0000.00_16.0_eea_06223e8f01.tgz"
+    }
+   ],
+   "changelogUrl": null
+  },
+  {
+   "id": 78414,
+   "url": "https://t.me/tech_mukul/78414",
+   "postedAt": "2026-06-02T17:54:35+00:00",
+   "date": "2026-06-02",
+   "region": "Russia",
+   "version": "OS3.0.3.0.WNLRUXM",
+   "android": "16",
+   "stage": "public",
+   "status": "Full Release",
+   "patch": null,
+   "size": "5.8GB",
+   "roms": [
+    {
+     "method": "Recovery",
+     "link": "https://cdnorg.d.miui.com/OS3.0.3.0.WNLRUXM/duchamp_ru_global-ota_full-OS3.0.3.0.WNLRUXM-user-16.0-bdd9b20db1.zip"
+    },
+    {
+     "method": "Fastboot",
+     "link": "https://cdnorg.d.miui.com/OS3.0.3.0.WNLRUXM/duchamp_ru_global_images_OS3.0.3.0.WNLRUXM_20260429.0000.00_16.0_ru_0fd091b3b6.tgz"
+    }
+   ],
+   "changelogUrl": null
+  },
+  {
+   "id": 78302,
+   "url": "https://t.me/tech_mukul/78302",
+   "postedAt": "2026-06-01T12:59:03+00:00",
+   "date": "2026-06-01",
+   "region": "EEA",
+   "version": "OS3.0.302.0.WNLEUXM",
+   "android": "16",
+   "stage": "ready",
+   "status": "Stable Update Ready",
+   "patch": null,
+   "size": null,
+   "roms": [],
+   "changelogUrl": null
+  },
+  {
+   "id": 78285,
+   "url": "https://t.me/tech_mukul/78285",
+   "postedAt": "2026-06-01T10:00:34+00:00",
+   "date": "2026-06-01",
+   "region": "EEA",
+   "version": "OS3.0.6.0.WNLEUXM",
+   "android": "16",
+   "stage": "public",
+   "status": "Public Release",
+   "patch": null,
+   "size": "130MB",
+   "roms": [
+    {
+     "method": "Recovery",
+     "link": "https://cdnorg.d.miui.com/OS3.0.6.0.WNLEUXM/duchamp_eea_global-ota_full-OS3.0.6.0.WNLEUXM-user-16.0-080cd885c5.zip"
+    }
+   ],
+   "changelogUrl": null
+  },
+  {
+   "id": 78283,
+   "url": "https://t.me/tech_mukul/78283",
+   "postedAt": "2026-06-01T09:59:52+00:00",
+   "date": "2026-06-01",
+   "region": "India",
+   "version": "OS3.0.7.0.WNLINXM",
+   "android": "16",
+   "stage": "public",
+   "status": "Public Release",
+   "patch": null,
+   "size": "36MB",
+   "roms": [
+    {
+     "method": "Recovery",
+     "link": "https://cdnorg.d.miui.com/OS3.0.7.0.WNLINXM/duchamp_in_global-ota_full-OS3.0.7.0.WNLINXM-user-16.0-0f2bccd884.zip"
+    }
+   ],
+   "changelogUrl": null
+  },
+  {
+   "id": 78281,
+   "url": "https://t.me/tech_mukul/78281",
+   "postedAt": "2026-06-01T09:59:25+00:00",
+   "date": "2026-06-01",
+   "region": "Global",
+   "version": "OS3.0.8.0.WNLMIXM",
+   "android": "16",
+   "stage": "public",
+   "status": "Public Release",
+   "patch": null,
+   "size": "40MB",
+   "roms": [
+    {
+     "method": "Recovery",
+     "link": "https://cdnorg.d.miui.com/OS3.0.8.0.WNLMIXM/duchamp_global-ota_full-OS3.0.8.0.WNLMIXM-user-16.0-c51f3a7b15.zip"
+    }
+   ],
+   "changelogUrl": null
+  },
+  {
+   "id": 78169,
+   "url": "https://t.me/tech_mukul/78169",
+   "postedAt": "2026-05-29T14:08:28+00:00",
+   "date": "2026-05-29",
+   "region": "EEA",
+   "version": "OS3.0.301.0.WNLEUXM",
+   "android": "16",
+   "stage": "ready",
+   "status": "Stable Update Ready",
+   "patch": null,
+   "size": null,
+   "roms": [],
+   "changelogUrl": null
+  },
+  {
+   "id": 78081,
+   "url": "https://t.me/tech_mukul/78081",
+   "postedAt": "2026-05-28T13:22:23+00:00",
+   "date": "2026-05-28",
+   "region": "Global",
+   "version": "OS3.0.8.0.WNLMIXM",
+   "android": "16",
+   "stage": "pilot",
+   "status": "Mi Pilot Release",
+   "patch": null,
+   "size": "40MB",
+   "roms": [
+    {
+     "method": "Recovery",
+     "link": "https://cdnorg.d.miui.com/OS3.0.8.0.WNLMIXM/duchamp_global-ota_full-OS3.0.8.0.WNLMIXM-user-16.0-c51f3a7b15.zip"
+    }
+   ],
+   "changelogUrl": null
+  },
+  {
+   "id": 78074,
+   "url": "https://t.me/tech_mukul/78074",
+   "postedAt": "2026-05-28T11:22:53+00:00",
+   "date": "2026-05-28",
+   "region": "EEA",
+   "version": "OS3.0.6.0.WNLEUXM",
+   "android": "16",
+   "stage": "pilot",
+   "status": "Mi Pilot Release",
+   "patch": null,
+   "size": "130MB",
+   "roms": [
+    {
+     "method": "Recovery",
+     "link": "https://cdnorg.d.miui.com/OS3.0.6.0.WNLEUXM/duchamp_eea_global-ota_full-OS3.0.6.0.WNLEUXM-user-16.0-080cd885c5.zip"
+    }
+   ],
+   "changelogUrl": null
+  },
+  {
+   "id": 78066,
+   "url": "https://t.me/tech_mukul/78066",
+   "postedAt": "2026-05-28T08:59:00+00:00",
+   "date": "2026-05-28",
+   "region": "India",
+   "version": "OS3.0.7.0.WNLINXM",
+   "android": "16",
+   "stage": "pilot",
+   "status": "Mi Pilot Release",
+   "patch": null,
+   "size": "36MB",
+   "roms": [
+    {
+     "method": "Recovery",
+     "link": "https://cdnorg.d.miui.com/OS3.0.7.0.WNLINXM/duchamp_in_global-ota_full-OS3.0.7.0.WNLINXM-user-16.0-0f2bccd884.zip"
+    }
+   ],
+   "changelogUrl": null
+  },
+  {
+   "id": 78001,
+   "url": "https://t.me/tech_mukul/78001",
+   "postedAt": "2026-05-27T09:20:41+00:00",
+   "date": "2026-05-27",
+   "region": "India",
+   "version": "OS3.0.5.0.WNLINXM",
+   "android": "16",
+   "stage": "public",
+   "status": "Full Release",
+   "patch": null,
+   "size": "113MB",
+   "roms": [
+    {
+     "method": "Recovery",
+     "link": "https://cdnorg.d.miui.com/OS3.0.5.0.WNLINXM/duchamp_in_global-ota_full-OS3.0.5.0.WNLINXM-user-16.0-e526100bb5.zip"
+    },
+    {
+     "method": "Fastboot",
+     "link": "https://cdnorg.d.miui.com/OS3.0.5.0.WNLINXM/duchamp_in_global_images_OS3.0.5.0.WNLINXM_20260415.0000.00_16.0_in_500d77a687.tgz"
+    }
+   ],
+   "changelogUrl": null
+  },
+  {
+   "id": 78000,
+   "url": "https://t.me/tech_mukul/78000",
+   "postedAt": "2026-05-27T09:19:22+00:00",
+   "date": "2026-05-27",
+   "region": "Global",
+   "version": "OS3.0.6.0.WNLMIXM",
+   "android": "16",
+   "stage": "public",
+   "status": "Full Release",
+   "patch": null,
+   "size": "113MB",
+   "roms": [
+    {
+     "method": "Recovery",
+     "link": "https://cdnorg.d.miui.com/OS3.0.6.0.WNLMIXM/duchamp_global-ota_full-OS3.0.6.0.WNLMIXM-user-16.0-29842474e8.zip"
+    },
+    {
+     "method": "Fastboot",
+     "link": "https://cdnorg.d.miui.com/OS3.0.6.0.WNLMIXM/duchamp_global_images_OS3.0.6.0.WNLMIXM_20260415.0000.00_16.0_global_f41fae11f3.tgz"
+    }
+   ],
+   "changelogUrl": null
+  },
+  {
+   "id": 77970,
+   "url": "https://t.me/tech_mukul/77970",
+   "postedAt": "2026-05-27T01:57:52+00:00",
+   "date": "2026-05-27",
+   "region": "Indonesia",
+   "version": "OS3.0.3.0.WNLIDXM",
+   "android": "16",
+   "stage": "public",
+   "status": "Public Release",
+   "patch": null,
+   "size": "5.8GB",
+   "roms": [
+    {
+     "method": "Recovery",
+     "link": "https://cdnorg.d.miui.com/OS3.0.3.0.WNLIDXM/duchamp_id_global-ota_full-OS3.0.3.0.WNLIDXM-user-16.0-2ed5ebc274.zip"
+    }
+   ],
+   "changelogUrl": null
+  },
+  {
+   "id": 77585,
+   "url": "https://t.me/tech_mukul/77585",
+   "postedAt": "2026-05-20T02:37:54+00:00",
+   "date": "2026-05-20",
+   "region": "EEA",
+   "version": "OS3.0.6.0.WNLEUXM",
+   "android": "16",
+   "stage": "ready",
+   "status": "Stable Update Ready",
+   "patch": null,
+   "size": null,
+   "roms": [],
+   "changelogUrl": null
+  },
+  {
+   "id": 77584,
+   "url": "https://t.me/tech_mukul/77584",
+   "postedAt": "2026-05-20T02:37:40+00:00",
+   "date": "2026-05-20",
+   "region": "India",
+   "version": "OS3.0.7.0.WNLINXM",
+   "android": "16",
+   "stage": "ready",
+   "status": "Stable Update Ready",
+   "patch": null,
+   "size": null,
+   "roms": [],
+   "changelogUrl": null
+  },
+  {
+   "id": 77583,
+   "url": "https://t.me/tech_mukul/77583",
+   "postedAt": "2026-05-20T02:37:22+00:00",
+   "date": "2026-05-20",
+   "region": "Global",
+   "version": "OS3.0.8.0.WNLMIXM",
+   "android": "16",
+   "stage": "ready",
+   "status": "Stable Update Ready",
+   "patch": null,
+   "size": null,
+   "roms": [],
+   "changelogUrl": null
+  },
+  {
+   "id": 77438,
+   "url": "https://t.me/tech_mukul/77438",
+   "postedAt": "2026-05-17T14:22:25+00:00",
+   "date": "2026-05-17",
+   "region": "Indonesia",
+   "version": "OS3.0.3.0.WNLIDXM",
+   "android": "16",
+   "stage": "pilot",
+   "status": "Mi Pilot Release",
+   "patch": "April 2026",
+   "size": "5.8GB",
+   "roms": [
+    {
+     "method": "Recovery",
+     "link": "https://cdnorg.d.miui.com/OS3.0.3.0.WNLIDXM/duchamp_id_global-ota_full-OS3.0.3.0.WNLIDXM-user-16.0-2ed5ebc274.zip"
+    }
+   ],
+   "changelogUrl": null
+  },
+  {
+   "id": 77210,
+   "url": "https://t.me/tech_mukul/77210",
+   "postedAt": "2026-05-13T05:08:28+00:00",
+   "date": "2026-05-13",
+   "region": "Taiwan",
+   "version": "OS3.0.3.0.WNLTWXM",
+   "android": "16",
+   "stage": "public",
+   "status": "Full Release",
+   "patch": null,
+   "size": "5.8GB",
+   "roms": [
+    {
+     "method": "Recovery",
+     "link": "https://cdnorg.d.miui.com/OS3.0.3.0.WNLTWXM/duchamp_tw_global-ota_full-OS3.0.3.0.WNLTWXM-user-16.0-448970bc64.zip"
+    },
+    {
+     "method": "Fastboot",
+     "link": "https://cdnorg.d.miui.com/OS3.0.3.0.WNLTWXM/duchamp_tw_global_images_OS3.0.3.0.WNLTWXM_20260421.0000.00_16.0_tw_61dfd5ed87.tgz"
+    }
+   ],
+   "changelogUrl": null
+  },
+  {
+   "id": 77190,
+   "url": "https://t.me/tech_mukul/77190",
+   "postedAt": "2026-05-12T17:05:02+00:00",
+   "date": "2026-05-12",
+   "region": "India",
+   "version": "OS3.0.6.0.WNLINXM",
+   "android": "16",
+   "stage": "ready",
+   "status": "Stable Update Ready",
+   "patch": null,
+   "size": null,
+   "roms": [],
+   "changelogUrl": null
+  },
+  {
+   "id": 77162,
+   "url": "https://t.me/tech_mukul/77162",
+   "postedAt": "2026-05-12T09:56:25+00:00",
+   "date": "2026-05-12",
+   "region": "Taiwan",
+   "version": "OS3.0.3.0.WNLTWXM",
+   "android": "16",
+   "stage": "public",
+   "status": "Public Release",
+   "patch": null,
+   "size": "5.8GB",
+   "roms": [
+    {
+     "method": "Recovery",
+     "link": "https://cdnorg.d.miui.com/OS3.0.3.0.WNLTWXM/duchamp_tw_global-ota_full-OS3.0.3.0.WNLTWXM-user-16.0-448970bc64.zip"
+    }
+   ],
+   "changelogUrl": null
+  },
+  {
+   "id": 77160,
+   "url": "https://t.me/tech_mukul/77160",
+   "postedAt": "2026-05-12T09:54:43+00:00",
+   "date": "2026-05-12",
+   "region": "Russia",
+   "version": "OS3.0.3.0.WNLRUXM",
+   "android": "16",
+   "stage": "public",
+   "status": "Public Release",
+   "patch": null,
+   "size": "5.8GB",
+   "roms": [
+    {
+     "method": "Recovery",
+     "link": "https://cdnorg.d.miui.com/OS3.0.3.0.WNLRUXM/duchamp_ru_global-ota_full-OS3.0.3.0.WNLRUXM-user-16.0-bdd9b20db1.zip"
+    }
+   ],
+   "changelogUrl": null
+  },
+  {
+   "id": 77027,
+   "url": "https://t.me/tech_mukul/77027",
+   "postedAt": "2026-05-10T07:09:45+00:00",
+   "date": "2026-05-10",
+   "region": "Russia",
+   "version": "OS3.0.3.0.WNLRUXM",
+   "android": "16",
+   "stage": "pilot",
+   "status": "Mi Pilot Release",
+   "patch": null,
+   "size": "5.8GB",
+   "roms": [
+    {
+     "method": "Recovery",
+     "link": "https://cdnorg.d.miui.com/OS3.0.3.0.WNLRUXM/duchamp_ru_global-ota_full-OS3.0.3.0.WNLRUXM-user-16.0-bdd9b20db1.zip"
+    }
+   ],
+   "changelogUrl": null
+  },
+  {
+   "id": 76944,
+   "url": "https://t.me/tech_mukul/76944",
+   "postedAt": "2026-05-08T18:06:57+00:00",
+   "date": "2026-05-08",
+   "region": "Indonesia",
+   "version": "OS3.0.3.0.WNLIDXM",
+   "android": "16",
+   "stage": "ready",
+   "status": "Stable Update Ready",
+   "patch": null,
+   "size": null,
+   "roms": [],
+   "changelogUrl": null
+  },
+  {
+   "id": 76914,
+   "url": "https://t.me/tech_mukul/76914",
+   "postedAt": "2026-05-08T03:18:35+00:00",
+   "date": "2026-05-08",
+   "region": "China",
+   "version": "OS3.0.303.0.WNLCNXM",
+   "android": "16",
+   "stage": "public",
+   "status": "Full Release",
+   "patch": null,
+   "size": "6.2GB",
+   "roms": [
+    {
+     "method": "Recovery",
+     "link": "https://cdnorg.d.miui.com/OS3.0.303.0.WNLCNXM/duchamp-ota_full-OS3.0.303.0.WNLCNXM-user-16.0-6d0030ea4e.zip"
+    },
+    {
+     "method": "Fastboot",
+     "link": "https://cdnorg.d.miui.com/OS3.0.303.0.WNLCNXM/duchamp_images_OS3.0.303.0.WNLCNXM_20260410.0000.00_16.0_cn_8a097d5c8e.tgz"
+    }
+   ],
+   "changelogUrl": null
+  },
+  {
+   "id": 76579,
+   "url": "https://t.me/tech_mukul/76579",
+   "postedAt": "2026-04-29T14:41:22+00:00",
+   "date": "2026-04-29",
+   "region": "Russia",
+   "version": "OS3.0.3.0.WNLRUXM",
+   "android": "16",
+   "stage": "ready",
+   "status": "Stable Update Ready",
+   "patch": null,
+   "size": null,
+   "roms": [],
+   "changelogUrl": null
+  },
+  {
+   "id": 76484,
+   "url": "https://t.me/tech_mukul/76484",
+   "postedAt": "2026-04-27T13:17:23+00:00",
+   "date": "2026-04-27",
+   "region": "India",
+   "version": "OS3.0.5.0.WNLINXM",
+   "android": "16",
+   "stage": "public",
+   "status": "Public Release",
+   "patch": null,
+   "size": "113MB",
+   "roms": [
+    {
+     "method": "Recovery",
+     "link": "https://cdnorg.d.miui.com/OS3.0.5.0.WNLINXM/duchamp_in_global-ota_full-OS3.0.5.0.WNLINXM-user-16.0-e526100bb5.zip"
+    }
+   ],
+   "changelogUrl": null
+  },
+  {
+   "id": 76355,
+   "url": "https://t.me/tech_mukul/76355",
+   "postedAt": "2026-04-24T14:11:54+00:00",
+   "date": "2026-04-24",
+   "region": "India",
+   "version": "OS3.0.5.0.WNLINXM",
+   "android": "16",
+   "stage": "pilot",
+   "status": "Mi Pilot Release",
+   "patch": null,
+   "size": "113MB",
+   "roms": [
+    {
+     "method": "Recovery",
+     "link": "https://cdnorg.d.miui.com/OS3.0.5.0.WNLINXM/duchamp_in_global-ota_full-OS3.0.5.0.WNLINXM-user-16.0-e526100bb5.zip"
+    }
+   ],
+   "changelogUrl": null
+  },
+  {
+   "id": 76232,
+   "url": "https://t.me/tech_mukul/76232",
+   "postedAt": "2026-04-22T01:52:12+00:00",
+   "date": "2026-04-22",
+   "region": "Taiwan",
+   "version": "OS3.0.3.0.WNLTWXM",
+   "android": "16",
+   "stage": "ready",
+   "status": "Stable Update Ready",
+   "patch": null,
+   "size": null,
+   "roms": [],
+   "changelogUrl": null
+  },
+  {
+   "id": 76144,
+   "url": "https://t.me/tech_mukul/76144",
+   "postedAt": "2026-04-18T11:44:21+00:00",
+   "date": "2026-04-18",
+   "region": "China",
+   "version": "OS3.0.303.0.WNLCNXM",
+   "android": "16",
+   "stage": "public",
+   "status": "Public Release",
+   "patch": null,
+   "size": "6.2GB",
+   "roms": [
+    {
+     "method": "Recovery",
+     "link": "https://cdnorg.d.miui.com/OS3.0.303.0.WNLCNXM/duchamp-ota_full-OS3.0.303.0.WNLCNXM-user-16.0-6d0030ea4e.zip"
+    }
+   ],
+   "changelogUrl": null
+  },
+  {
+   "id": 76033,
+   "url": "https://t.me/tech_mukul/76033",
+   "postedAt": "2026-04-15T12:54:47+00:00",
+   "date": "2026-04-15",
+   "region": "China",
+   "version": "OS3.0.303.0.WNLCNXM",
+   "android": "16",
+   "stage": "pilot",
+   "status": "Mi Pilot Release",
+   "patch": null,
+   "size": "6.2GB",
+   "roms": [
+    {
+     "method": "Recovery",
+     "link": "https://cdnorg.d.miui.com/OS3.0.303.0.WNLCNXM/duchamp-ota_full-OS3.0.303.0.WNLCNXM-user-16.0-6d0030ea4e.zip"
+    }
+   ],
+   "changelogUrl": null
+  },
+  {
+   "id": 75873,
+   "url": "https://t.me/tech_mukul/75873",
+   "postedAt": "2026-04-10T18:25:21+00:00",
+   "date": "2026-04-10",
+   "region": "China",
+   "version": "OS3.0.303.0.WNLCNXM",
+   "android": "16",
+   "stage": "ready",
+   "status": "Stable Update Ready",
+   "patch": null,
+   "size": null,
+   "roms": [],
+   "changelogUrl": null
+  },
+  {
+   "id": 75831,
+   "url": "https://t.me/tech_mukul/75831",
+   "postedAt": "2026-04-09T18:06:20+00:00",
+   "date": "2026-04-09",
+   "region": "China",
+   "version": "OS3.0.302.0.WNLCNXM",
+   "android": "16",
+   "stage": "ready",
+   "status": "Stable Update Ready",
+   "patch": null,
+   "size": null,
+   "roms": [],
+   "changelogUrl": null
+  },
+  {
+   "id": 75276,
+   "url": "https://t.me/tech_mukul/75276",
+   "postedAt": "2026-03-29T02:37:34+00:00",
+   "date": "2026-03-29",
+   "region": "China",
+   "version": "OS3.0.301.0.WNLCNXM",
+   "android": "16",
+   "stage": "ready",
+   "status": "Stable Update Ready",
+   "patch": null,
+   "size": null,
+   "roms": [],
+   "changelogUrl": null
+  },
+  {
+   "id": 75234,
+   "url": "https://t.me/tech_mukul/75234",
+   "postedAt": "2026-03-27T12:08:06+00:00",
+   "date": "2026-03-27",
+   "region": "Taiwan",
+   "version": "OS3.0.2.0.WNLTWXM",
+   "android": "16",
+   "stage": "ready",
+   "status": "Stable Update Ready",
+   "patch": null,
+   "size": null,
+   "roms": [],
+   "changelogUrl": null
+  },
+  {
+   "id": 75233,
+   "url": "https://t.me/tech_mukul/75233",
+   "postedAt": "2026-03-27T12:07:57+00:00",
+   "date": "2026-03-27",
+   "region": "Russia",
+   "version": "OS3.0.2.0.WNLRUXM",
+   "android": "16",
+   "stage": "ready",
+   "status": "Stable Update Ready",
+   "patch": null,
+   "size": null,
+   "roms": [],
+   "changelogUrl": null
+  },
+  {
+   "id": 75232,
+   "url": "https://t.me/tech_mukul/75232",
+   "postedAt": "2026-03-27T12:07:44+00:00",
+   "date": "2026-03-27",
+   "region": "Indonesia",
+   "version": "OS3.0.2.0.WNLIDXM",
+   "android": "16",
+   "stage": "ready",
+   "status": "Stable Update Ready",
+   "patch": null,
+   "size": null,
+   "roms": [],
+   "changelogUrl": null
+  },
+  {
+   "id": 74943,
+   "url": "https://t.me/tech_mukul/74943",
+   "postedAt": "2026-03-21T02:20:22+00:00",
+   "date": "2026-03-21",
+   "region": "Indonesia",
+   "version": "OS3.0.1.0.WNLIDXM",
+   "android": "16",
+   "stage": "ready",
+   "status": "Stable Update Ready",
+   "patch": null,
+   "size": null,
+   "roms": [],
+   "changelogUrl": null
+  },
+  {
+   "id": 74941,
+   "url": "https://t.me/tech_mukul/74941",
+   "postedAt": "2026-03-21T02:19:55+00:00",
+   "date": "2026-03-21",
+   "region": "Taiwan",
+   "version": "OS3.0.1.0.WNLTWXM",
+   "android": "16",
+   "stage": "ready",
+   "status": "Stable Update Ready",
+   "patch": null,
+   "size": null,
+   "roms": [],
+   "changelogUrl": null
+  },
+  {
+   "id": 74933,
+   "url": "https://t.me/tech_mukul/74933",
+   "postedAt": "2026-03-20T14:14:34+00:00",
+   "date": "2026-03-20",
+   "region": "Russia",
+   "version": "OS3.0.1.0.WNLRUXM",
+   "android": "16",
+   "stage": "ready",
+   "status": "Stable Update Ready",
+   "patch": null,
+   "size": null,
+   "roms": [],
+   "changelogUrl": null
   }
  ]
 }

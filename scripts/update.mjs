@@ -6,6 +6,9 @@
 //     (builds detected on Xiaomi's update server, not downloadable) and #release builds.
 //  2. XiaomiFirmwareUpdater miui-updates-tracker data/latest.yml on GitHub: the latest
 //     official Recovery/Fastboot ROM per region, with size, MD5 and direct CDN link.
+//  3. Tech Mukul's public Telegram channel (@tech_mukul): rollout stage of each release
+//     ("Stable Update Ready", "Mi Pilot Release" = beta testers first, "Public/Full Release"),
+//     security patch, package size and direct download links.
 //
 // Usage: node scripts/update.mjs            (Node 18+; no dependencies)
 
@@ -67,9 +70,10 @@ async function get(url) {
 }
 
 // Parse one t.me/s/ page into raw posts.
-function parsePage(html) {
+function parsePage(html, channel = CHANNEL) {
   const posts = [];
-  const chunks = html.split(`data-post="${CHANNEL}/`).slice(1);
+  // Channel names in data-post keep their own capitalisation (e.g. TECH_MUKUL).
+  const chunks = html.split(new RegExp(`data-post="${channel}/`, 'i')).slice(1);
   for (const chunk of chunks) {
     const id = Number(chunk.slice(0, chunk.indexOf('"')));
     const textMatch = chunk.match(/class="tgme_widget_message_text js-message_text"[^>]*>([\s\S]*?)<\/div>/);
@@ -247,12 +251,85 @@ async function fetchOfficial() {
   return mine;
 }
 
+/* ---------- Tech Mukul: rollout stages ---------- */
+const MUKUL = 'tech_mukul';
+const MUKUL_QUERIES = [
+  '#Duchamp', '#POCOX6Pro', '#REDMIK70E',
+  ...['V', 'W', 'X', 'Y'].flatMap(l => REGIONS.map(r => `${l}NL${r}XM`)),
+];
+const MUKUL_PAGES = 3;
+const MONTH = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
+
+// "Status: Mi Pilot Release" / "Public Release" / "Full Release", or a "Stable Update Ready" post.
+// NL in the version suffix is duchamp's device code, so any OS…?NL??XM version is a duchamp build.
+function toStage(p) {
+  const v = p.text.match(/\b(OS\d+\.\d+\.\d+\.\d+\.([A-Z])NL([A-Z]{2})XM)\b/);
+  if (!v) return null;
+  const [, version, letter, rc] = v;
+  const status = (p.text.match(/Status:\s*([^\n]+)/) || [])[1] || '';
+  const stage = /Update Ready|\bREADY\b/.test(p.text) && !/Update Released/i.test(p.text) ? 'ready'
+    : /Mi Pilot/i.test(status) ? 'pilot'
+    : /(Public|Full|Stable) Release/i.test(status) ? 'public'
+    : null;
+  if (!stage) return null;
+  const rel = p.text.match(/Release:\s*(\d{1,2})(?:st|nd|rd|th)?\s+([A-Za-z]{3})[a-z]*\s+(\d{4})/);
+  const date = rel && MONTH[rel[2].toLowerCase()]
+    ? `${rel[3]}-${String(MONTH[rel[2].toLowerCase()]).padStart(2, '0')}-${rel[1].padStart(2, '0')}`
+    : p.postedAt?.slice(0, 10) ?? null;
+  const roms = [];
+  for (const l of p.links) {
+    const m = /^(Recovery|Fastboot) ROM$/i.exec(l.label);
+    if (m && /\.(zip|tgz)(\?|$)/.test(l.href)) roms.push({ method: m[1][0].toUpperCase() + m[1].slice(1).toLowerCase(), link: l.href });
+  }
+  // Prefer the cdnorg "Mirror" link (Xiaomi's main CDN) when the post has one.
+  for (const r of roms) {
+    const file = r.link.split('/').pop();
+    const mirror = p.links.find(l => /^Mirror$/i.test(l.label) && l.href.endsWith('/' + file));
+    if (mirror) r.link = mirror.href;
+  }
+  return {
+    id: p.id,
+    url: `https://t.me/${MUKUL}/${p.id}`,
+    postedAt: p.postedAt,
+    date,
+    region: (REGION[rc] || [rc])[0],
+    version,
+    android: (p.text.match(/Android:\s*([\d.]+)/) || [])[1] || ANDROID[letter] || null,
+    stage,
+    status: stage === 'ready' ? 'Stable Update Ready' : status.trim(),
+    patch: ((p.text.match(/Security Patch:\s*([A-Za-z]+ \d{4})/) || [])[1]) || null,
+    size: ((p.text.match(/package size:\s*([\d.]+\s*[KMG]B)/i) || [])[1]) || null,
+    roms,
+    changelogUrl: (p.links.find(l => /t\.me\/TECH_MUKUL\/\d+/i.test(l.href) && /Changelog/i.test(p.text)) || {}).href || null,
+  };
+}
+
+async function scrapeMukul(known) {
+  const posts = new Map(known.map(b => [b.id, b]));
+  const startSize = posts.size;
+  for (const q of MUKUL_QUERIES) {
+    let before = null;
+    for (let page = 1; page <= MUKUL_PAGES; page++) {
+      const url = `https://t.me/s/${MUKUL}?q=${encodeURIComponent(q)}${before ? `&before=${before}` : ''}`;
+      const { posts: raw, before: next } = parsePage(await get(url), MUKUL);
+      let hits = 0;
+      for (const p of raw) { const b = toStage(p); if (b) { hits++; posts.set(b.id, b); } }
+      if (hits) console.log(`  tech_mukul q="${q}" page ${page}: ${hits} duchamp posts`);
+      await sleep(700);
+      if (!next || next === before) break;
+      before = next;
+    }
+  }
+  console.log(`Tech Mukul: ${posts.size} duchamp posts (${posts.size - startSize} new)`);
+  return [...posts.values()].sort((a, b) => b.id - a.id);
+}
+
 let previous = { telegram: [], official: [] };
 try {
   previous = JSON.parse(await readFile(OUT, 'utf8'));
 } catch {}
 
-const [telegram, latestOfficial] = await Promise.all([
+const [telegram, latestOfficial, mukul] = await Promise.all([
   scrapeTelegram(previous.telegram || []).catch(e => {
     console.warn(`Telegram scrape failed (${e.message}); keeping previous data`);
     return previous.telegram || [];
@@ -260,6 +337,10 @@ const [telegram, latestOfficial] = await Promise.all([
   fetchOfficial().catch(e => {
     console.warn(`XiaomiFirmwareUpdater fetch failed (${e.message}); keeping previous data`);
     return [];
+  }),
+  scrapeMukul(previous.mukul || []).catch(e => {
+    console.warn(`Tech Mukul scrape failed (${e.message}); keeping previous data`);
+    return previous.mukul || [];
   }),
 ]);
 // latest.yml only holds the newest ROM per region and type: keep older ones from earlier runs.
@@ -273,9 +354,11 @@ const data = {
   sources: {
     telegram: `https://t.me/${CHANNEL}`,
     official: XFU_LATEST,
+    stages: `https://t.me/${MUKUL}`,
   },
   telegram,
   official,
+  mukul,
 };
 
 await mkdir(dirname(OUT), { recursive: true });
