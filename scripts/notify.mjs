@@ -57,6 +57,18 @@ if ((prev.mukul || []).length) for (const m of [...(curr.mukul || [])].reverse()
     site ? `Tracker: ${site}` : '',
   ].filter(Boolean).join('\n'));
 }
+// Xiaomi's server started offering a build to every phone. Skip on the first run that has this source.
+const seenServer = new Set((prev.server || []).map(s => `${s.region}|${s.version}`));
+if ((prev.server || []).length) for (const s of curr.server || []) {
+  if (seenServer.has(`${s.region}|${s.version}`)) continue;
+  messages.push([
+    `Now rolled out to every phone · duchamp ${s.region}`,
+    `${s.version} · Android ${s.android}${s.size ? ` · ${s.size}` : ''}`,
+    `Recovery ROM: ${s.link}`,
+    s.md5 ? `MD5: ${s.md5}` : '',
+    site ? `Tracker: ${site}` : '',
+  ].filter(Boolean).join('\n'));
+}
 for (const o of curr.official || []) {
   if (seenRoms.has(o.link)) continue;
   messages.push([

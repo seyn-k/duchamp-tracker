@@ -86,6 +86,9 @@ td.v{font:600 14px/1.35 ui-monospace,Consolas,monospace}
 .lane .d.p{width:12px;height:12px;margin-left:-6px;bottom:2px;background:var(--panel);border:2px solid var(--rel);opacity:1}
 .kp{display:inline-block;width:10px;height:10px;border-radius:50%;border:2px solid var(--rel);vertical-align:-1px;margin-right:6px}
 .stg{display:block;font-size:12.5px;color:var(--mute)}
+.cell .srv{display:block;font-size:12.5px;color:var(--mute);margin-top:2px}
+.cell .srv b{font:600 12.5px ui-monospace,Consolas,monospace;color:var(--ink)}
+.cell .srv.all::before{content:"✓ ";color:var(--int)}
 details{font-size:14px}
 summary{cursor:pointer;color:var(--mute)}
 details pre{white-space:pre-wrap;margin:6px 0 0;font:13px/1.45 ui-monospace,Consolas,monospace}
@@ -294,9 +297,9 @@ footer{padding-bottom:96px}
  <form id="chatForm"><input id="chatIn" type="text" autocomplete="off" placeholder="Ask about ROMs, updates, flashing…" aria-label="Your question"><button type="submit">Send</button></form>
 </section>
 
-<footer class="band">
+<footer class="band" id="sources">
  <div class="wrap">
-  <p><strong>Sources.</strong> Internal and release posts: <a href="https://t.me/miui_download">HyperOS Updates Download by XiaomiTime</a> (public Telegram channel, tags <code>#internal</code> and <code>#release</code>). Official ROM files: <a href="https://github.com/XiaomiFirmwareUpdater/miui-updates-tracker">XiaomiFirmwareUpdater miui-updates-tracker</a>. Rollout stages, security patch and extra download links: <a href="https://t.me/tech_mukul">Tech Mukul</a> (public Telegram channel). <strong>Stages:</strong> <em>Ready</em> means Xiaomi has finished a stable build but is not rolling it out yet. <em>Mi Pilot</em> means it is going to beta testers first. <em>Release</em> means everyone can get it. A release with no stage information is counted as public. Each log row links to its source post.</p>
+  <p><strong>Sources.</strong> Internal and release posts: <a href="https://t.me/miui_download">HyperOS Updates Download by XiaomiTime</a> (public Telegram channel, tags <code>#internal</code> and <code>#release</code>). Official ROM files: <a href="https://github.com/XiaomiFirmwareUpdater/miui-updates-tracker">XiaomiFirmwareUpdater miui-updates-tracker</a>. Rollout stages, security patch and extra download links: <a href="https://t.me/tech_mukul">Tech Mukul</a> (public Telegram channel). Every 3 hours the tracker also asks <strong>Xiaomi's own update server</strong> what it offers a phone with no account in each region, the same request the phone's updater sends. Builds still in a staged or Mi Pilot rollout are not offered that way, so that answer shows what every phone gets. <strong>Stages:</strong> <em>Ready</em> means Xiaomi has finished a stable build but is not rolling it out yet. <em>Mi Pilot</em> means it is going to beta testers first. <em>Release</em> means everyone can get it. A release with no stage information is counted as public. Each log row links to its source post.</p>
   <p><strong>What “internal” means.</strong> An internal build was seen on Xiaomi's update server during testing. It cannot be downloaded, and Xiaomi may change, delay or drop it before any public release. Builds ending in <code>.PRE</code> are daily test builds; the six digits after <code>OS4.0.</code> are the build date (YYMMDD).</p>
   <p><strong>Alerts.</strong> Follow new builds with the <a href="feed.xml">RSS feed</a> in any feed reader.</p>
   <p>Not affiliated with Xiaomi or POCO. Refresh the data with <code>node scripts/update.mjs</code>.</p>
@@ -362,6 +365,12 @@ const fromMukul = m => {
     type: m.stage === 'ready' ? 'ready' : 'release', stage: m.stage, patch: m.patch, otaSize: m.size, changelog: '' };
   return m.roms.length ? m.roms.map(r => ({ ...base, method: r.method, link: r.link })) : [{ ...base, link: null }];
 };
+// Xiaomi's update server, asked anonymously: the build rolled out to every phone in a region.
+const SERVER = 'Xiaomi update server';
+const fromServer = o => ({ id: 0, url: '#sources', src: SERVER, date: o.firstSeen.slice(0, 10), region: o.region, version: o.version,
+  android: o.android, type: 'release', method: o.method, link: o.link, changelog: o.changelog || '', serverSize: o.size, md5: o.md5 });
+let serverNow = [];
+const offeredTo = region => serverNow.filter(o => o.region === region).sort((a, b) => b.lastSeen.localeCompare(a.lastSeen))[0] || null;
 const STAGE_NAME = { internal: 'Internal', ready: 'Ready', pilot: 'Mi Pilot', release: 'Release' };
 
 // One row per (region, version, type): a build is often posted more than once
@@ -387,8 +396,11 @@ function group(posts) {
     // Tech Mukul's stages for this version. A public post wins; a Mi Pilot post alone means beta testers only.
     const stages = g.posts.filter(p => p.src === MUKUL);
     const pub = stages.find(p => p.stage === 'public'), pilot = stages.find(p => p.stage === 'pilot');
+    // Offered by Xiaomi's server to an anonymous phone: rolled out to everyone, whatever else was posted.
+    const srv = g.posts.find(p => p.src === SERVER);
     if (pilot) g.pilotDate = pilot.date;
     if (pub) g.publicDate = pub.date;
+    else if (srv && pilot) g.publicDate = srv.date;
     else if (pilot) g.type = 'pilot';
   }
   // A "ready" build that later shipped is shown once, as its release or Mi Pilot row.
@@ -461,6 +473,13 @@ function renderBoard(sum) {
   };
   const stageLine = (b, label, cls) => b
     ? `<span class="stage ${cls}">${label}: <b>${ver(b.version)}</b> · ${esc(fmt(b.date))}</span>` : '';
+  // What Xiaomi's server gives every phone, next to the newest public release.
+  const serverLine = s => {
+    const o = offeredTo(s.r);
+    if (!o) return '';
+    if (s.rel && o.version === s.rel.version) return `<span class="srv all">Rolled out to every phone</span>`;
+    return `<span class="srv">Still rolling out in stages. Every phone gets <b>${ver(o.version)}</b></span>`;
+  };
   const mine = myRegion();
   sum = [...sum].sort((a, b) => (b.r === mine) - (a.r === mine));
   $('rows').innerHTML = sum.map(s => {
@@ -471,7 +490,7 @@ function renderBoard(sum) {
     const dots = s.mine.filter(b => day(b.date) >= start && b.type in z)
       .sort((a, b) => z[a.type] - z[b.type])
       .map(b => `<span class="d ${b.type === 'release' ? 'r' : b.type === 'pilot' ? 'p' : ''}" style="left:${pos(b.date).toFixed(2)}%" title="${esc(STAGE_NAME[b.type])} ${esc(b.version)} · ${esc(fmt(b.date))}"></span>`).join('');
-    return `<div class="row${s.r === mine ? ' mine' : ''}"><span class="rg">${esc(s.r)}${s.r === mine ? '<span class="you">Your region</span>' : ''}</span>${cell(s.rel, 'Release', patchLine(s.r) + stageLine(s.pilot, 'Mi Pilot (beta)', 'pl') + stageLine(s.ready, 'Ready, not rolling out', 'rd'))}${cell(s.int, 'Internal')}<div class="lane" aria-label="${esc(s.r)} builds in the last ${DAYS} days">${dots}</div><p class="sum">Last ${DAYS} days: <b>${nInt}</b> internal${nPilot ? ` · <b>${nPilot}</b> Mi Pilot` : ''} · <b>${nRel}</b> release${nRel === 1 ? '' : 's'}</p></div>`;
+    return `<div class="row${s.r === mine ? ' mine' : ''}"><span class="rg">${esc(s.r)}${s.r === mine ? '<span class="you">Your region</span>' : ''}</span>${cell(s.rel, 'Release', serverLine(s) + patchLine(s.r) + stageLine(s.pilot, 'Mi Pilot (beta)', 'pl') + stageLine(s.ready, 'Ready, not rolling out', 'rd'))}${cell(s.int, 'Internal')}<div class="lane" aria-label="${esc(s.r)} builds in the last ${DAYS} days">${dots}</div><p class="sum">Last ${DAYS} days: <b>${nInt}</b> internal${nPilot ? ` · <b>${nPilot}</b> Mi Pilot` : ''} · <b>${nRel}</b> release${nRel === 1 ? '' : 's'}</p></div>`;
   }).join('');
   const ticks = [];
   for (let d = new Date(start.getFullYear(), start.getMonth() + 1, 1); d <= end; d.setMonth(d.getMonth() + 1)) {
@@ -494,6 +513,7 @@ function renderLog() {
       ...tg.map((p, i) => `<a href="${esc(p.url)}">Telegram post${tg.length > 1 ? ' ' + (i + 1) : ''}</a>`),
       ...mk.map(p => `<a href="${esc(p.url)}">Tech Mukul${mk.length > 1 ? ` (${esc(STAGE_NAME[p.stage === 'public' ? 'release' : p.stage])})` : ''}</a>`),
       ...(b.posts.some(p => p.src === 'XiaomiFirmwareUpdater') ? [`<a href="${XFU}">XiaomiFirmwareUpdater</a>`] : []),
+      ...(b.posts.some(p => p.src === SERVER) ? ['Offered to every phone by Xiaomi\'s server'] : []),
     ].join(' · ');
     const stg = [
       b.pilotDate && b.publicDate ? `Mi Pilot ${fmt(b.pilotDate)}, public ${fmt(b.publicDate)}` : '',
@@ -557,7 +577,8 @@ async function start() {
   }
   const render = (official, live) => {
     officialNow = official;
-    builds = group([...(data.telegram || []), ...official.map(fromOfficial), ...(data.mukul || []).flatMap(fromMukul)]);
+    serverNow = data.server || [];
+    builds = group([...(data.telegram || []), ...official.map(fromOfficial), ...(data.mukul || []).flatMap(fromMukul), ...serverNow.map(fromServer)]);
     const sum = summary();
     renderTop(sum, data.generatedAt);
     renderBoard(sum);
@@ -665,6 +686,8 @@ function statusReply(region) {
   for (const s of sum) {
     const parts = [{ b: s.r + ': ' }];
     parts.push(s.rel ? `release ${s.rel.version} (${fmt(s.rel.publicDate || s.rel.date)})` : 'no release tracked');
+    const all = offeredTo(s.r);
+    if (all && s.rel && all.version !== s.rel.version) parts.push(`, still rolling out in stages (every phone gets ${all.version})`);
     if (s.pilot) parts.push(`; Mi Pilot (beta) ${s.pilot.version} (${fmt(s.pilot.date)})`);
     if (s.ready) parts.push(`; stable ${s.ready.version} ready, not rolling out yet (${fmt(s.ready.date)})`);
     // Show the internal build when it is newer, or belongs to a higher HyperOS than the release.
@@ -897,7 +920,9 @@ function checkLines(raw) {
     lines.unshift(L({ b: 'Update available.' }));
     lines.push(L(`Newest ${region} public release: `, { b: latest.version }, ` · Android ${latest.android} · ${fmt(latest.publicDate || latest.date)}. You are ${newer.length} release${newer.length === 1 ? '' : 's'} behind.`));
     if (+osOf(latest.version) > +m[1]) lines.push(L(`It is a HyperOS ${osOf(latest.version)} update.`));
-    lines.push(L('Check Settings › About phone for the OTA first: Xiaomi rolls updates out in stages.'));
+    const all = offeredTo(region);
+    if (all && all.version !== latest.version) lines.push(L('Xiaomi is still rolling it out in stages. Its server gives every phone ', { b: all.version }, ' right now, so your phone may not see the newer one yet.'));
+    else lines.push(L('Check Settings › About phone for the OTA first: Xiaomi rolls updates out in stages.'));
     const off = officialNow.filter(o => o.region === region && o.version === latest.version);
     const page = latest.roms.find(r => !r.src);
     const links = [];

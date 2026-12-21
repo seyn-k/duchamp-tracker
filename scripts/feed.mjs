@@ -63,6 +63,16 @@ for (const m of data.mukul || []) {
   });
 }
 
+for (const s of data.server || []) {
+  items.push({
+    guid: `${s.link}#all`,
+    link: s.link,
+    when: s.firstSeen,
+    title: `Rolled out to every phone: ${s.version} (${s.region}, Android ${s.android})`,
+    body: [`Xiaomi's update server now offers this build to every ${s.region} phone.`, s.size ? `Size: ${s.size}` : '', s.md5 ? `MD5: ${s.md5}` : '', `Recovery ROM: ${s.link}`].filter(Boolean).join('\n\n'),
+  });
+}
+
 items.sort((a, b) => b.when.localeCompare(a.when));
 const top = items.slice(0, MAX_ITEMS);
 

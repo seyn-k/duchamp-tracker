@@ -9,10 +9,14 @@
 //  3. Tech Mukul's public Telegram channel (@tech_mukul): rollout stage of each release
 //     ("Stable Update Ready", "Mi Pilot Release" = beta testers first, "Public/Full Release"),
 //     security patch, package size and direct download links.
+//  4. Xiaomi's own update server (the API the phone's updater app calls), asked anonymously
+//     like a phone on an older build. It answers with the build that is rolled out to every
+//     phone in that region; builds still in a staged or Mi Pilot rollout are not offered.
 //
 // Usage: node scripts/update.mjs            (Node 18+; no dependencies)
 
 import { writeFile, readFile, mkdir } from 'node:fs/promises';
+import crypto from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -324,6 +328,86 @@ async function scrapeMukul(known) {
   return [...posts.values()].sort((a, b) => b.id - a.id);
 }
 
+/* ---------- Xiaomi's update server ---------- */
+// Anonymous request format of the HyperOS updater app, as implemented in the GPL-3.0
+// app https://github.com/Tim0320/Updater. The key and IV are the app's fixed public
+// defaults for requests without a Xiaomi account; no login or user data is sent.
+const OTA_URL = 'https://update.miui.com/updates/miotaV3.php';
+const OTA_KEY = Buffer.from('miuiotavalided11');
+const OTA_IV = Buffer.from('0102030405060708');
+const SERVER_REGIONS = ['MI', 'EU', 'IN', 'ID', 'RU', 'TW', 'CN'];
+const otaEncrypt = s => {
+  const c = crypto.createCipheriv('aes-128-cbc', OTA_KEY, OTA_IV);
+  return Buffer.concat([c.update(s), c.final()]).toString('base64url');
+};
+const otaDecrypt = s => {
+  const d = crypto.createDecipheriv('aes-128-cbc', OTA_KEY, OTA_IV);
+  return Buffer.concat([d.update(Buffer.from(s, 'base64')), d.final()]).toString();
+};
+const vkey = v => (v.match(/^OS(\d+)\.(\d+)\.(\d+)\.(\d+)/) || []).slice(1).map(Number);
+const vcmp = (a, b) => { const x = vkey(a), y = vkey(b); for (let i = 0; i < 4; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) - (y[i] || 0); return 0; };
+
+async function askServer(codename, rc, version) {
+  const letter = (version.match(/\.([A-Z])NL/) || [])[1];
+  const body = JSON.stringify({
+    b: 'F', c: ANDROID[letter], d: codename, f: '1', id: '', l: codename.includes('_global') ? 'en_US' : 'zh_CN',
+    ov: version, p: codename, pn: codename, r: rc, security: '', token: '', unlock: '0', v: `MIUI-${version}`,
+  });
+  const res = await fetch(OTA_URL, {
+    method: 'POST',
+    headers: { 'content-type': 'application/x-www-form-urlencoded', 'User-Agent': UA },
+    body: new URLSearchParams({ q: otaEncrypt(body), t: '', s: '1' }),
+  });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const j = JSON.parse(otaDecrypt(await res.text()));
+  if (j.Code?.code !== 2000) throw new Error(`server code ${j.Code?.code} ${j.Code?.message || ''}`);
+  return j.LatestRom || null;
+}
+
+// For each region, start as a phone on an older build and follow the upgrades the server
+// offers until it offers nothing newer. The server steps up one HyperOS version at a time,
+// so the walk starts at the oldest known build of the second-newest HyperOS version.
+// The end of the walk is the newest build rolled out to every phone in that region.
+async function checkServer(known, previous) {
+  const byKey = new Map(previous.map(s => [`${s.region}|${s.version}`, s]));
+  const now = new Date().toISOString();
+  for (const rc of SERVER_REGIONS) {
+    const [region, codename] = REGION[rc];
+    const versions = [...new Set(known.filter(b => b.region === region && /\.[A-Z]NL[A-Z]{2}XM$/.test(b.version)).map(b => b.version))].sort(vcmp);
+    if (!versions.length) continue;
+    const majors = [...new Set(versions.map(v => vkey(v)[0]))].sort((x, y) => x - y);
+    const startMajor = majors.length > 1 ? majors[majors.length - 2] : majors[0];
+    let from = versions.find(v => vkey(v)[0] === startMajor);
+    let rom = null;
+    try {
+      for (let step = 0; step < 6; step++) {
+        const next = await askServer(codename, rc, from);
+        await sleep(1200);
+        if (!next?.version || next.version === from || vcmp(next.version, from) <= 0) break;
+        rom = next;
+        from = next.version;
+      }
+      if (!rom) { console.log(`  server ${region}: no upgrade offered`); continue; }
+      const file = rom.filename.split('?')[0];
+      const key = `${region}|${rom.version}`;
+      const old = byKey.get(key);
+      const log = Object.entries(rom.changelog || {}).map(([k, v]) => `[${k}]\n${(v.txt || []).join('\n')}`).join('\n\n');
+      byKey.set(key, {
+        region, codename, version: rom.version,
+        android: String(rom.codebase || '').replace(/\.0$/, '') || ANDROID[(rom.version.match(/\.([A-Z])NL/) || [])[1]],
+        method: 'Recovery', link: `https://cdnorg.d.miui.com/${rom.version}/${file}`, size: rom.filesize || null, md5: rom.md5 || null,
+        changelog: log, firstSeen: old?.firstSeen || now, lastSeen: now,
+      });
+      console.log(`  server ${region}: offers ${rom.version} to every phone`);
+    } catch (e) {
+      console.warn(`  server ${region}: ${e.message}`);
+    }
+  }
+  const out = [...byKey.values()].sort((a, b) => b.lastSeen.localeCompare(a.lastSeen) || vcmp(b.version, a.version));
+  console.log(`Xiaomi server: ${out.length} offered builds known`);
+  return out;
+}
+
 let previous = { telegram: [], official: [] };
 try {
   previous = JSON.parse(await readFile(OUT, 'utf8'));
@@ -343,6 +427,16 @@ const [telegram, latestOfficial, mukul] = await Promise.all([
     return previous.mukul || [];
   }),
 ]);
+// Ask Xiaomi's server last, from versions every source agrees are public.
+const publicKnown = [
+  ...telegram.filter(b => b.type === 'release'),
+  ...latestOfficial, ...(previous.official || []),
+  ...mukul.filter(m => m.stage === 'public'),
+];
+const server = await checkServer(publicKnown, previous.server || []).catch(e => {
+  console.warn(`Xiaomi server check failed (${e.message}); keeping previous data`);
+  return previous.server || [];
+});
 // latest.yml only holds the newest ROM per region and type: keep older ones from earlier runs.
 const officialByLink = new Map((previous.official || []).map(o => [o.link, o]));
 for (const o of latestOfficial) officialByLink.set(o.link, o);
@@ -355,10 +449,12 @@ const data = {
     telegram: `https://t.me/${CHANNEL}`,
     official: XFU_LATEST,
     stages: `https://t.me/${MUKUL}`,
+    server: OTA_URL,
   },
   telegram,
   official,
   mukul,
+  server,
 };
 
 await mkdir(dirname(OUT), { recursive: true });
