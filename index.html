@@ -38,6 +38,7 @@ code{font:13px/1.4 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
 .links a{display:flex;align-items:center;min-height:44px;padding:0 12px;color:var(--mute);text-decoration:none;font-weight:500;font-size:15px;white-space:nowrap;box-shadow:inset 0 0 0 transparent}
 .links a:hover{color:var(--ink)}
 .links a[aria-current]{color:var(--ink);box-shadow:inset 0 -2px var(--rel)}
+#menuBtn{display:none}
 
 /* header: text beside the 3D phone */
 .hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:"intro stage" "figs stage";grid-template-rows:1fr auto;gap:0 clamp(20px,4vw,64px)}
@@ -276,9 +277,18 @@ footer{padding-bottom:96px}
  .phonebox{height:clamp(360px,54vh,460px)}
 }
 @media(max-width:600px){
- #nav{height:52px;gap:10px;padding-inline:16px 0}
- .logo{font-size:23px}
- .links a{padding:0 9px;font-size:14px}
+ /* Three-bar button; the links drop down below the bar. */
+ #nav{height:56px;padding-inline:16px 6px;background:var(--bg);backdrop-filter:none}
+ #menuBtn{display:grid;align-content:center;justify-items:center;gap:6px;width:48px;height:48px;margin-left:auto;padding:0;border:0;background:transparent;cursor:pointer}
+ #menuBtn i{display:block;width:24px;height:2px;background:var(--ink)}
+ #menuBtn[aria-expanded=true] i:nth-child(1){transform:translateY(8px) rotate(45deg)}
+ #menuBtn[aria-expanded=true] i:nth-child(2){opacity:0}
+ #menuBtn[aria-expanded=true] i:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+ .links{position:absolute;top:100%;left:0;right:0;display:block;margin:0;padding:4px 0 10px;background:var(--bg);border-bottom:1px solid var(--rel);box-shadow:0 24px 40px rgba(0,0,0,.7);visibility:hidden;opacity:0;transform:translateY(-10px)}
+ .links.open{visibility:visible;opacity:1;transform:none}
+ .links a{min-height:52px;padding:0 16px;font-size:17px;color:var(--ink)}
+ .links a+a{border-top:1px solid var(--rule)}
+ .links a[aria-current]{box-shadow:inset 3px 0 var(--rel)}
  #top{padding-top:18px}
  .stagebox{margin-top:8px}
  .pick{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;margin-inline:-16px;padding-inline:16px;scrollbar-width:none}
@@ -287,6 +297,8 @@ footer{padding-bottom:96px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media(prefers-reduced-motion:no-preference){
+ #menuBtn i{transition:transform .2s,opacity .2s}
+ @media(max-width:600px){.links{transition:opacity .18s,transform .18s,visibility .18s}}
  .chips button,.more,.links a,.pick button{transition:background .15s,color .15s,border-color .15s}
  /* Wait bars draw themselves as they scroll into view, where the browser supports it. */
  @supports(animation-timeline:view()){
@@ -300,7 +312,8 @@ footer{padding-bottom:96px}
 
 <nav id="nav" aria-label="Sections">
  <a class="logo" href="#top">duchamp</a>
- <div class="links"><a href="#check">Check</a><a href="#board">Regions</a><a href="#wait">Waits</a><a href="#log">Builds</a><a href="#official">ROMs</a></div>
+ <button type="button" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
+ <div class="links" id="menu"><a href="#check">Check</a><a href="#board">Regions</a><a href="#wait">Waits</a><a href="#log">Builds</a><a href="#official">ROMs</a></div>
 </nav>
 <header id="top" class="band">
  <div class="wrap">
@@ -650,6 +663,13 @@ async function start3d() {
     }
   }, { rootMargin: '-45% 0px -54% 0px' });
   links.forEach(l => seen.observe(document.querySelector(l.hash)));
+  // Phones: the three-bar button opens the links as a dropdown.
+  const btn = $('menuBtn'), menu = $('menu');
+  const open = on => { menu.classList.toggle('open', on); btn.setAttribute('aria-expanded', on); };
+  btn.addEventListener('click', () => open(!menu.classList.contains('open')));
+  menu.addEventListener('click', e => { if (e.target.closest('a')) open(false); });
+  document.addEventListener('click', e => { if (!e.target.closest('#nav')) open(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('open')) { open(false); btn.focus(); } });
 }
 
 /* ---------- Rollout stages: first date of each stage per build ---------- */
