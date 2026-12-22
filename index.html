@@ -40,6 +40,39 @@ code{font:13px/1.4 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
 .figs strong{display:block;font:600 clamp(18px,2.1vw,24px)/1.2 ui-monospace,Consolas,monospace;margin-block:2px}
 .figs small{font-size:14px;color:var(--mute)}
 
+/* what's new + source health */
+.news{margin-top:26px;border-top:1px solid var(--rule);padding-top:16px}
+.news h2{font-size:24px;margin-bottom:8px}
+.news ul{list-style:none;margin:0;padding:0}
+.news li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;padding:5px 0;font-size:15px}
+.news time{color:var(--mute);font-size:14px;line-height:1.65}
+.news .v{font:13px ui-monospace,Consolas,monospace;color:var(--mute)}
+#health{margin-top:18px;padding:10px 14px;border:1px solid var(--rel);border-radius:4px;background:#170b0d;font-size:15px}
+#health[hidden]{display:none}
+
+/* rollout waits */
+.wrow{display:grid;grid-template-columns:250px minmax(0,1fr);gap:6px 20px;padding:14px 0;border-top:1px solid var(--rule)}
+.wrow .us{display:block;font-size:13px;color:var(--mute)}
+.wrow .wv{font:600 14px ui-monospace,Consolas,monospace}
+.wrow .wst{font-size:14px;color:var(--mute)}
+.wbar{display:flex;height:10px;margin:7px 0 6px;background:#161213;border-radius:2px;overflow:hidden}
+.wbar i{display:block;flex:none;min-width:2px}
+.wa{background:var(--int)}.wb{background:var(--rel)}
+.ww{background:repeating-linear-gradient(90deg,var(--int) 0 5px,transparent 5px 9px)}
+.wkey{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:var(--mute);margin:0 0 14px}
+.wkey i{display:inline-block;width:18px;height:8px;margin-right:6px;border-radius:2px}
+#waitAll{margin-top:14px;font-size:14px}
+#waitAll summary{cursor:pointer;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:600px){
+ #waitTb tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px 10px;padding:12px 0;border-bottom:1px solid var(--rule)}
+ #waitTb td:nth-child(1){order:1;font-weight:600}
+ #waitTb td:nth-child(2){order:3;grid-column:1/-1;font-size:13px}
+ #waitTb td:nth-child(6){order:2;grid-column:2/-1;text-align:right}
+ #waitTb td:nth-child(3),#waitTb td:nth-child(4),#waitTb td:nth-child(5){order:4;font-size:13px}
+ #waitTb td[data-l]::before{content:attr(data-l);display:block;color:var(--mute)}
+}
+@media(max-width:600px){.wrow{grid-template-columns:minmax(0,1fr)}.news li{grid-template-columns:54px minmax(0,1fr);gap:8px;font-size:14.5px}}
+
 /* board */
 #board{padding-top:clamp(28px,4vw,48px)}
 .boardin{background:var(--panel);color:var(--ink);border:1px solid var(--rule);border-radius:6px;padding:clamp(14px,2vw,24px)}
@@ -221,6 +254,8 @@ footer{padding-bottom:96px}
   <h1 id="headline">HyperOS builds for duchamp</h1>
   <p class="lede" id="lede">Internal test builds detected on Xiaomi's update server, and public releases, for every duchamp region.</p>
   <div class="figs" id="figs"></div>
+  <div id="health" role="status" hidden></div>
+  <div class="news" id="newsBox" hidden><h2>What's new</h2><ul id="news"></ul></div>
   <div id="err" role="alert"></div>
  </div>
 </header>
@@ -247,6 +282,16 @@ footer{padding-bottom:96px}
   <div class="row h"><span>Region</span><span>Public release</span><span>Latest internal build</span><span>Last 180 days</span></div>
   <div id="rows"></div>
   <div class="row h" style="padding-top:4px"><span></span><span></span><span></span><div class="ticks" id="ticks"></div></div>
+ </div>
+</section>
+
+<section id="wait" class="band">
+ <div class="wrap">
+  <h2>How long updates take</h2>
+  <p class="note">Days from a finished stable build ("Ready") to its public release, by the dates Tech Mukul posted. These are past waits, not a promise.</p>
+  <p class="wkey"><span><i class="wa"></i>Ready, before beta testers</span><span><i class="wb"></i>Mi Pilot, before everyone</span><span><i class="ww"></i>Still waiting</span></p>
+  <div id="waits"></div>
+  <details id="waitAll"><summary>All past builds</summary><div class="scroll"><table><thead><tr><th>Region</th><th>Version</th><th>Ready</th><th>Mi Pilot</th><th>Public</th><th>Wait</th></tr></thead><tbody id="waitTb"></tbody></table></div></details>
  </div>
 </section>
 
@@ -458,8 +503,107 @@ function renderTop(sum, generatedAt) {
     lastRel && ['Newest public release', lastRel.version, `${lastRel.region} · ${fmt(relDate(lastRel))} · ${ago(relDate(lastRel))}`],
   ].filter(Boolean);
   $('figs').innerHTML = figs.map(([a, b, c]) => `<div><span>${esc(a)}</span><strong>${ver(b)}</strong><small>${esc(c)}</small></div>`).join('');
+  renderHealth(generatedAt);
+}
+
+/* ---------- Rollout stages: first date of each stage per build ---------- */
+let stagesNow = [];
+const daysBetween = (a, b) => Math.round((day(b) - day(a)) / 864e5);
+const nDays = n => `${n} day${n === 1 ? '' : 's'}`;
+const shortDay = s => { const d = day(s); return `${d.getDate()} ${MONTHS[d.getMonth()]}`; };
+function buildStages(posts) {
+  const m = new Map();
+  for (const p of posts) {
+    const k = `${p.region}|${p.version}`;
+    if (!m.has(k)) m.set(k, { region: p.region, version: p.version });
+    const s = m.get(k);
+    if (!s[p.stage] || p.date < s[p.stage]) s[p.stage] = p.date;
+  }
+  return [...m.values()];
+}
+const doneWaits = region => stagesNow
+  .filter(s => s.ready && s.public && s.public >= s.ready && (!region || s.region === region))
+  .map(s => ({ ...s, wait: daysBetween(s.ready, s.public) }))
+  .sort((a, b) => b.public.localeCompare(a.public));
+function usualWait(region) {
+  const w = doneWaits(region).map(s => s.wait);
+  if (!w.length) return null;
+  const lo = Math.min(...w), hi = Math.max(...w);
+  return { n: w.length, lo, hi, text: `${lo === hi ? nDays(lo) : `${lo} to ${hi} days`} (${w.length} build${w.length === 1 ? '' : 's'})` };
+}
+// The build a region is waiting for: ready or in Mi Pilot, and ahead of its public release.
+function waitingBuild(s) {
+  const b = s.pilot || s.ready;
+  const st = b && stagesNow.find(x => x.region === s.r && x.version === b.version);
+  return st && st.ready ? st : null;
+}
+const isoToday = () => { const t = today(); return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`; };
+
+function renderWaits(sum) {
+  const now = isoToday();
+  const rows = sum.map(s => {
+    const w = waitingBuild(s), last = doneWaits(s.r)[0];
+    const b = w || last;
+    return b && { r: s.r, b, waiting: !!w, total: w ? daysBetween(w.ready, now) : last.wait, usual: usualWait(s.r) };
+  }).filter(Boolean);
+  $('wait').hidden = !rows.length;
+  const max = Math.max(1, ...rows.map(r => r.total));
+  const pct = n => `${(n / max * 100).toFixed(1)}%`;
+  $('waits').innerHTML = rows.map(({ r, b, waiting, total, usual }) => {
+    const a = b.pilot ? daysBetween(b.ready, b.pilot) : 0;
+    const bar = waiting
+      ? (b.pilot ? `<i class="wa" style="width:${pct(a)}"></i>` : '') + `<i class="ww" style="width:${pct(total - a)}"></i>`
+      : b.pilot ? `<i class="wa" style="width:${pct(a)}"></i><i class="wb" style="width:${pct(total - a)}"></i>` : `<i class="wa" style="width:${pct(total)}"></i>`;
+    const steps = [`Ready ${shortDay(b.ready)}`, b.pilot && `Mi Pilot ${shortDay(b.pilot)}`, b.public && `public ${shortDay(b.public)}`].filter(Boolean).join(', ');
+    const state = waiting ? `Waiting ${nDays(total)} so far${usual && total > usual.hi ? ', longer than any past wait here' : ''}` : `Took ${nDays(total)}`;
+    return `<div class="wrow"><div><span class="rg">${esc(r)}</span><span class="us">${usual ? `Past waits: ${esc(usual.text)}` : 'No finished build tracked yet'}</span></div><div><span class="wv">${ver(b.version)}</span><div class="wbar" aria-hidden="true">${bar}</div><span class="wst"><b>${esc(state)}</b> · ${esc(steps)}</span></div></div>`;
+  }).join('');
+  $('waitTb').innerHTML = doneWaits().map(s => `<tr><td>${esc(s.region)}</td><td class="v">${ver(s.version)}</td><td data-l="Ready">${esc(shortDay(s.ready))}</td><td data-l="Mi Pilot">${s.pilot ? esc(shortDay(s.pilot)) : '–'}</td><td data-l="Public">${esc(fmt(s.public))}</td><td>${esc(nDays(s.wait))}</td></tr>`).join('');
+}
+
+/* ---------- What's new ---------- */
+function newsItems(data) {
+  const ev = [];
+  const VERB = { ready: 'is ready in %, but not rolling out yet', pilot: 'reached Mi Pilot beta testers in %', public: 'went public in %' };
+  const ORDER_KEY = { internal: 0, ready: 1, pilot: 2, found: 2, public: 3, all: 4 };
+  // The first run with a source lists everything it already knew, so only later finds are news.
+  const later = list => { const first = list.map(s => s.firstSeen).sort()[0]; return list.filter(s => s.firstSeen > first); };
+  const everyone = new Map(later(data.server || []).map(s => [`${s.region}|${s.version}`, s.firstSeen.slice(0, 10)]));
+  for (const s of stagesNow) for (const stage of ['ready', 'pilot', 'public']) {
+    if (!s[stage]) continue;
+    const os = osOf(s.version), k = `${s.region}|${s.version}`;
+    // "HyperOS 4" alone when this is the region's first public build of that HyperOS.
+    const first = !builds.some(b => b.region === s.region && b.type === 'release' && osOf(b.version) === os && b.version !== s.version);
+    let text = VERB[stage].replace('%', s.region);
+    if (stage === 'public' && everyone.get(k) === s.public) { text += ', for every phone'; everyone.delete(k); }
+    ev.push({ date: s[stage], o: ORDER_KEY[stage], text: `${first ? `HyperOS ${os}` : `A HyperOS ${os} update`} ${text}`, version: s.version });
+  }
+  for (const [k, date] of everyone) { const [r, v] = k.split('|'); ev.push({ date, o: ORDER_KEY.all, text: `Now rolled out to every phone in ${r}`, version: v }); }
+  for (const p of later(data.probed || [])) if (!stagesNow.some(s => s.region === p.region && s.version === p.version && (s.pilot || s.public)))
+    ev.push({ date: p.firstSeen.slice(0, 10), o: ORDER_KEY.found, text: `Limited rollout found on Xiaomi's server for ${p.region}`, version: p.version });
+  // Internal builds come many a day: one line per day.
+  const byDay = new Map();
+  for (const b of builds) if (b.type === 'internal') byDay.set(b.date, [...(byDay.get(b.date) || []), b]);
+  for (const [date, l] of byDay) ev.push({ date, o: ORDER_KEY.internal, version: l.length === 1 ? l[0].version : '',
+    text: l.length === 1 ? `New internal test build for ${l[0].region}` : `${l.length} new internal test builds: ${list([...new Set(l.map(b => b.region))])}` });
+  return ev.sort((a, b) => b.date.localeCompare(a.date) || b.o - a.o).slice(0, 5);
+}
+function renderNews(data) {
+  const items = newsItems(data);
+  $('newsBox').hidden = !items.length;
+  $('news').innerHTML = items.map(e => `<li><time datetime="${esc(e.date)}">${esc(shortDay(e.date))}</time><span>${esc(e.text)}${e.version ? ` <span class="v">${ver(e.version)}</span>` : ''}</span></li>`).join('');
+}
+
+/* ---------- Source health: a run only publishes after Telegram and Xiaomi's server were both checked ---------- */
+const STALE_HOURS = 6;
+function renderHealth(generatedAt) {
+  const mins = Math.max(0, Math.floor((Date.now() - new Date(generatedAt)) / 6e4)), h = Math.floor(mins / 60);
+  const age = mins < 1 ? 'just now' : mins < 60 ? `${mins} min ago` : h < 48 ? `${h} hour${h === 1 ? '' : 's'} ago` : `${Math.floor(h / 24)} days ago`;
   const g = new Date(generatedAt);
-  $('fresh').textContent = `Checked ${g.getDate()} ${MONTHS[g.getMonth()]} ${g.getFullYear()}, ${String(g.getHours()).padStart(2, '0')}:${String(g.getMinutes()).padStart(2, '0')}`;
+  $('fresh').textContent = `Telegram and Xiaomi server checked ${age}`;
+  $('fresh').title = `${g.getDate()} ${MONTHS[g.getMonth()]} ${g.getFullYear()}, ${String(g.getHours()).padStart(2, '0')}:${String(g.getMinutes()).padStart(2, '0')}`;
+  $('health').hidden = mins <= STALE_HOURS * 60;
+  $('health').textContent = `This data may be out of date. The last complete check was ${age}; checks normally run every 3 hours. You may be offline, or a check may be late or have failed.`;
 }
 
 function renderBoard(sum) {
@@ -584,10 +728,13 @@ async function start() {
   const render = (official, live) => {
     officialNow = official;
     serverNow = data.server || [];
+    stagesNow = buildStages(data.mukul || []);
     builds = group([...(data.telegram || []), ...official.map(fromOfficial), ...(data.mukul || []).flatMap(fromMukul), ...serverNow.map(fromServer), ...(data.probed || []).map(fromProbe)]);
     const sum = summary();
     renderTop(sum, data.generatedAt);
     renderBoard(sum);
+    renderWaits(sum);
+    renderNews(data);
     const keep = [$('fRegion').value, $('fOs').value];
     $('fRegion').innerHTML = '<option value="">All regions</option>' + sum.map(s => `<option value="${esc(s.r)}">${esc(s.r)}</option>`).join('');
     const oss = [...new Set(builds.map(b => osOf(b.version)))].filter(Boolean).sort((a, b) => b - a);
@@ -606,6 +753,7 @@ async function start() {
   };
   const stored = data.official || [];
   render(stored, false);
+  setInterval(() => renderHealth(data.generatedAt), 60000);
   // Official ROMs can also refresh live where the host allows it (GitHub raw sends CORS headers).
   try {
     const res = await fetch(OFFICIAL_LIVE, { cache: 'no-store' });
@@ -702,6 +850,15 @@ function statusReply(region) {
   }
   lines.push(L('Internal builds are only test builds; a release date is never promised.'));
   return lines;
+}
+
+function waitReply(region) {
+  const lines = [L('Days from "Ready" to public release in the past. This is not a promise:')];
+  for (const s of summary().filter(s => !region || s.r === region)) {
+    const u = usualWait(s.r), w = waitingBuild(s);
+    if (u || w) lines.push(L({ b: s.r + ': ' }, u ? u.text : 'no finished build tracked yet', ...(w ? ['. Waiting for ', { code: w.version }, `, ready for ${nDays(daysBetween(w.ready, isoToday()))}`] : [])));
+  }
+  return lines.length > 1 ? lines : [L(`No waits are tracked${region ? ' for ' + region : ''} yet.`)];
 }
 
 function pilotReply(region) {
@@ -813,6 +970,7 @@ function answer(raw) {
     : /\b(security|patch)\b/.test(q) ? 'patch'
     : /\b(up.?to.?date|am i (on|up)|my version|my phone)\b/.test(q) ? 'check'
     : /\b(changelog|what'?s new|changes|features)\b/.test(q) ? 'changelog'
+    : /\b(how long|wait|waiting|how many days|usual)\b/.test(q) ? 'wait'
     : /\b(beta|pilot|ready|stage|rollout|roll out)\b/.test(q) ? 'pilot'
     : /\b(internal|\.pre|test build|testing)\b/.test(q) ? 'internal'
     : /\b(rom|download|link|firmware|file|zip|tgz|recovery|fastboot)\b/.test(q) ? 'rom'
@@ -842,6 +1000,7 @@ function answer(raw) {
       if (!region) { chatCtx.pending = 'changelog'; return { lines: [L('Which region?')], chips: regionsKnown() }; }
       return { lines: changelogReply(region) };
     case 'internal': return { lines: internalReply(region) };
+    case 'wait': return { lines: waitReply(region || saved) };
     case 'pilot': return { lines: pilotReply(region || saved) };
     case 'rom':
       if (!region && saved) return { lines: [L(`For your saved region, ${saved}:`), ...romReply(saved, method)], chips: ['How do I flash a ROM?', 'How do I check the MD5?'] };

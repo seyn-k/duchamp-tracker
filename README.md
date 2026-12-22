@@ -9,6 +9,7 @@ The [Update data and deploy](.github/workflows/update.yml) workflow runs every 3
 ## Features
 
 - **Is my phone up to date?** Paste the HyperOS version from Settings › About phone. The page reads the region from the version suffix and compares it with that region's newest release. It links the ROM, says how many releases behind you are, and flags HyperOS internal testing for your region.
+- **What's new**: the last 5 changes. **How long updates take**: days from Ready to public release per region, from Tech Mukul's post dates. The header shows when Telegram and Xiaomi's server were last checked, with a warning after 6 hours.
 - **My region** is saved in the browser (localStorage, nothing leaves the device). It pins that region to the top of the board, starts the build log on it, and lets the chat answer "I need rom" without asking.
 - **Security patch level** per region, read from release changelogs ("Updated the security patch to August 2026"). Red when the newest release's patch is more than 3 months old. "or newer" means the newest release's changelog does not state the patch, so an older release's month is shown.
 - **Ask** help chat: rule-based, answers from the page's own data (ROM links, update status, version checks, changelogs, flashing steps, MD5 checks, region codes, patch levels). No AI service.
@@ -39,7 +40,7 @@ The script also tries the likely next version numbers per region (at most 18). T
 
 Xiaomi's server does not offer staged or Mi Pilot builds to a phone with no account, so its answer is the build every phone gets. When it is older than the newest public release, the board says the release is "still rolling out in stages". Xiaomi may change or block this request at any time.
 
-Every scheduled run checks both Telegram channels and Xiaomi's server before it updates anything. If either check fails after three tries, the run fails and nothing is committed, announced or deployed; the site keeps its last checked data and its "Checked" time. A code push deploys the page with the data already committed.
+Every scheduled run checks both Telegram channels and Xiaomi's server before it updates anything. If either check fails after three tries, the run fails and nothing is committed, announced or deployed; the site keeps its last checked data and its "Checked" time. A code push deploys the page with the newest data already checked (live or committed).
 
 Stages, from Tech Mukul: **Ready** ("Stable Update Ready") means Xiaomi has finished a stable build but is not rolling it out. **Mi Pilot** means it goes to beta testers first. **Release** means everyone can get it. A release with no Tech Mukul post is counted as public. duchamp has no separate public beta channel.
 

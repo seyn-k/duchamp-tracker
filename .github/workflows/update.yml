@@ -61,6 +61,14 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: node scripts/notify.mjs "$RUNNER_TEMP/previous.json" data/builds.json
 
+      - name: Keep the newest checked data on code pushes
+        # The live site can hold a later check than the last data commit; do not go back in time.
+        if: github.event_name == 'push'
+        run: |
+          url="https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}/data/builds.json"
+          curl -fsS --max-time 30 "$url" -o "$RUNNER_TEMP/live.json" || exit 0
+          node -e "const fs=require('fs'),f='data/builds.json',l=JSON.parse(fs.readFileSync(process.argv[1])),c=JSON.parse(fs.readFileSync(f));if(l.generatedAt>c.generatedAt&&l.telegram?.length>=c.telegram.length){fs.copyFileSync(process.argv[1],f);console.log('Using live data from',l.generatedAt)}" "$RUNNER_TEMP/live.json"
+
       - name: Prepare site
         run: |
           mkdir -p _site/data
