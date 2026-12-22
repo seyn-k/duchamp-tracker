@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>POCO X6 Pro and Redmi K70E specs · Duchamp update tracker</title>
+<meta name="description" content="Full specifications of the POCO X6 Pro 5G and the Redmi K70E (codename duchamp), side by side, from Xiaomi's official pages.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=UnifrakturCook:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#070607">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<style>
+/* Same theme as index.html: near-black ground, bone text, one blood-red accent. */
+:root{color-scheme:dark;--bg:#070607;--panel:#0e0c0d;--ink:#e9e3da;--mute:#8d857d;--rule:#262022;--line:#3a3134;--rel:#c1121f;--pad:max(5vw,16px,50vw - 620px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px))}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2{font-family:"Cormorant Garamond",Garamond,Georgia,serif;font-weight:700;line-height:1.05;margin:0;font-variant-numeric:lining-nums}
+h1{font-size:clamp(36px,4.6vw,62px);letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:27px}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--rel);outline-offset:2px}
+
+#nav{position:sticky;top:0;z-index:15;display:flex;align-items:center;gap:20px;height:56px;padding-inline:var(--pad);background:var(--bg);border-bottom:1px solid var(--rule)}
+.logo{font:700 27px/1 UnifrakturCook,"Old English Text MT",serif;color:#e0303d;text-decoration:none}
+.links{display:flex;gap:4px;margin-left:auto}
+.links a{display:flex;align-items:center;min-height:44px;padding:0 12px;color:var(--mute);text-decoration:none;font-weight:500;font-size:15px}
+.links a:hover{color:var(--ink)}
+.links a[aria-current]{color:var(--ink);box-shadow:inset 0 -2px var(--rel)}
+#menuBtn{display:none}
+
+#top{padding:clamp(20px,3vw,44px) var(--pad) 28px;border-bottom:1px solid var(--rule);background:radial-gradient(70% 70% at 78% 40%,#1f0a0e 0%,var(--bg) 100%)}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0 clamp(20px,4vw,64px);align-items:center}
+.lede{font-size:17px;max-width:54ch;margin:16px 0 0;color:var(--mute)}
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 20px;margin:30px 0 0;padding-top:18px;border-top:1px solid var(--rel)}
+.big div{display:flex;flex-direction:column}
+.big dt{order:2;font-size:14px;color:var(--mute)}
+.big dd{margin:0;font:700 clamp(25px,2.7vw,36px)/1.1 "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums}
+.phonebox{position:relative;height:clamp(420px,60vh,600px)}
+#gl{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y;mask-image:linear-gradient(#000 82%,transparent)}
+#gl:active{cursor:grabbing}
+#gl[hidden]{display:none}
+#screen{position:absolute;inset:5% 0;margin:auto;height:90%;border-radius:26px;border:7px solid #171314;outline:1px solid var(--line)}
+.phonebox.on #screen{display:none}
+
+main{padding:clamp(24px,3vw,44px) var(--pad)}
+.note{margin:14px 0 0}
+.heads{position:sticky;top:56px;z-index:5;display:grid;grid-template-columns:190px minmax(0,1fr) minmax(0,1fr);gap:24px;padding:12px 0;background:var(--bg);border-bottom:1px solid var(--rel);font-weight:600}
+.heads small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.grp{padding:26px 0 6px}
+.grp h2{margin-bottom:8px}
+.grp dl{margin:0}
+.r{display:grid;grid-template-columns:190px minmax(0,1fr) minmax(0,1fr);gap:4px 24px;padding:11px 0;border-top:1px solid var(--rule)}
+.r dt{color:var(--mute)}
+.r dd{margin:0;overflow-wrap:break-word}
+.r .both{grid-column:2/-1}
+.r.diff dd{padding-left:12px;border-left:2px solid var(--rel)}
+.r.diff dd.none{color:var(--mute)}
+.note{color:var(--mute);font-size:14.5px;max-width:78ch}
+footer{padding:24px var(--pad) 60px;border-top:1px solid var(--rule);font-size:14px;color:var(--mute)}
+footer p{max-width:80ch}
+
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.phonebox{height:clamp(340px,50vh,430px);margin-top:10px}}
+@media(max-width:600px){
+ #nav{padding-inline:16px 6px}
+ .logo{font-size:23px}
+ #menuBtn{display:grid;align-content:center;justify-items:center;gap:6px;width:48px;height:48px;margin-left:auto;padding:0;border:0;background:transparent;cursor:pointer}
+ #menuBtn i{display:block;width:24px;height:2px;background:var(--ink)}
+ #menuBtn[aria-expanded=true] i:nth-child(1){transform:translateY(8px) rotate(45deg)}
+ #menuBtn[aria-expanded=true] i:nth-child(2){opacity:0}
+ #menuBtn[aria-expanded=true] i:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+ .links{position:absolute;top:100%;left:0;right:0;display:none;padding:4px 0 10px;background:var(--bg);border-bottom:1px solid var(--rel);box-shadow:0 24px 40px rgba(0,0,0,.7)}
+ .links.open{display:block}
+ .links a{min-height:52px;padding:0 16px;font-size:17px;color:var(--ink)}
+ .links a+a{border-top:1px solid var(--rule)}
+ .links a[aria-current]{box-shadow:inset 3px 0 var(--rel)}
+ h1{font-size:33px}
+ .lede{font-size:15px}
+ .big{gap:14px 12px;margin-top:20px}
+ .big dd{font-size:23px}.big dt{font-size:12.5px}
+ .heads{grid-template-columns:1fr 1fr;gap:12px;font-size:14px}
+ .heads span:first-child{display:none}
+ .r{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3px 12px;font-size:15px}
+ .r dt,.r .both{grid-column:1/-1}
+ .r dt{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav id="nav" aria-label="Site">
+ <a class="logo" href="./">duchamp</a>
+ <button type="button" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
+ <div class="links" id="menu"><a href="./#check">Check</a><a href="./#board">Regions</a><a href="./#wait">Waits</a><a href="./#log">Builds</a><a href="./#official">ROMs</a><a href="specs.html" aria-current="page">Specs</a></div>
+</nav>
+
+<header id="top">
+ <div class="hero">
+  <div>
+   <h1>One codename, two phones</h1>
+   <p class="lede">duchamp is sold as the POCO X6 Pro 5G worldwide and as the Redmi K70E in China. They share the chip, screen and cameras. The K70E has a bigger battery, faster charging and more memory options.</p>
+   <dl class="big">
+    <div><dt>Chip, 4 nm</dt><dd>Dimensity 8300-Ultra</dd></div>
+    <div><dt>AMOLED, 120 Hz</dt><dd>6.67″</dd></div>
+    <div><dt>Main camera, OIS</dt><dd>64 MP</dd></div>
+    <div><dt>Battery, POCO / Redmi</dt><dd>5000 / 5500 mAh</dd></div>
+    <div><dt>Charging, POCO / Redmi</dt><dd>67 / 90 W</dd></div>
+    <div><dt>POCO security updates end</dt><dd>11 Jan 2028</dd></div>
+   </dl>
+  </div>
+  <div class="phonebox" id="stage"><canvas id="gl" aria-hidden="true" hidden></canvas><canvas id="screen" width="720" height="1584" aria-hidden="true"></canvas></div>
+ </div>
+</header>
+
+<main>
+ <div class="heads"><span></span><span>POCO X6 Pro 5G<small>Global model</small></span><span>Redmi K70E<small>China model</small></span></div>
+ <p class="note">A red bar marks a real difference between the two phones.</p>
+ <div id="specs"></div>
+</main>
+
+<footer>
+ <p><strong>Sources.</strong> Xiaomi's official pages, read on 22 December 2026: <a href="https://www.mi.com/global/product/poco-x6-pro/specs/">POCO X6 Pro specs</a>, <a href="https://www.mi.com/global/support/faq/details/KA-90062/">POCO X6 Pro FAQ</a>, <a href="https://www.mi.com/redmi-k70e/specs">Redmi K70E specs</a> (Chinese) and <a href="https://trust.mi.com/misrc/updates/detail?tab=phone">security support dates</a> (the K70E is not listed there). A dash means that phone's page does not say; it does not mean the feature is missing.</p>
+ <p>Bands, NFC features and memory options can differ by country. Xiaomi measured sizes, weights and brightness in its own labs.</p>
+ <p>Not affiliated with Xiaomi or POCO. <a href="./">Back to the update tracker</a></p>
+</footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+// [label, POCO X6 Pro, Redmi K70E]. Leave the third out when both are the same; null when a page does not say.
+const SPECS = [
+  ['Launch and body', [
+    ['Launched', '11 January 2024', null],
+    ['Height × width', '160.45 × 74.34 mm'],
+    ['Thickness', '8.25 mm (plastic), 8.35 mm (vegan leather)', '8.05 mm'],
+    ['Weight', '186 g (plastic), 190 g (vegan leather)', '198 g'],
+    ['Colours', 'Black, grey, yellow', 'Black, white, light green'],
+    ['Splash and dust', 'IP54', null],
+    ['SIM', 'Two nano-SIM, both can stay on 5G'],
+  ]],
+  ['Chip and memory', [
+    ['Chip', 'MediaTek Dimensity 8300-Ultra, TSMC 4 nm'],
+    ['Processor', 'Eight cores, up to 3.35 GHz'],
+    ['Graphics', 'Mali-G615 MC6'],
+    ['RAM', '8 or 12 GB, LPDDR5X', '12 or 16 GB, LPDDR5X'],
+    ['Storage', '256 or 512 GB, UFS 4.0', '256 GB, 512 GB or 1 TB, UFS 4.0'],
+    ['Memory card', 'No', null],
+  ]],
+  ['Screen', [
+    ['Type', '6.67″ AMOLED, 12-bit, DCI-P3'],
+    ['Resolution', '2712 × 1220, 446 pixels per inch'],
+    ['Refresh rate', 'Up to 120 Hz'],
+    ['Peak brightness', '1800 nits (1200 in high brightness mode)', '1800 nits'],
+    ['Contrast', '5,000,000:1'],
+    ['Touch sampling', '480 Hz, up to 2160 Hz in some games', 'Up to 2160 Hz in some games'],
+    ['Dimming', '1920 Hz PWM below 80 nits, DC above', 'Up to 1920 Hz PWM'],
+    ['HDR', 'HDR10+, HDR Vivid, Dolby Vision'],
+    ['Glass', 'Corning Gorilla Glass 5', null],
+  ]],
+  ['Rear cameras', [
+    ['Main', '64 MP, f/1.7, 1/2.0″, OIS (OmniVision OV64B)', '64 MP, 1/2″, OIS'],
+    ['Ultra-wide', '8 MP, f/2.2, 120°', '8 MP, 120°'],
+    ['Macro', '2 MP, f/2.4', '2 MP'],
+    ['Video', '4K at 24 or 30 fps, 1080p at 30 or 60 fps, 720p at 30 fps'],
+    ['Slow motion', '1080p up to 960 fps, 720p up to 1920 fps'],
+    ['Zoom', '0.6 to 10× in photos, 0.6 to 6× in video', null],
+  ]],
+  ['Front camera', [
+    ['Camera', '16 MP, f/2.4', '16 MP'],
+    ['Video', '1080p at 30 or 60 fps, 720p at 30 fps'],
+  ]],
+  ['Battery', [
+    ['Capacity', '5000 mAh (typical)', '5500 mAh (typical)'],
+    ['Wired charging', '67 W, charger in the box', '90 W, charger in the box'],
+    ['Other chargers', 'Quick Charge 2.0, USB PD 2.0 and 3.0'],
+    ['Wireless charging', 'No', null],
+  ]],
+  ['Sound', [
+    ['Speakers', 'Stereo, Dolby Atmos'],
+    ['Headphone jack', 'No; USB-C, or a USB-C to 3.5 mm adapter', null],
+    ['Certified', 'Hi-Res Audio, Hi-Res Audio Wireless'],
+    ['FM radio', 'No', null],
+  ]],
+  ['Connections', [
+    ['Wi-Fi', 'Wi-Fi 6 (a/b/g/n/ac/ax), 2.4 and 5 GHz'],
+    ['Bluetooth', '5.4'],
+    ['Bluetooth audio', 'SBC, AAC, aptX, aptX HD, LDAC, LHDC 5.0, LC3, Auracast', 'AAC, LDAC, LHDC 5.0, LC3, Auracast'],
+    ['NFC', 'Yes'],
+    ['Infrared remote', 'Yes'],
+    ['USB', 'USB-C, USB 2.0, OTG', 'USB-C'],
+    ['Positioning', 'GPS L1, GLONASS G1, Galileo E1, BeiDou B1I + B1C, QZSS L1'],
+  ]],
+  ['Network bands', [
+    ['5G standalone', 'n1/2/3/5/7/8/20/28/38/40/41/48/77/78', 'n1/3/5/8/28a/38/41/48/66/77/78'],
+    ['5G non-standalone', 'n1/3/5/7/8/28/38/40/41/77/78', null],
+    ['4G FDD', 'B1/2/3/4/5/7/8/18/19/20/28/66', 'B1/3/4/5/8/18/19/26/28a/66'],
+    ['4G TDD', 'B38/40/41/48', 'B34/38/39/40/41/42/48'],
+    ['3G', 'B1/2/4/5/6/8/19', 'B1/4/5/6/8/19'],
+    ['2G', '850/900/1800/1900 MHz', 'B3/5/8, CDMA 1X BC0'],
+  ]],
+  ['Sensors and unlocking', [
+    ['Fingerprint', 'Optical, under the screen'],
+    ['Face unlock', 'Yes', null],
+    ['Sensors', 'Proximity, front and rear light, accelerometer, gyroscope, compass, flicker'],
+    ['Vibration', 'X-axis linear motor', null],
+  ]],
+  ['Software', [
+    ['Sold with', 'Xiaomi HyperOS'],
+    ['Security updates until', '11 January 2028', null],
+    ['Google services', 'Pre-installed', null],
+  ]],
+];
+// Rows where the phones really differ get a red bar; in others one page just gives less detail.
+const DIFFERENT = new Set(['Thickness', 'Weight', 'Colours', 'RAM', 'Storage', 'Capacity', 'Wired charging', '5G standalone', '4G FDD', '4G TDD', '3G', '2G']);
+$('specs').innerHTML = SPECS.map(([title, rows]) => `<section class="grp"><h2>${esc(title)}</h2><dl>${rows.map(r => {
+  const [label, poco, redmi] = r;
+  if (r.length < 3) return `<div class="r"><dt>${esc(label)}</dt><dd class="both">${esc(poco)}</dd></div>`;
+  return `<div class="r${DIFFERENT.has(label) ? ' diff' : ''}"><dt>${esc(label)}</dt><dd>${esc(poco)}</dd><dd${redmi ? '' : ' class="none"'}>${redmi ? esc(redmi) : '–'}</dd></div>`;
+}).join('')}</dl></section>`).join('');
+
+/* Phone display: size in real units. assets/scene.js shows it in 3D; without WebGL it stays flat. */
+function drawScreen() {
+  const c = $('screen'), x = c.getContext('2d'), w = c.width, h = c.height, mid = w / 2;
+  const serif = '"Cormorant Garamond",Garamond,Georgia,serif', sans = 'Inter,system-ui,sans-serif';
+  const text = (t, y, font, color) => { x.font = font; x.fillStyle = color; x.fillText(t, mid, y, w - 90); };
+  x.fillStyle = '#070506'; x.fillRect(0, 0, w, h);
+  const g = x.createRadialGradient(mid, h * .4, 20, mid, h * .4, h * .5);
+  g.addColorStop(0, '#5e0b14'); g.addColorStop(.55, '#1f070a'); g.addColorStop(1, '#070506');
+  x.fillStyle = g; x.fillRect(0, 0, w, h);
+  x.textAlign = 'center';
+  x.fillStyle = '#000'; x.beginPath(); x.arc(mid, 52, 17, 0, 7); x.fill();
+  text('duchamp', 300, '700 130px UnifrakturCook,serif', '#e0303d');
+  [['6.67″', '2712 × 1220'], ['8300-Ultra', 'Dimensity, 4 nm'], ['64 MP', 'OIS main camera'], ['16 MP', 'Front camera']].forEach(([a, b], i) => {
+    text(a, 540 + i * 235, `700 108px ${serif}`, '#e9e3da');
+    text(b, 605 + i * 235, `500 42px ${sans}`, '#a89f96');
+  });
+  x.fillStyle = '#e9e3da'; x.fillRect(mid - 110, h - 40, 220, 7);
+}
+drawScreen();
+(async () => {
+  try {
+    await Promise.all(['700 108px "Cormorant Garamond"', '700 130px UnifrakturCook', '500 42px Inter'].map(f => document.fonts.load(f))).catch(() => {});
+    drawScreen();
+    if (navigator.connection?.saveData || !document.createElement('canvas').getContext('webgl2')) return;
+    const { start } = await import('./assets/scene.js');
+    const flat = () => { $('gl').hidden = true; $('stage').classList.remove('on'); };
+    $('gl').hidden = false;
+    try {
+      start({ stage: $('stage'), canvas: $('gl'), screenCanvas: $('screen'), reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches, onLost: flat });
+      $('stage').classList.add('on');
+    } catch (e) { flat(); throw e; }
+  } catch (e) { console.warn('3D phone not available, showing it flat:', e.message); }
+})();
+
+/* Three-bar menu on phones */
+const btn = $('menuBtn'), menu = $('menu');
+const open = on => { menu.classList.toggle('open', on); btn.setAttribute('aria-expanded', on); };
+btn.addEventListener('click', () => open(!menu.classList.contains('open')));
+document.addEventListener('click', e => { if (!e.target.closest('#nav')) open(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('open')) { open(false); btn.focus(); } });
+}
+</script>
+</body>
+</html>

@@ -313,7 +313,7 @@ footer{padding-bottom:96px}
 <nav id="nav" aria-label="Sections">
  <a class="logo" href="#top">duchamp</a>
  <button type="button" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
- <div class="links" id="menu"><a href="#check">Check</a><a href="#board">Regions</a><a href="#wait">Waits</a><a href="#log">Builds</a><a href="#official">ROMs</a></div>
+ <div class="links" id="menu"><a href="#check">Check</a><a href="#board">Regions</a><a href="#wait">Waits</a><a href="#log">Builds</a><a href="#official">ROMs</a><a href="specs.html">Specs</a></div>
 </nav>
 <header id="top" class="band">
  <div class="wrap">
@@ -655,7 +655,7 @@ async function start3d() {
 
 /* ---------- Navigation: mark the section on screen ---------- */
 {
-  const links = [...document.querySelectorAll('.links a')];
+  const links = [...document.querySelectorAll('.links a[href^="#"]')];
   const seen = new IntersectionObserver(es => {
     for (const e of es) {
       const a = links.find(l => l.hash === '#' + e.target.id);
@@ -1143,6 +1143,7 @@ function answer(raw) {
     : /\b(internal|\.pre|test build|testing)\b/.test(q) ? 'internal'
     : /\b(rom|download|link|firmware|file|zip|tgz|recovery|fastboot)\b/.test(q) ? 'rom'
     : /\b(hyperos ?\d|android ?\d+|latest|newest|status|out|release|update|when|eta|stable)\b/.test(q) ? 'status'
+    : /\b(specs?|specifications?|battery|mah|camera|megapixels?|screen|display|processor|chip(set)?|ram|storage|nfc|weight|bands?|charging|charger|watts?|bluetooth|wi-?fi|headphone|waterproof|ip54)\b/.test(q) ? 'specs'
     : /\b(codename|duchamp|device|model|k70e|x6 pro)\b/.test(q) ? 'device'
     : null;
   // A bare region ("Global") answers the question asked just before.
@@ -1175,6 +1176,13 @@ function answer(raw) {
       if (!region) { chatCtx.pending = 'rom'; return { lines: [L('Which region is your phone? Pick one, or ask "Which region is my phone?".')], chips: regionsKnown() }; }
       return { lines: romReply(region, method), chips: ['How do I flash a ROM?', 'How do I check the MD5?'] };
     case 'status': return { lines: statusReply(region || (said === null && /\bmy\b/.test(q) ? saved : null)) };
+    case 'specs': return { lines: [
+      L('Both phones: Dimensity 8300-Ultra, 6.67″ 120 Hz AMOLED, 64 MP main camera with OIS, NFC, Bluetooth 5.4, Wi-Fi 6.'),
+      L({ b: 'POCO X6 Pro: ' }, '5000 mAh, 67 W, up to 12 GB RAM and 512 GB.'),
+      L({ b: 'Redmi K70E: ' }, '5500 mAh, 90 W, up to 16 GB RAM and 1 TB.'),
+      L('Xiaomi lists security updates for the POCO X6 Pro until 11 January 2028.'),
+      L({ href: 'specs.html', label: 'Full specs' }),
+    ] };
     case 'device': return { lines: [L('duchamp is the codename of the POCO X6 Pro 5G and the Redmi K70E (China). They share the same HyperOS builds, split by region.')] };
     default: return { lines: [L('I don\'t know that one. I can help with ROM links, update status, internal builds, version numbers, changelogs, flashing and MD5 checks.')], chips: START_CHIPS };
   }

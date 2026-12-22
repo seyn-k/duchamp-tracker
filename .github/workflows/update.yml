@@ -72,7 +72,7 @@ jobs:
       - name: Prepare site
         run: |
           mkdir -p _site/data
-          cp index.html sw.js manifest.webmanifest _site/
+          cp index.html specs.html sw.js manifest.webmanifest _site/
           cp -r icons assets _site/
           cp data/builds.json _site/data/
           node scripts/feed.mjs data/builds.json _site/feed.xml

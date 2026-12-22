@@ -89,3 +89,7 @@ The header shows a Three.js phone whose display is the page's own 2D canvas (`#s
 npm install --no-save three@0.188.0 esbuild
 npx esbuild src/scene.js --bundle --minify --format=esm --legal-comments=eof --outfile=assets/scene.js
 ```
+
+## Specs page
+
+`specs.html` compares the POCO X6 Pro 5G and Redmi K70E. The values are typed in by hand from Xiaomi's official spec pages and FAQ (linked in its footer); the update script does not touch them.
