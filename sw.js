@@ -1,7 +1,7 @@
 // Offline support for the installed app.
 // Network first for everything on this site, so a new deploy or new build data shows at once;
 // the cached copy is used only when the network fails (offline).
-const CACHE = 'duchamp-v3';
+const CACHE = 'duchamp-v4';
 const SHELL = ['./', 'index.html', 'specs.html', 'data/builds.json', 'manifest.webmanifest', 'assets/scene.js', 'icons/icon-192.png', 'icons/icon-512.png'];
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 

@@ -54,7 +54,23 @@ main{padding:clamp(24px,3vw,44px) var(--pad)}
 .grp h2{margin-bottom:8px}
 .grp dl{margin:0}
 .r{display:grid;grid-template-columns:190px minmax(0,1fr) minmax(0,1fr);gap:4px 24px;padding:11px 0;border-top:1px solid var(--rule)}
+.r{cursor:pointer}
+.r:hover{background:#0e0b0c}
 .r dt{color:var(--mute)}
+.r dt button{display:flex;align-items:center;gap:8px;width:100%;padding:0;border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.r dt i{flex:none;display:grid;place-items:center;width:18px;height:18px;border:1px solid var(--line);border-radius:50%;font:600 11px/1 Inter,sans-serif;color:var(--ink)}
+.r dt i::before{content:"?"}
+.r dt [aria-expanded=true] i{background:var(--rel);border-color:var(--rel);color:#fff}
+.r dt [aria-expanded=true] i::before{content:"–"}
+.r dd.why{grid-column:2/-1;margin:8px 0 4px;padding:12px 16px;border:0;border-radius:10px;background:#150f11;color:#c9c1b7;font-size:15px;cursor:auto}
+.r dd.why[hidden]{display:none}
+.why p{margin:0;max-width:68ch}
+.why p+p{margin-top:9px}
+.why b{color:var(--ink);font-weight:600}
+.why b::after{content:":"}
+.tip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;padding:14px 0 0}
+.tip .note{margin:0;max-width:62ch}
+#allBtn{min-height:44px;padding:0 16px;border:1px solid var(--rel);border-radius:10px;background:transparent;color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
 .r dd{margin:0;overflow-wrap:break-word}
 .r .both{grid-column:2/-1}
 .r.diff dd{padding-left:12px;border-left:2px solid var(--rel)}
@@ -84,7 +100,7 @@ footer p{max-width:80ch}
  .heads{grid-template-columns:1fr 1fr;gap:12px;font-size:14px}
  .heads span:first-child{display:none}
  .r{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3px 12px;font-size:15px}
- .r dt,.r .both{grid-column:1/-1}
+ .r dt,.r .both,.r dd.why{grid-column:1/-1}
  .r dt{font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -117,7 +133,7 @@ footer p{max-width:80ch}
 
 <main>
  <div class="heads"><span></span><span>POCO X6 Pro 5G<small>Global model</small></span><span>Redmi K70E<small>China model</small></span></div>
- <p class="note">A red bar marks a real difference between the two phones.</p>
+ <div class="tip"><p class="note">Don't know a word? Tap its row to see what it means. A red bar marks a real difference between the two phones.</p><button type="button" id="allBtn" aria-pressed="false">Explain everything</button></div>
  <div id="specs"></div>
 </main>
 
@@ -214,13 +230,91 @@ const SPECS = [
     ['Google services', 'Pre-installed', null],
   ]],
 ];
+// Plain explanations, by row label: [term, meaning]. A tap on the row opens them.
+const EXPLAIN = {
+  'Launched': [['Launch date', 'The day the phone first went on sale. Xiaomi counts its years of updates from here.']],
+  'Height × width': [['Height × width', 'The size of the phone from the front, in millimetres. Useful when buying a case or checking if it fits your pocket.']],
+  'Thickness': [['Thickness', 'How deep the phone is from screen to back.'], ['Vegan leather', 'A soft plastic-based material that looks like leather. It adds a little thickness and weight.']],
+  'Weight': [['Weight', 'How heavy the phone is without a case. Most phones this size weigh about 180 to 220 g.']],
+  'Colours': [['Colours', 'The colours each phone was sold in. Not every country got all of them.']],
+  'Splash and dust': [['IP54', 'A protection rating. The 5 means dust can get in only in harmless amounts. The 4 means splashes from any side are fine. It is not waterproof: do not put it under water.']],
+  'SIM': [['Nano-SIM', 'The smallest plastic SIM card size, used by most phones.'], ['Both on 5G', 'Two numbers can stay connected to 5G at once. Mobile data runs on one of them at a time.']],
+  'Chip': [['Dimensity 8300-Ultra', 'The main chip, made by MediaTek. It runs apps, games, the camera and the mobile network. "Ultra" is the version tuned for Xiaomi.'], ['TSMC 4 nm', 'The manufacturing process, by the chip maker TSMC. A smaller number usually means less power used and less heat.']],
+  'Processor': [['Cores', 'Separate workers inside the chip. Fast cores handle heavy work and small ones save battery on light tasks.'], ['GHz', 'The top speed of the fastest core. Higher is faster, but only comparable between similar chips.']],
+  'Graphics': [['Mali-G615 MC6', 'The part of the chip that draws games and animations. MC6 means it has six graphics cores.']],
+  'RAM': [['RAM', 'Short-term memory for apps that are open. More RAM keeps more apps ready without reloading.'], ['LPDDR5X', 'A fast, low-power type of phone memory.']],
+  'Storage': [['Storage', 'Space for apps, photos and files. The system uses part of it.'], ['UFS 4.0', 'A fast type of phone storage. Apps open and files copy quicker than on older UFS 3.1.']],
+  'Memory card': [['Memory card', 'A microSD card adds storage on some phones. This one has no slot, so choose enough storage when buying.']],
+  'Type': [['6.67″', 'The screen size, measured corner to corner in inches.'], ['AMOLED', 'Every pixel makes its own light. Black pixels switch off, so black is truly black.'], ['12-bit', 'How finely colours are stepped. More bits mean smoother skies and shadows.'], ['DCI-P3', 'A wide range of colours used in cinema, richer than the older web standard.']],
+  'Resolution': [['2712 × 1220', 'The number of pixels, tall and wide. Xiaomi calls it 1.5K. It sits between Full HD+ and 2K.'], ['Pixels per inch', 'How tightly pixels are packed. Above about 400 you cannot see single pixels in normal use.']],
+  'Refresh rate': [['120 Hz', 'The screen can redraw up to 120 times a second. Scrolling looks smoother than on a 60 Hz screen, but uses more battery.']],
+  'Peak brightness': [['Nits', 'The unit for screen brightness. More nits make it easier to read in sunlight.'], ['Peak', 'The most a small part of the screen can reach, mostly in HDR video.'], ['High brightness mode', 'What the screen can reach outdoors when auto-brightness boosts it.']],
+  'Contrast': [['Contrast', 'The difference between the brightest white and the darkest black. AMOLED screens score very high because black pixels are off.']],
+  'Touch sampling': [['Touch sampling', 'How often the screen checks for your finger each second. Higher makes games react a little sooner. It is not the refresh rate.']],
+  'Dimming': [['PWM', 'The screen dims by flickering faster than you can see. Some people get headaches from slow flicker; 1920 Hz is fast and easier on the eyes.'], ['DC dimming', 'The screen dims by lowering its power, without that flicker.']],
+  'HDR': [['HDR', 'High dynamic range: video with brighter highlights, deeper shadows and more colour. The video itself must be made in HDR.'], ['Dolby Vision', 'An HDR format from Dolby. It adjusts brightness and colour scene by scene, so each scene looks closer to what its makers intended. Some streaming services use it.'], ['HDR10+', 'A similar scene-by-scene format, backed by Samsung and others, with no licence fee per device.'], ['HDR Vivid', 'A Chinese HDR standard, used mostly by Chinese video services.']],
+  'Glass': [['Gorilla Glass 5', 'Strengthened glass by Corning that resists drops and scratches better than normal glass. It can still crack or scratch.']],
+  'Main': [['64 MP', 'Megapixels: 64 million light points. Normal photos join four into one, giving 16 MP pictures that are cleaner in low light.'], ['f/1.7', 'The size of the lens opening. A smaller number lets in more light.'], ['1/2.0″', 'The size of the camera sensor. Bigger sensors collect more light.'], ['OIS', 'Optical image stabilisation. The lens moves to cancel hand shake, for sharper night photos and steadier video.'], ['OmniVision OV64B', 'The maker and model of the sensor. Useful when picking a custom camera app.']],
+  'Ultra-wide': [['Ultra-wide', 'A lens that fits much more in the picture, good for landscapes and groups.'], ['120°', 'How wide it sees. The main camera sees roughly 80°.']],
+  'Macro': [['Macro', 'A camera for very close shots, about 4 cm away. At 2 MP the pictures have little detail.']],
+  'Video': [['4K, 1080p, 720p', 'The video sharpness. 4K has four times the pixels of 1080p, and files are much larger.'], ['fps', 'Frames per second. 30 is normal, 60 looks smoother, 24 looks like cinema.']],
+  'Slow motion': [['960 or 1920 fps', 'The camera records many frames a second and plays them slowly. The highest speeds may be partly made by software and need bright light.']],
+  'Zoom': [['0.6×', 'The ultra-wide camera.'], ['Up to 10×', 'Digital zoom: the picture is cropped and enlarged, so it gets softer. There is no zoom lens.']],
+  'Camera': [['16 MP', 'The selfie camera takes pictures of 16 million pixels.'], ['f/2.4', 'The lens opening. It is smaller than on the main camera, so selfies need more light.']],
+  'Capacity': [['mAh', 'How much charge the battery holds. More usually means longer use between charges.'], ['Typical', 'The average battery. A single one can be slightly lower.']],
+  'Wired charging': [['Watts (W)', 'How fast it can charge. The phone reaches this speed only with its own charger and cable, and only for part of the charge.']],
+  'Other chargers': [['Quick Charge', 'A fast charging standard by Qualcomm.'], ['USB PD', 'USB Power Delivery, the common standard used by laptop and phone chargers. Such chargers work, but slower than the one in the box.']],
+  'Wireless charging': [['Wireless charging', 'Charging by laying the phone on a pad. This phone cannot do it.']],
+  'Speakers': [['Stereo', 'Two speakers, one at each end, for left and right sound.'], ['Dolby Atmos', 'Sound processing that makes music and films feel wider, as if sound comes from around you.']],
+  'Headphone jack': [['3.5 mm', 'The classic round headphone plug. This phone has no socket for it, so use USB-C or Bluetooth headphones, or an adapter.']],
+  'Certified': [['Hi-Res Audio', 'A label for devices that can play sound at higher quality than a CD. You need high quality files or a matching streaming plan.'], ['Hi-Res Audio Wireless', 'The same label for Bluetooth, using codecs such as LDAC.']],
+  'FM radio': [['FM radio', 'Listening to radio stations without internet. This phone cannot; use an app over the internet instead.']],
+  'Wi-Fi': [['Wi-Fi 6', 'A faster Wi-Fi generation, also called 802.11ax. It copes better with many devices, but needs a Wi-Fi 6 router.'], ['2.4 and 5 GHz', 'Two radio ranges. 2.4 reaches further, 5 is faster nearby.']],
+  'Bluetooth': [['Bluetooth 5.4', 'The version of the short-range radio for headphones, watches and controllers. It works with older devices too.']],
+  'Bluetooth audio': [['Codec', 'How sound is packed for wireless headphones. Phone and headphones must share one; the best shared one is used.'], ['SBC and AAC', 'The basic ones that nearly all headphones support.'], ['LDAC, LHDC, aptX HD', 'Higher quality ones, if your headphones support them.'], ['LC3', 'A newer codec that sounds good using less power.'], ['Auracast', 'One phone or public place can send sound to many headphones at once.']],
+  'NFC': [['NFC', 'A very short-range radio for tapping: contactless payment, transport cards and quick pairing. Payment depends on your country and bank.']],
+  'Infrared remote': [['Infrared', 'A small light on the phone that can control TVs, air conditioners and other devices, like their remote.']],
+  'USB': [['USB-C', 'The oval plug that fits either way round.'], ['USB 2.0', 'The speed of copying by cable. It is the slow type, so large files take a while.'], ['OTG', 'You can plug in a USB stick, mouse or keyboard with an adapter.']],
+  'Positioning': [['GPS, GLONASS, Galileo, BeiDou, QZSS', 'Satellite systems from the US, Russia, Europe, China and Japan. Using several finds your place faster.'], ['L1, E1, B1', 'The radio signals used. This phone uses one per system; phones with two are more exact between tall buildings.']],
+  '5G standalone': [['Standalone (SA)', '5G that works without 4G. The operator needs a full 5G network.'], ['n78 and others', 'Bands are the radio channels a phone can use. Check that your operator uses one of these, or 5G will not work.']],
+  '5G non-standalone': [['Non-standalone (NSA)', '5G that also needs a 4G connection. Many operators started this way.']],
+  '4G FDD': [['4G bands', 'The radio channels for 4G. The phone needs the ones your operator uses.'], ['FDD', 'Sending and receiving use two separate channels.']],
+  '4G TDD': [['TDD', 'Sending and receiving take turns on one channel. Common in India (B40, B41) and China.']],
+  '3G': [['3G', 'An older network, already switched off in many countries.']],
+  '2G': [['2G', 'The oldest network still in use, for calls and texts.'], ['CDMA 1X BC0', 'An old type of network used by China Telecom.']],
+  'Fingerprint': [['Optical, under the screen', 'The screen lights up your finger and a small camera below it reads the print. A thick screen protector can cause trouble.']],
+  'Face unlock': [['Face unlock', 'Unlocking with the front camera. It uses a normal picture, so it is less secure than your fingerprint.']],
+  'Sensors': [['Proximity', 'Turns the screen off when you hold the phone to your ear.'], ['Accelerometer and gyroscope', 'Feel movement and turning, for screen rotation, steps and games.'], ['Compass', 'Shows which way you face in maps.'], ['Flicker', 'Notices flickering lamps so photos do not show stripes.']],
+  'Vibration': [['X-axis linear motor', 'A better type of vibration motor. Typing and touches feel short and crisp instead of buzzing.']],
+  'Sold with': [['HyperOS', 'Xiaomi\'s own system, built on Android. It replaced MIUI. Android apps work as usual.']],
+  'Security updates until': [['Security updates', 'Fixes for holes that attackers could use. After this date Xiaomi no longer promises them; the phone keeps working.']],
+  'Google services': [['Google services', 'Play Store, Maps, Gmail and the background parts many apps need. China models may need extra steps to use them.']],
+};
 // Rows where the phones really differ get a red bar; in others one page just gives less detail.
 const DIFFERENT = new Set(['Thickness', 'Weight', 'Colours', 'RAM', 'Storage', 'Capacity', 'Wired charging', '5G standalone', '4G FDD', '4G TDD', '3G', '2G']);
+let rowNo = 0;
 $('specs').innerHTML = SPECS.map(([title, rows]) => `<section class="grp"><h2>${esc(title)}</h2><dl>${rows.map(r => {
   const [label, poco, redmi] = r;
-  if (r.length < 3) return `<div class="r"><dt>${esc(label)}</dt><dd class="both">${esc(poco)}</dd></div>`;
-  return `<div class="r${DIFFERENT.has(label) ? ' diff' : ''}"><dt>${esc(label)}</dt><dd>${esc(poco)}</dd><dd${redmi ? '' : ' class="none"'}>${redmi ? esc(redmi) : '–'}</dd></div>`;
+  const id = `x${++rowNo}`;
+  const dt = `<dt><button type="button" aria-expanded="false" aria-controls="${id}">${esc(label)}<i aria-hidden="true"></i></button></dt>`;
+  const why = `<dd class="why" id="${id}" hidden>${EXPLAIN[label].map(([t, m]) => `<p><b>${esc(t)}</b> ${esc(m)}</p>`).join('')}</dd>`;
+  if (r.length < 3) return `<div class="r">${dt}<dd class="both">${esc(poco)}</dd>${why}</div>`;
+  return `<div class="r${DIFFERENT.has(label) ? ' diff' : ''}">${dt}<dd>${esc(poco)}</dd><dd${redmi ? '' : ' class="none"'}>${redmi ? esc(redmi) : '–'}</dd>${why}</div>`;
 }).join('')}</dl></section>`).join('');
+
+// Tap a row to open or close its explanation.
+const setRow = (row, on) => { row.querySelector('.why').hidden = !on; row.querySelector('dt button').setAttribute('aria-expanded', on); };
+$('specs').addEventListener('click', e => {
+  const row = e.target.closest('.r');
+  if (!row || e.target.closest('.why') || String(getSelection())) return;
+  setRow(row, row.querySelector('.why').hidden);
+});
+$('allBtn').addEventListener('click', () => {
+  const on = $('allBtn').getAttribute('aria-pressed') !== 'true';
+  document.querySelectorAll('.r').forEach(r => setRow(r, on));
+  $('allBtn').setAttribute('aria-pressed', on);
+  $('allBtn').textContent = on ? 'Hide all explanations' : 'Explain everything';
+});
 
 /* Phone display: size in real units. assets/scene.js shows it in 3D; without WebGL it stays flat. */
 function drawScreen() {
