@@ -299,7 +299,7 @@ footer{padding-bottom:96px}
 
 <footer class="band" id="sources">
  <div class="wrap">
-  <p><strong>Sources.</strong> Internal and release posts: <a href="https://t.me/miui_download">HyperOS Updates Download by XiaomiTime</a> (public Telegram channel, tags <code>#internal</code> and <code>#release</code>). Official ROM files: <a href="https://github.com/XiaomiFirmwareUpdater/miui-updates-tracker">XiaomiFirmwareUpdater miui-updates-tracker</a>. Rollout stages, security patch and extra download links: <a href="https://t.me/tech_mukul">Tech Mukul</a> (public Telegram channel). Every 3 hours the tracker also asks <strong>Xiaomi's own update server</strong> what it offers a phone with no account in each region, the same request the phone's updater sends. Builds still in a staged or Mi Pilot rollout are not offered that way, so that answer shows what every phone gets. <strong>Stages:</strong> <em>Ready</em> means Xiaomi has finished a stable build but is not rolling it out yet. <em>Mi Pilot</em> means it is going to beta testers first. <em>Release</em> means everyone can get it. A release with no stage information is counted as public. Each log row links to its source post.</p>
+  <p><strong>Sources.</strong> Internal and release posts: <a href="https://t.me/miui_download">HyperOS Updates Download by XiaomiTime</a> (public Telegram channel, tags <code>#internal</code> and <code>#release</code>). Official ROM files: <a href="https://github.com/XiaomiFirmwareUpdater/miui-updates-tracker">XiaomiFirmwareUpdater miui-updates-tracker</a>. Rollout stages, security patch and extra download links: <a href="https://t.me/tech_mukul">Tech Mukul</a> (public Telegram channel). Every 3 hours the tracker also asks <strong>Xiaomi's own update server</strong> what it offers a phone with no account in each region, the same request the phone's updater sends. Builds still in a staged or Mi Pilot rollout are not offered that way, so that answer shows what every phone gets. It also tries the likely next version numbers on that server, which can reveal a limited (Mi Pilot or staged) build before anyone posts it. <strong>Stages:</strong> <em>Ready</em> means Xiaomi has finished a stable build but is not rolling it out yet. <em>Mi Pilot</em> means it is going to beta testers first. <em>Release</em> means everyone can get it. A release with no stage information is counted as public. Each log row links to its source post.</p>
   <p><strong>What “internal” means.</strong> An internal build was seen on Xiaomi's update server during testing. It cannot be downloaded, and Xiaomi may change, delay or drop it before any public release. Builds ending in <code>.PRE</code> are daily test builds; the six digits after <code>OS4.0.</code> are the build date (YYMMDD).</p>
   <p><strong>Alerts.</strong> Follow new builds with the <a href="feed.xml">RSS feed</a> in any feed reader.</p>
   <p>Not affiliated with Xiaomi or POCO. Refresh the data with <code>node scripts/update.mjs</code>.</p>
@@ -369,6 +369,9 @@ const fromMukul = m => {
 const SERVER = 'Xiaomi update server';
 const fromServer = o => ({ id: 0, url: '#sources', src: SERVER, date: o.firstSeen.slice(0, 10), region: o.region, version: o.version,
   android: o.android, type: 'release', method: o.method, link: o.link, changelog: o.changelog || '', serverSize: o.size, md5: o.md5 });
+// Found on the same server by trying version numbers: real, but not offered to every phone.
+const PROBE = 'Xiaomi server probe';
+const fromProbe = o => ({ ...fromServer(o), src: PROBE });
 let serverNow = [];
 const offeredTo = region => serverNow.filter(o => o.region === region).sort((a, b) => b.lastSeen.localeCompare(a.lastSeen))[0] || null;
 const STAGE_NAME = { internal: 'Internal', ready: 'Ready', pilot: 'Mi Pilot', release: 'Release' };
@@ -402,6 +405,8 @@ function group(posts) {
     if (pub) g.publicDate = pub.date;
     else if (srv && pilot) g.publicDate = srv.date;
     else if (pilot) g.type = 'pilot';
+    // XiaomiFirmwareUpdater also lists Mi Pilot files, so its entry does not prove a build is public.
+    else if (!srv && g.posts.some(p => p.src === PROBE)) g.type = 'pilot';
   }
   // A "ready" build that later shipped is shown once, as its release or Mi Pilot row.
   const shipped = new Set(out.filter(g => g.type !== 'ready' && g.type !== 'internal').map(g => `${g.region}|${g.version}`));
@@ -513,7 +518,8 @@ function renderLog() {
       ...tg.map((p, i) => `<a href="${esc(p.url)}">Telegram post${tg.length > 1 ? ' ' + (i + 1) : ''}</a>`),
       ...mk.map(p => `<a href="${esc(p.url)}">Tech Mukul${mk.length > 1 ? ` (${esc(STAGE_NAME[p.stage === 'public' ? 'release' : p.stage])})` : ''}</a>`),
       ...(b.posts.some(p => p.src === 'XiaomiFirmwareUpdater') ? [`<a href="${XFU}">XiaomiFirmwareUpdater</a>`] : []),
-      ...(b.posts.some(p => p.src === SERVER) ? ['Offered to every phone by Xiaomi\'s server'] : []),
+      ...(b.posts.some(p => p.src === SERVER) ? ['Offered to every phone by Xiaomi\'s server']
+        : b.posts.some(p => p.src === PROBE) ? ['Found on Xiaomi\'s server, limited rollout'] : []),
     ].join(' · ');
     const stg = [
       b.pilotDate && b.publicDate ? `Mi Pilot ${fmt(b.pilotDate)}, public ${fmt(b.publicDate)}` : '',
@@ -578,7 +584,7 @@ async function start() {
   const render = (official, live) => {
     officialNow = official;
     serverNow = data.server || [];
-    builds = group([...(data.telegram || []), ...official.map(fromOfficial), ...(data.mukul || []).flatMap(fromMukul), ...serverNow.map(fromServer)]);
+    builds = group([...(data.telegram || []), ...official.map(fromOfficial), ...(data.mukul || []).flatMap(fromMukul), ...serverNow.map(fromServer), ...(data.probed || []).map(fromProbe)]);
     const sum = summary();
     renderTop(sum, data.generatedAt);
     renderBoard(sum);

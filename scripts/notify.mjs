@@ -57,6 +57,17 @@ if ((prev.mukul || []).length) for (const m of [...(curr.mukul || [])].reverse()
     site ? `Tracker: ${site}` : '',
   ].filter(Boolean).join('\n'));
 }
+// Limited builds found by trying version numbers on Xiaomi's server. Skip on the first run with this source.
+const seenProbed = new Set((prev.probed || []).map(s => `${s.region}|${s.version}`));
+if ((prev.probed || []).length) for (const s of curr.probed || []) {
+  if (seenProbed.has(`${s.region}|${s.version}`)) continue;
+  messages.push([
+    `Found on Xiaomi's server · duchamp ${s.region}`,
+    `${s.version} · Android ${s.android}. Limited rollout, not offered to every phone yet.`,
+    `Recovery ROM: ${s.link}`,
+    site ? `Tracker: ${site}` : '',
+  ].filter(Boolean).join('\n'));
+}
 // Xiaomi's server started offering a build to every phone. Skip on the first run that has this source.
 const seenServer = new Set((prev.server || []).map(s => `${s.region}|${s.version}`));
 if ((prev.server || []).length) for (const s of curr.server || []) {

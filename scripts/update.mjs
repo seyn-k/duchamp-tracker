@@ -347,7 +347,7 @@ const otaDecrypt = s => {
 const vkey = v => (v.match(/^OS(\d+)\.(\d+)\.(\d+)\.(\d+)/) || []).slice(1).map(Number);
 const vcmp = (a, b) => { const x = vkey(a), y = vkey(b); for (let i = 0; i < 4; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) - (y[i] || 0); return 0; };
 
-async function askServer(codename, rc, version) {
+async function askServerRaw(codename, rc, version) {
   const letter = (version.match(/\.([A-Z])NL/) || [])[1];
   const body = JSON.stringify({
     b: 'F', c: ANDROID[letter], d: codename, f: '1', id: '', l: codename.includes('_global') ? 'en_US' : 'zh_CN',
@@ -361,7 +361,72 @@ async function askServer(codename, rc, version) {
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const j = JSON.parse(otaDecrypt(await res.text()));
   if (j.Code?.code !== 2000) throw new Error(`server code ${j.Code?.code} ${j.Code?.message || ''}`);
-  return j.LatestRom || null;
+  return j;
+}
+const askServer = async (...a) => (await askServerRaw(...a)).LatestRom || null;
+const romRecord = (region, codename, rom, now) => ({
+  region, codename, version: rom.version,
+  android: String(rom.codebase || '').replace(/\.0$/, '') || ANDROID[(rom.version.match(/\.([A-Z])NL/) || [])[1]],
+  method: 'Recovery', link: `https://cdnorg.d.miui.com/${rom.version}/${rom.filename.split('?')[0]}`,
+  size: rom.filesize || null, md5: rom.md5 || null,
+  changelog: Object.entries(rom.changelog || {}).map(([k, v]) => `[${k}]\n${(v.txt || []).join('\n')}`).join('\n\n'),
+  firstSeen: now, lastSeen: now,
+});
+
+// The server also describes the build a phone says it is running (CurrentRom), including Mi Pilot
+// and staged builds it would not offer. "Ready" and internal builds get the same empty answer as a
+// version that does not exist. So try the likely next version numbers above the build every phone
+// gets; an answer means the build has left "ready" and is going to a limited group of phones.
+const MAX_PROBES = 18; // per region and run
+const letterOf = Object.fromEntries(Object.entries(ANDROID).map(([l, a]) => [Number(a) - 13, l])); // HyperOS 3 -> W
+function probeCandidates(rc, base, numbers) {
+  const [major] = vkey(base);
+  const list = [];
+  const add = (M, n) => { if (letterOf[M] && !list.some(c => c[0] === M && c[1] === n)) list.push([M, n]); };
+  // Numbers other posts mention for this region first, then the next few in each numbering series
+  // (OS3.0.10.0 and OS3.0.305.0 are separate series), then the first builds of the next HyperOS.
+  for (const [r, M, n] of numbers) if (r === rc && M >= major) add(M, n);
+  const own = numbers.filter(([r, M]) => r === rc && M === major).map(x => x[2]).concat(vkey(base)[2]);
+  for (const series of [own.filter(n => n < 100), own.filter(n => n >= 100)]) {
+    if (series.length) for (let i = 1; i <= 3; i++) add(major, Math.max(...series) + i);
+  }
+  // No OS3.0.3xx-style build known here yet: cover the range other regions have reached.
+  const others = numbers.filter(([, M]) => M === major).map(x => x[2]).filter(n => n >= 100);
+  if (others.length && !own.some(n => n >= 100)) for (let n = Math.max(...others) + 1; n >= Math.min(...others); n--) add(major, n);
+  for (let n = 1; n <= 3; n++) add(major + 1, n);
+  for (const [, M, n] of numbers) if (M === major) add(M, n);
+  return list.map(([M, n]) => `OS${M}.0.${n}.0.${letterOf[M]}NL${rc}XM`).filter(v => vcmp(v, base) > 0).slice(0, MAX_PROBES);
+}
+
+async function probeServer(offered, mentioned, previous) {
+  const byKey = new Map(previous.map(s => [`${s.region}|${s.version}`, s]));
+  const now = new Date().toISOString();
+  const numbers = mentioned
+    .map(b => /^OS(\d+)\.0\.(\d+)\.0\.[A-Z]NL([A-Z]{2})XM$/.exec(b.version)).filter(Boolean)
+    .map(m => [m[3], Number(m[1]), Number(m[2])]).sort((a, b) => b[1] - a[1] || b[2] - a[2]);
+  let asked = 0;
+  for (const rc of SERVER_REGIONS) {
+    const [region, codename] = REGION[rc];
+    const base = offered.find(o => o.region === region)?.version;
+    if (!base) continue;
+    for (const v of probeCandidates(rc, base, numbers)) {
+      if (byKey.has(`${region}|${v}`)) continue;
+      try {
+        asked++;
+        const rom = (await askServerRaw(codename, rc, v)).CurrentRom;
+        if (rom?.version === v && rom.filename) {
+          byKey.set(`${region}|${v}`, romRecord(region, codename, rom, now));
+          console.log(`  probe ${region}: found ${v}, not offered to every phone`);
+        }
+      } catch (e) {
+        console.warn(`  probe ${region} ${v}: ${e.message}`);
+        break;
+      }
+      await sleep(700);
+    }
+  }
+  console.log(`Xiaomi server probe: ${asked} versions tried, ${byKey.size} limited builds known`);
+  return [...byKey.values()].sort((a, b) => b.firstSeen.localeCompare(a.firstSeen) || vcmp(b.version, a.version));
 }
 
 // For each region, start as a phone on an older build and follow the upgrades the server
@@ -388,16 +453,8 @@ async function checkServer(known, previous) {
         from = next.version;
       }
       if (!rom) { console.log(`  server ${region}: no upgrade offered`); continue; }
-      const file = rom.filename.split('?')[0];
       const key = `${region}|${rom.version}`;
-      const old = byKey.get(key);
-      const log = Object.entries(rom.changelog || {}).map(([k, v]) => `[${k}]\n${(v.txt || []).join('\n')}`).join('\n\n');
-      byKey.set(key, {
-        region, codename, version: rom.version,
-        android: String(rom.codebase || '').replace(/\.0$/, '') || ANDROID[(rom.version.match(/\.([A-Z])NL/) || [])[1]],
-        method: 'Recovery', link: `https://cdnorg.d.miui.com/${rom.version}/${file}`, size: rom.filesize || null, md5: rom.md5 || null,
-        changelog: log, firstSeen: old?.firstSeen || now, lastSeen: now,
-      });
+      byKey.set(key, { ...romRecord(region, codename, rom, now), firstSeen: byKey.get(key)?.firstSeen || now });
       console.log(`  server ${region}: offers ${rom.version} to every phone`);
     } catch (e) {
       console.warn(`  server ${region}: ${e.message}`);
@@ -437,6 +494,12 @@ const server = await checkServer(publicKnown, previous.server || []).catch(e => 
   console.warn(`Xiaomi server check failed (${e.message}); keeping previous data`);
   return previous.server || [];
 });
+// --backtest: probe knowing only the builds Xiaomi's server offers to every phone, write nothing.
+if (process.argv.includes('--backtest')) {
+  await probeServer(server, server, []);
+  process.exit(0);
+}
+const probed = await probeServer(server, [...publicKnown, ...mukul, ...(previous.probed || [])], previous.probed || []);
 // latest.yml only holds the newest ROM per region and type: keep older ones from earlier runs.
 const officialByLink = new Map((previous.official || []).map(o => [o.link, o]));
 for (const o of latestOfficial) officialByLink.set(o.link, o);
@@ -455,6 +518,7 @@ const data = {
   official,
   mukul,
   server,
+  probed,
 };
 
 await mkdir(dirname(OUT), { recursive: true });

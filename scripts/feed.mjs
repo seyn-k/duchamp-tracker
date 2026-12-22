@@ -63,6 +63,15 @@ for (const m of data.mukul || []) {
   });
 }
 
+for (const s of data.probed || []) {
+  items.push({
+    guid: `${s.link}#limited`,
+    link: s.link,
+    when: s.firstSeen,
+    title: `Found on Xiaomi's server: ${s.version} (${s.region}, Android ${s.android})`,
+    body: ['Limited rollout (Mi Pilot or staged), not offered to every phone yet.', s.md5 ? `MD5: ${s.md5}` : '', `Recovery ROM: ${s.link}`].filter(Boolean).join('\n\n'),
+  });
+}
 for (const s of data.server || []) {
   items.push({
     guid: `${s.link}#all`,
