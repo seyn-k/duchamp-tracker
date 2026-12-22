@@ -37,7 +37,9 @@ At most 10 messages go out per run. Test the detection locally without sending a
 
 The script also tries the likely next version numbers per region (at most 18). The server describes a Mi Pilot or staged build when asked by exact version, but gives "Ready" and internal builds the same empty answer as a version that does not exist. `node scripts/update.mjs --backtest` runs this knowing only the builds the server offers to every phone, and writes nothing.
 
-Xiaomi's server does not offer staged or Mi Pilot builds to a phone with no account, so its answer is the build every phone gets. When it is older than the newest public release, the board says the release is "still rolling out in stages". Xiaomi may change or block this request at any time; the run then keeps the previous answer.
+Xiaomi's server does not offer staged or Mi Pilot builds to a phone with no account, so its answer is the build every phone gets. When it is older than the newest public release, the board says the release is "still rolling out in stages". Xiaomi may change or block this request at any time.
+
+Every scheduled run checks both Telegram channels and Xiaomi's server before it updates anything. If either check fails after three tries, the run fails and nothing is committed, announced or deployed; the site keeps its last checked data and its "Checked" time. A code push deploys the page with the data already committed.
 
 Stages, from Tech Mukul: **Ready** ("Stable Update Ready") means Xiaomi has finished a stable build but is not rolling it out. **Mi Pilot** means it goes to beta testers first. **Release** means everyone can get it. A release with no Tech Mukul post is counted as public. duchamp has no separate public beta channel.
 

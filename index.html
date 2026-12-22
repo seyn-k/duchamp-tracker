@@ -373,7 +373,7 @@ const fromServer = o => ({ id: 0, url: '#sources', src: SERVER, date: o.firstSee
 const PROBE = 'Xiaomi server probe';
 const fromProbe = o => ({ ...fromServer(o), src: PROBE });
 let serverNow = [];
-const offeredTo = region => serverNow.filter(o => o.region === region).sort((a, b) => b.lastSeen.localeCompare(a.lastSeen))[0] || null;
+const offeredTo = region => serverNow.filter(o => o.region === region).sort((a, b) => !!b.current - !!a.current || b.lastSeen.localeCompare(a.lastSeen))[0] || null;
 const STAGE_NAME = { internal: 'Internal', ready: 'Ready', pilot: 'Mi Pilot', release: 'Release' };
 
 // One row per (region, version, type): a build is often posted more than once

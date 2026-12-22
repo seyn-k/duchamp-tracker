@@ -28,7 +28,9 @@ jobs:
         with:
           node-version: 22
 
-      - name: Collect builds
+      # Checks Telegram and Xiaomi's server first. If either check fails, this step fails:
+      # no commit, no alerts and no deploy, so the live site keeps its last checked data.
+      - name: Check Telegram and Xiaomi server
         # Skip collection on plain code pushes; still deploy them.
         if: github.event_name != 'push'
         run: |
@@ -38,8 +40,8 @@ jobs:
       - name: Commit data if builds changed
         if: github.event_name != 'push'
         run: |
-          # generatedAt changes on every run; commit only when a build was added or changed.
-          if git diff --quiet -I '"generatedAt"' -- data/builds.json; then
+          # generatedAt and lastSeen change on every run; commit only when a build was added or changed.
+          if git diff --quiet -I '"generatedAt"' -I '"lastSeen"' -- data/builds.json; then
             echo "No new builds."
             git checkout -- data/builds.json 2>/dev/null || true
             node -e "const f='data/builds.json',d=require('./'+f);d.generatedAt=new Date().toISOString();require('fs').writeFileSync(f,JSON.stringify(d,null,1))"

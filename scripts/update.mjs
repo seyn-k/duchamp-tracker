@@ -13,6 +13,9 @@
 //     like a phone on an older build. It answers with the build that is rolled out to every
 //     phone in that region; builds still in a staged or Mi Pilot rollout are not offered.
 //
+// Nothing is written unless both Telegram channels (1, 3) and Xiaomi's server (4) were checked
+// in full. If either check fails after retries, the script exits with code 1 and the old data stays.
+//
 // Usage: node scripts/update.mjs            (Node 18+; no dependencies)
 
 import { writeFile, readFile, mkdir } from 'node:fs/promises';
@@ -60,7 +63,7 @@ const toText = html => decode(html.replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+
 async function get(url) {
   for (let attempt = 1; attempt <= 3; attempt++) {
     try {
-      const res = await fetch(url, { headers: { 'User-Agent': UA } });
+      const res = await fetch(url, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(30000) });
       if (res.ok) return await res.text();
       if (res.status !== 429 && res.status < 500) throw new Error(`HTTP ${res.status}`);
       console.warn(`  ${url} -> HTTP ${res.status}, retry ${attempt}`);
@@ -161,11 +164,13 @@ function toBuild(p) {
 async function scrapeTelegram(known) {
   const builds = new Map(known.map(b => [b.id, b]));
   const startSize = builds.size;
+  let parsed = 0;
   const take = posts => {
     let fresh = 0;
     for (const p of posts) {
       const b = toBuild(p);
       if (!b) continue;
+      parsed++;
       if (!builds.has(b.id)) fresh++;
       builds.set(b.id, b);
     }
@@ -198,6 +203,7 @@ async function scrapeTelegram(known) {
       await sleep(700);
     }
   }
+  if (!parsed) throw new Error('no duchamp posts could be read (page blocked or format changed)');
   console.log(`Telegram: ${builds.size} builds (${builds.size - startSize} new)`);
   return [...builds.values()].sort((a, b) => b.id - a.id);
 }
@@ -311,19 +317,21 @@ function toStage(p) {
 async function scrapeMukul(known) {
   const posts = new Map(known.map(b => [b.id, b]));
   const startSize = posts.size;
+  let parsed = 0;
   for (const q of MUKUL_QUERIES) {
     let before = null;
     for (let page = 1; page <= MUKUL_PAGES; page++) {
       const url = `https://t.me/s/${MUKUL}?q=${encodeURIComponent(q)}${before ? `&before=${before}` : ''}`;
       const { posts: raw, before: next } = parsePage(await get(url), MUKUL);
       let hits = 0;
-      for (const p of raw) { const b = toStage(p); if (b) { hits++; posts.set(b.id, b); } }
+      for (const p of raw) { const b = toStage(p); if (b) { hits++; parsed++; posts.set(b.id, b); } }
       if (hits) console.log(`  tech_mukul q="${q}" page ${page}: ${hits} duchamp posts`);
       await sleep(700);
       if (!next || next === before) break;
       before = next;
     }
   }
+  if (!parsed) throw new Error('no duchamp posts could be read (page blocked or format changed)');
   console.log(`Tech Mukul: ${posts.size} duchamp posts (${posts.size - startSize} new)`);
   return [...posts.values()].sort((a, b) => b.id - a.id);
 }
@@ -347,7 +355,17 @@ const otaDecrypt = s => {
 const vkey = v => (v.match(/^OS(\d+)\.(\d+)\.(\d+)\.(\d+)/) || []).slice(1).map(Number);
 const vcmp = (a, b) => { const x = vkey(a), y = vkey(b); for (let i = 0; i < 4; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) - (y[i] || 0); return 0; };
 
-async function askServerRaw(codename, rc, version) {
+async function askServerRaw(...args) {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await askServerOnce(...args);
+    } catch (e) {
+      if (attempt === 3) throw new Error(`${args[2]}: ${e.message}`);
+      await sleep(3000 * attempt);
+    }
+  }
+}
+async function askServerOnce(codename, rc, version) {
   const letter = (version.match(/\.([A-Z])NL/) || [])[1];
   const body = JSON.stringify({
     b: 'F', c: ANDROID[letter], d: codename, f: '1', id: '', l: codename.includes('_global') ? 'en_US' : 'zh_CN',
@@ -357,6 +375,7 @@ async function askServerRaw(codename, rc, version) {
     method: 'POST',
     headers: { 'content-type': 'application/x-www-form-urlencoded', 'User-Agent': UA },
     body: new URLSearchParams({ q: otaEncrypt(body), t: '', s: '1' }),
+    signal: AbortSignal.timeout(30000),
   });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const j = JSON.parse(otaDecrypt(await res.text()));
@@ -411,16 +430,11 @@ async function probeServer(offered, mentioned, previous) {
     if (!base) continue;
     for (const v of probeCandidates(rc, base, numbers)) {
       if (byKey.has(`${region}|${v}`)) continue;
-      try {
-        asked++;
-        const rom = (await askServerRaw(codename, rc, v)).CurrentRom;
-        if (rom?.version === v && rom.filename) {
-          byKey.set(`${region}|${v}`, romRecord(region, codename, rom, now));
-          console.log(`  probe ${region}: found ${v}, not offered to every phone`);
-        }
-      } catch (e) {
-        console.warn(`  probe ${region} ${v}: ${e.message}`);
-        break;
+      asked++;
+      const rom = (await askServerRaw(codename, rc, v)).CurrentRom;
+      if (rom?.version === v && rom.filename) {
+        byKey.set(`${region}|${v}`, romRecord(region, codename, rom, now));
+        console.log(`  probe ${region}: found ${v}, not offered to every phone`);
       }
       await sleep(700);
     }
@@ -434,6 +448,7 @@ async function probeServer(offered, mentioned, previous) {
 // so the walk starts at the oldest known build of the second-newest HyperOS version.
 // The end of the walk is the newest build rolled out to every phone in that region.
 async function checkServer(known, previous) {
+  let answered = 0;
   const byKey = new Map(previous.map(s => [`${s.region}|${s.version}`, s]));
   const now = new Date().toISOString();
   for (const rc of SERVER_REGIONS) {
@@ -444,22 +459,22 @@ async function checkServer(known, previous) {
     const startMajor = majors.length > 1 ? majors[majors.length - 2] : majors[0];
     let from = versions.find(v => vkey(v)[0] === startMajor);
     let rom = null;
-    try {
-      for (let step = 0; step < 6; step++) {
-        const next = await askServer(codename, rc, from);
-        await sleep(1200);
-        if (!next?.version || next.version === from || vcmp(next.version, from) <= 0) break;
-        rom = next;
-        from = next.version;
-      }
-      if (!rom) { console.log(`  server ${region}: no upgrade offered`); continue; }
-      const key = `${region}|${rom.version}`;
-      byKey.set(key, { ...romRecord(region, codename, rom, now), firstSeen: byKey.get(key)?.firstSeen || now });
-      console.log(`  server ${region}: offers ${rom.version} to every phone`);
-    } catch (e) {
-      console.warn(`  server ${region}: ${e.message}`);
+    for (let step = 0; step < 6; step++) {
+      const next = await askServer(codename, rc, from);
+      await sleep(1200);
+      if (!next?.version || next.version === from || vcmp(next.version, from) <= 0) break;
+      rom = next;
+      from = next.version;
     }
+    if (!rom) { console.log(`  server ${region}: no upgrade offered`); continue; }
+    answered++;
+    const key = `${region}|${rom.version}`;
+    // `current` marks the build offered now; it changes only when Xiaomi's answer changes.
+    for (const [k, s] of byKey) if (s.region === region) byKey.set(k, { ...s, current: false });
+    byKey.set(key, { ...romRecord(region, codename, rom, now), firstSeen: byKey.get(key)?.firstSeen || now, current: true });
+    console.log(`  server ${region}: offers ${rom.version} to every phone`);
   }
+  if (!answered) throw new Error('no build offered for any region (request blocked or format changed)');
   const out = [...byKey.values()].sort((a, b) => b.lastSeen.localeCompare(a.lastSeen) || vcmp(b.version, a.version));
   console.log(`Xiaomi server: ${out.length} offered builds known`);
   return out;
@@ -470,19 +485,20 @@ try {
   previous = JSON.parse(await readFile(OUT, 'utf8'));
 } catch {}
 
+// A required check failed: leave the data file untouched and fail the run.
+const stop = name => e => {
+  console.error(`${name} check failed: ${e.message}. Nothing was updated.`);
+  process.exit(1);
+};
+
+// XiaomiFirmwareUpdater is an extra source: if it fails, its earlier entries are kept.
 const [telegram, latestOfficial, mukul] = await Promise.all([
-  scrapeTelegram(previous.telegram || []).catch(e => {
-    console.warn(`Telegram scrape failed (${e.message}); keeping previous data`);
-    return previous.telegram || [];
-  }),
+  scrapeTelegram(previous.telegram || []).catch(stop('Telegram (@miui_download)')),
   fetchOfficial().catch(e => {
     console.warn(`XiaomiFirmwareUpdater fetch failed (${e.message}); keeping previous data`);
     return [];
   }),
-  scrapeMukul(previous.mukul || []).catch(e => {
-    console.warn(`Tech Mukul scrape failed (${e.message}); keeping previous data`);
-    return previous.mukul || [];
-  }),
+  scrapeMukul(previous.mukul || []).catch(stop('Telegram (@tech_mukul)')),
 ]);
 // Ask Xiaomi's server last, from versions every source agrees are public.
 const publicKnown = [
@@ -490,16 +506,15 @@ const publicKnown = [
   ...latestOfficial, ...(previous.official || []),
   ...mukul.filter(m => m.stage === 'public'),
 ];
-const server = await checkServer(publicKnown, previous.server || []).catch(e => {
-  console.warn(`Xiaomi server check failed (${e.message}); keeping previous data`);
-  return previous.server || [];
-});
+const server = await checkServer(publicKnown, previous.server || []).catch(stop('Xiaomi server'));
 // --backtest: probe knowing only the builds Xiaomi's server offers to every phone, write nothing.
 if (process.argv.includes('--backtest')) {
   await probeServer(server, server, []);
   process.exit(0);
 }
-const probed = await probeServer(server, [...publicKnown, ...mukul, ...(previous.probed || [])], previous.probed || []);
+const probed = await probeServer(server, [...publicKnown, ...mukul, ...(previous.probed || [])], previous.probed || [])
+  .catch(stop('Xiaomi server'));
+console.log('Both checks finished: Telegram and Xiaomi server.');
 // latest.yml only holds the newest ROM per region and type: keep older ones from earlier runs.
 const officialByLink = new Map((previous.official || []).map(o => [o.link, o]));
 for (const o of latestOfficial) officialByLink.set(o.link, o);
