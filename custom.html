@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Custom ROMs for POCO X6 Pro and Redmi K70E · Duchamp update tracker</title>
+<meta name="description" content="Custom ROMs for the POCO X6 Pro 5G and Redmi K70E (codename duchamp): newest build of each, Android version, maintainer and links, read from the community Telegram channel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=UnifrakturCook:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#070607">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<style>
+/* Same theme as index.html: near-black ground, bone text, one blood-red accent. */
+:root{color-scheme:dark;--bg:#070607;--panel:#0e0c0d;--ink:#e9e3da;--mute:#8d857d;--rule:#262022;--line:#3a3134;--rel:#c1121f;--pad:max(5vw,16px,50vw - 620px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px))}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2{font-family:"Cormorant Garamond",Garamond,Georgia,serif;font-weight:700;line-height:1.05;margin:0;font-variant-numeric:lining-nums}
+h1{font-size:clamp(36px,4.6vw,62px);letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:27px}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--rel);outline-offset:2px}
+
+#nav{position:sticky;top:0;z-index:15;display:flex;align-items:center;gap:20px;height:56px;padding-inline:var(--pad);background:var(--bg);border-bottom:1px solid var(--rule)}
+.logo{font:700 27px/1 UnifrakturCook,"Old English Text MT",serif;color:#e0303d;text-decoration:none}
+.links{display:flex;gap:4px;margin-left:auto}
+.links a{display:flex;align-items:center;min-height:44px;padding:0 12px;color:var(--mute);text-decoration:none;font-weight:500;font-size:15px}
+.links a:hover{color:var(--ink)}
+.links a[aria-current]{color:var(--ink);box-shadow:inset 0 -2px var(--rel)}
+#menuBtn{display:none}
+
+#top{padding:clamp(28px,4vw,60px) var(--pad) 28px;border-bottom:1px solid var(--rule);background:radial-gradient(70% 90% at 78% 30%,#1f0a0e 0%,var(--bg) 100%)}
+.lede{font-size:17px;max-width:62ch;margin:16px 0 0;color:var(--mute)}
+.warn{margin:26px 0 0;padding:16px 20px;max-width:82ch;border:1px solid var(--rel);border-radius:12px;background:#16090c}
+.warn p{margin:0}.warn ul{margin:8px 0 0;padding-left:20px}.warn li+li{margin-top:4px}
+main{padding:26px var(--pad) 40px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--rel);border-color:var(--rel);color:#fff}
+#q{flex:1 1 200px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);font:16px Inter,sans-serif}
+#count{margin:14px 0 0;color:var(--mute);font-size:14.5px}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:16px;margin:16px 0 0;padding:0;list-style:none}
+.rom{display:flex;flex-direction:column;padding:18px 20px;border:1px solid var(--rule);border-radius:14px;background:var(--panel)}
+.rom h2{font-size:27px;overflow-wrap:anywhere}
+.build{margin:6px 0 0;font-weight:500;overflow-wrap:anywhere}
+.meta{margin:4px 0 0;color:var(--mute);font-size:14.5px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+.tags span{padding:3px 9px;border:1px solid var(--line);border-radius:6px;font-size:13px}
+.tags .off{background:var(--rel);border-color:var(--rel);color:#fff}
+.tags .old{color:var(--mute)}
+.facts{margin:12px 0 0;padding:0;list-style:none;font-size:14.5px;color:#c9c1b7}
+.facts li+li{margin-top:3px}
+.dl{display:flex;flex-wrap:wrap;gap:8px;margin:auto 0 0;padding-top:16px}
+.dl a{display:flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--rel);border-radius:10px;text-decoration:none;font-weight:500;font-size:15px}
+.dl a:first-child{background:var(--rel);color:#fff}
+.more{display:flex;flex-wrap:wrap;gap:2px 16px;margin:10px 0 0;font-size:14.5px}
+.more a{display:flex;align-items:center;min-height:36px;color:var(--mute)}
+.more a:hover{color:var(--ink)}
+.help{margin:44px 0 0;max-width:82ch}
+.help dl{margin:12px 0 0}
+.help div{padding:11px 0;border-top:1px solid var(--rule)}
+.help dt{font-weight:600}.help dd{margin:2px 0 0;color:#c9c1b7}
+footer{padding:24px var(--pad) 60px;border-top:1px solid var(--rule);font-size:14px;color:var(--mute)}
+footer p{max-width:80ch}
+
+@media(max-width:600px){
+ #nav{padding-inline:16px 6px}
+ .logo{font-size:23px}
+ #menuBtn{display:grid;align-content:center;justify-items:center;gap:6px;width:48px;height:48px;margin-left:auto;padding:0;border:0;background:transparent;cursor:pointer}
+ #menuBtn i{display:block;width:24px;height:2px;background:var(--ink)}
+ #menuBtn[aria-expanded=true] i:nth-child(1){transform:translateY(8px) rotate(45deg)}
+ #menuBtn[aria-expanded=true] i:nth-child(2){opacity:0}
+ #menuBtn[aria-expanded=true] i:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+ .links{position:absolute;top:100%;left:0;right:0;display:none;padding:4px 0 10px;background:var(--bg);border-bottom:1px solid var(--rel);box-shadow:0 24px 40px rgba(0,0,0,.7)}
+ .links.open{display:block}
+ .links a{min-height:52px;padding:0 16px;font-size:17px;color:var(--ink)}
+ .links a+a{border-top:1px solid var(--rule)}
+ .links a[aria-current]{box-shadow:inset 3px 0 var(--rel)}
+ h1{font-size:33px}
+ .lede{font-size:15px}
+ .warn{padding:14px 16px;font-size:15px}
+ .seg{display:grid;grid-template-columns:1fr 1fr;width:100%}
+ .seg button{padding:0 8px}
+ .rom{padding:16px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav id="nav" aria-label="Site">
+ <a class="logo" href="./">duchamp</a>
+ <button type="button" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
+ <div class="links" id="menu"><a href="./#check">Check</a><a href="./#board">Regions</a><a href="./#wait">Waits</a><a href="./#log">Builds</a><a href="./#official">ROMs</a><a href="custom.html" aria-current="page">Custom ROMs</a><a href="specs.html">Specs</a></div>
+</nav>
+
+<header id="top">
+ <h1>Custom ROMs for duchamp</h1>
+ <p class="lede">Community-made systems for the POCO X6 Pro 5G and Redmi K70E. Each card shows the newest build posted in the <a href="https://t.me/duchampupdates">@duchampupdates</a> Telegram channel.</p>
+ <div class="warn">
+  <p><strong>Read this before you flash.</strong> These are not made or checked by Xiaomi, and not tested by this site.</p>
+  <ul>
+   <li>You need an unlocked bootloader. Unlocking erases everything on the phone.</li>
+   <li>A wrong step can leave the phone unable to start. Back up first and follow the guide for that exact ROM.</li>
+   <li>Banking and payment apps may stop working.</li>
+   <li>Files are hosted by their makers. Download only from links you trust.</li>
+  </ul>
+ </div>
+</header>
+
+<main>
+ <div class="bar">
+  <div class="seg" id="kinds" role="group" aria-label="Type of ROM"></div>
+  <input id="q" type="search" placeholder="Search name or maintainer" aria-label="Search name or maintainer">
+ </div>
+ <p id="count" role="status">Loading…</p>
+ <ul id="list"></ul>
+
+ <section class="help">
+  <h2>What the words mean</h2>
+  <dl>
+   <div><dt>Clean Android</dt><dd>Built from Google's open Android code instead of HyperOS. Usually lighter, with extra settings. Xiaomi's own apps and features are mostly gone.</dd></div>
+   <div><dt>Port</dt><dd>Another brand's system, such as NothingOS or ColorOS, adapted to this phone. Some things may not work.</dd></div>
+   <div><dt>HyperOS mod</dt><dd>Xiaomi's own system, changed by a developer: apps removed, features added.</dd></div>
+   <div><dt>Recovery</dt><dd>Not a ROM. A small tool that starts before Android and is used to install ROMs and make backups.</dd></div>
+   <div><dt>Official and unofficial</dt><dd>Official means the ROM's own project accepted this build. Unofficial means one person built it alone. Neither means Xiaomi approved it.</dd></div>
+   <div><dt>With or without Google apps</dt><dd>Without them there is no Play Store until you install it yourself.</dd></div>
+   <div><dt>Clean flash</dt><dd>Installing after erasing the phone. Always do this when coming from HyperOS or another ROM.</dd></div>
+   <div><dt>Last build</dt><dd>The maker said no more updates are coming for this version, so it gets no more security fixes.</dd></div>
+  </dl>
+ </section>
+</main>
+
+<footer>
+ <p><strong>Source.</strong> Public posts in <a href="https://t.me/duchampupdates">@duchampupdates</a>, read by the site's update run every 3 hours. ROMs with no new build for a year are left out. Help and questions: <a href="https://t.me/pocox6pro_discussion">@pocox6pro_discussion</a>.</p>
+ <p>All credit goes to the maintainers named on each card. Not affiliated with Xiaomi, POCO or any ROM project. <a href="./">Back to the update tracker</a></p>
+</footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const day = d => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+const KIND = { aosp: 'Clean Android', port: 'Port', hyperos: 'HyperOS mod', recovery: 'Recovery' };
+let roms = [], kind = 'all';
+
+const link = (href, label) => /^https?:\/\//.test(href || '') ? `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>` : '';
+function card(b) {
+  const quiet = Date.now() - Date.parse(b.date) > 183 * 864e5;
+  const facts = [
+    b.flash === 'clean' && 'Erase the phone before installing (clean flash)',
+    b.flash === 'update' && 'Can be installed over its own older build, says the maker',
+    b.rooted && 'Comes already rooted',
+    ...b.bugs.map(x => `Known problem: ${x}`),
+  ].filter(Boolean);
+  return `<li class="rom"><h2>${esc(b.name)}</h2>
+   <p class="build">${esc(b.build)}</p>
+   <p class="meta">${day(b.date)}${b.maintainer ? ` · by ${esc(b.maintainer)}` : ''}</p>
+   <p class="tags"><span>Android ${b.android}</span><span>${KIND[b.kind]}</span>${b.status ? `<span${b.status === 'official' ? ' class="off"' : ''}>${b.status === 'official' ? 'Official' : 'Unofficial'}</span>` : ''}${b.eol ? '<span class="old">Last build</span>' : quiet ? '<span class="old">No update for 6 months</span>' : ''}</p>
+   ${facts.length ? `<ul class="facts">${facts.map(f => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}
+   <p class="dl">${b.downloads.map(d => link(d.href, d.label)).join('') || link(b.url, 'Open the post')}</p>
+   <p class="more">${link(b.guide, 'Install guide')}${link(b.changelog, 'Changelog')}${link(b.screenshots, 'Screenshots')}${link(b.url, 'Telegram post')}</p></li>`;
+}
+function draw() {
+  const q = $('q').value.trim().toLowerCase();
+  const hit = roms.filter(b => (kind === 'all' || b.kind === kind || kind === 'a' + b.android) && (!q || `${b.name} ${b.build} ${b.maintainer}`.toLowerCase().includes(q)));
+  $('list').innerHTML = hit.map(card).join('');
+  $('count').textContent = hit.length ? `${hit.length} of ${roms.length}, newest first` : 'Nothing matches. Try another filter or a shorter search.';
+  document.querySelectorAll('#kinds button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === kind));
+}
+$('kinds').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { kind = b.dataset.k; draw(); } });
+$('q').addEventListener('input', draw);
+
+fetch('data/builds.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
+  // Newest build per ROM, from the last year.
+  const seen = new Set();
+  roms = (d.custom || []).filter(b => Date.now() - Date.parse(b.date) < 365 * 864e5 && !seen.has(b.key) && seen.add(b.key));
+  const newest = Math.max(...roms.map(b => b.android));
+  const opts = [['all', 'All'], ['a' + newest, 'Android ' + newest], ...Object.entries(KIND)].filter(([k]) => k === 'all' || k[0] === 'a' && k !== 'aosp' || roms.some(b => b.kind === k));
+  $('kinds').innerHTML = opts.map(([k, t]) => `<button type="button" data-k="${k}">${t}</button>`).join('');
+  $('q').value = new URLSearchParams(location.search).get('q') || '';
+  draw();
+}).catch(() => { $('count').innerHTML = 'The list could not be loaded. Reload the page, or open <a href="https://t.me/duchampupdates">the Telegram channel</a>.'; });
+
+/* Three-bar menu on phones */
+const btn = $('menuBtn'), menu = $('menu');
+const open = on => { menu.classList.toggle('open', on); btn.setAttribute('aria-expanded', on); };
+btn.addEventListener('click', () => open(!menu.classList.contains('open')));
+document.addEventListener('click', e => { if (!e.target.closest('#nav')) open(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('open')) { open(false); btn.focus(); } });
+}
+</script>
+</body>
+</html>

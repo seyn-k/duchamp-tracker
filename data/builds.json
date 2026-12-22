@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-22T06:24:58.211Z",
+ "generatedAt": "2026-12-22T07:26:49.397Z",
  "device": {
   "codename": "duchamp",
   "names": [
@@ -11,7 +11,8 @@
   "telegram": "https://t.me/miui_download",
   "official": "https://raw.githubusercontent.com/XiaomiFirmwareUpdater/miui-updates-tracker/master/data/latest.yml",
   "stages": "https://t.me/tech_mukul",
-  "server": "https://update.miui.com/updates/miotaV3.php"
+  "server": "https://update.miui.com/updates/miotaV3.php",
+  "custom": "https://t.me/DuchampUpdates"
  },
  "telegram": [
   {
@@ -6796,7 +6797,7 @@
    "md5": "615c5c10a4a695373a3a551b57f0b1d2",
    "changelog": "[基础体验]\n降负载、控内存，久用也流畅\n新增 负载精算技术，全链路综合调优\n优化 系统负载调度，剔除冗余指令，提升运行效率、降低系统功耗\n优化 CPU 计算、GPU 渲染负载，运行更省电\n优化 图形渲染负载，降低 UI 渲染功耗，减少卡顿\n优化 游戏调频算法，提升团战等高负载场景帧率稳定性\n  \n新增 内存预载技术，应用响应更快\n优化 内存预留与分配机制，精简资源占用，开机内存占用更少\n优化 后台资源调度与加载策略，根据使用场景按需加载和释放，分时错峰运行，内存占用更少、使用更流畅\n优化 内存预载和闪存预读机制，减少随机卡顿和掉帧，应用冷启动更快、响应更及时\n   \n新增 小米澎湃OS 应用运行环境，提升系统应用的运行流畅度和资源效率\n优化 桌面与相册的交互体验，提升界面流畅度和操作跟手性\n优化 相册与天气后台活动，降低 CPU 消耗与内存占用\n\n[超级小爱]\n升级超级小爱 2.0，更懂你、更省心\n新交互：\n新增 超级小爱 2.0 适配“小米超级岛”，AI 长任务执行过程可在岛上实时更新，任务完成后自动展开通知\n新增 侧滑停顿拖出灵感球，指哪问哪，精准识别意图；拖出指向地点可以直接导航，拖出指向日程可以直接加日程\n优化 “超级小爱”默认音色，声音效果更自然\n优化 “超级小爱”主页展示方式，可点击底部标签查看历史任务、个人主页和新建对话\n专家模式：\n新增 超级小爱 2.0 支持“专家模式”，可跨应用、跨设备执行复杂、定时任务，搭配云端办公套件，文档处理、网页创建均可云端处理\n记忆、记忆偏好支持在手机、平板及电脑之间同步\n支持跨设备文件传输，文件可通过电脑发送到手机，还支持跨手机、平板和电脑搜索其他设备文件\n支持一句话操作设备，如一句话投屏\n支持一句话生成网页、PPT、Word、Excel 和 PDF，还支持文档格式转换等云端文件处理能力\n手机通知实时同步至平板、电脑，支持通过“妙享桌面”在平板、电脑上回复\n隐私守护：\n新增 超级小爱 2.0 提供隐私守护能力，AI 将在用户授权范围内控制应用、访问数据，敏感操作先确认后执行，减少误操作风险，使用更安心\n新增 超级小爱 2.0 增加“记忆管理”页面，支持手动管理“超级小爱记忆”授权范围、本地加密存储，记忆可控才安心\n\n[生命感美学]\n视觉焕新，系统界面更显精致\n新增 锁屏时钟字体支持自由调节，可自定义文字宽高、位置、字体及材质样式等\n新增 通知堆叠效果，支持在锁屏、通知中心底部堆叠展示消息通知，操作更便捷、动效更丝滑\n新增 桌面小部件支持堆叠展示，上下滑动切换，更有多种形状样式可选，信息呈现更直观\n新增 桌面文件夹支持拖拽边缘自由调整大小\n新增 柔性悬浮框架，系统应用设计焕新，适配多尺寸屏幕形态，内容浏览更沉浸、功能层级更清晰\n新增 三方应用一镜到底动画，切换更流畅\n\n[系统应用全面优化]\n核心系统应用升级，更实用、更好用\n电话：\n新增 全新“AI 通话”功能，接听电话更省心\n支持通过“超级小爱”一句话设置 AI 帮接来电的生效时间，并在接听结束后自动总结重点\n支持针对外卖、快递等常用来电场景提供 AI 回复建议，确认后将按照建议内容由 AI 语音回复来电\n         \n笔记：\n新增 笔记内录音实时转写文字，自动总结摘要\n新增 会议、访谈、课堂和通用等场景 AI 总结模板，结构化总结内容，重点更清晰\n新增 导入本地音频、图片后，可自动识别并生成 AI 笔记\n新增 笔记内调用“超级小爱”，支持内容问答、笔记修改等 AI 能力\n超级小爱输入法：\n新增 支持语音输入，AI 可自动整理为语义通顺、结构清晰的文本内容\n新增 AI 结合对话上下文生成聊天回复，还可切换个性、正式和幽默等语言风格\n新增 “AI 翻译”功能，支持打字或语音输入，实时中英互译\n新增 自动填充卡证信息\n录音机：\n新增 显示录音内容时间线大纲，快速定位跳转至目标位置\n新增 针对标记关键点智能总结，自动总结摘要\n新增 会议、通用场景 AI 总结模板，录音内容自动结构化输出\n新增 “跳过静音片段”功能，开启后播放录音时将自动跳过声纹空白片段\n其他：\n新增 文件管理增加“最近删除”功能，删除的文件可随时找回\n新增 “复制直达”功能适配更多使用场景，可在复制文本后，进行证件信息提取、拨打电话和导航等快捷操作\n新增 “小米换机”支持迁移“超级小爱”会话记录及定时任务\n新增 “小米云备份”支持备份相册、短信、联系人、通话记录、文档、超级小爱（会话记录及定时任务）、微信（含聊天记录）、QQ （含聊天记录）等应用数据备份\n新增 “暗光识别优化”功能，在环境光较暗时录入人脸，将暂时提升屏幕亮度辅助完成人脸识别\n新增 和“超级小爱”对话即可提交问题或建议，反馈更省心\n优化 “日历”中日程详情页展示效果，可根据日程类型展示详细信息\n\n[设备互联]\n新增 “融合设备中心”可进行卡片式交互，支持常用设备置顶、多家庭一键切换，人车家全生态设备操控更方便\n新增 “小米互联服务”PC、Mac 端升级，支持通过超级小爱 2.0 联动手机、平板传输文件及同步通知\n新增 两台小米手机双持互联，来电、短信验证码双向同步，支持另一台手机接听电话、短信，并智能识别与一键复制内容\n需前往系统设置 > 设备互联 > 跨设备通知 > 本机接收通知，选择另一同账号小米手机，开启来电、短信通知，并确保两台小米手机均已联网\n\n[安全隐私]\n新增 照片与视频安全访问控件可调取相册影集、支持智能搜索，找图又快又放心\n\n[其他]\n更多内容可浏览官网：https://hyperos.mi.com/\n\n[重要提示]\n本次更新为安卓跨版本升级，为降低升级风险，建议提前备份个人数据。本次更新启动加载时间相对较长，启动后短时间内可能出现微热、微卡等性能、功耗问题，请耐心等待。部分三方应用由于自身未进行版本适配，会影响正常使用，请谨慎升级。",
    "firstSeen": "2026-12-21T08:40:02.492Z",
-   "lastSeen": "2026-12-22T06:23:34.839Z",
+   "lastSeen": "2026-12-22T07:24:58.909Z",
    "current": true
   },
   {
@@ -6810,7 +6811,7 @@
    "md5": "928b96ae80f5e2d8d25ec022a99d19b5",
    "changelog": "[Basic experience]\nReduced system load and memory use for lasting smooth performance\nNew: Precision workload scheduling helps optimize system-wide performance\nOptimization: System workload scheduling handles tasks more efficiently, while redundant instructions have been removed to improve performance and reduce power consumption\nOptimization: CPU processing and GPU rendering workloads consume less power\nOptimization: Graphics rendering reduces UI power consumption and stuttering\nOptimization: Game frequency scaling delivers more stable frame rates in demanding scenarios such as team battles\n  \nNew: Memory preloading helps apps respond faster\nOptimization: Memory reservation and allocation reduce resource use and memory usage after startup\nOptimization: Background resource scheduling loads resources only when needed and staggers background tasks to reduce memory use and improve performance\nOptimization: Memory preloading and storage prefetching reduce occasional stuttering and frame drops, speed up cold starts, and improve app responsiveness\n   \nNew: Xiaomi HyperOS app runtime environment helps system apps run more smoothly and use resources more efficiently\nOptimization: Home screen and Gallery interactions provide smoother visuals and more responsive controls\nOptimization: Gallery and Weather use fewer CPU and memory resources in the background\n\n[Alive Design Philosophy]\nRefreshed system visuals for a more polished look\nNew: The Lock screen offers more clock customization options, including text width and height, position, font, and material style\nNew: Notifications can appear in stacks on the Lock screen and at the bottom of the Notification shade for easier access and smoother animations\nNew: You can resize Home screen folders by dragging their edges\nNew: System apps use an adaptive floating layout with a refreshed design that adjusts to different screen sizes for more immersive browsing and clearer navigation\n\n[Comprehensive system app optimization]\nUpgraded core system apps to make them more useful and easier to use\nNotes:\nNew: Notes supports real-time transcription and automatic summaries for recordings\nNew: AI Summary offers templates for meetings, interviews, classes, and general use, creating structured summaries that make key points easier to find\nNew: You can import audio and images from your device and automatically turn their content into AI notes\n\n[Interconnectivity]\nNew: Xiaomi Smart Hub offers card-based controls, letting you pin frequently used devices, switch between homes with one tap, and control devices across the Human × Car × Home ecosystem more easily",
    "firstSeen": "2026-12-21T10:46:18.043Z",
-   "lastSeen": "2026-12-22T06:23:34.839Z",
+   "lastSeen": "2026-12-22T07:24:58.909Z",
    "current": true
   },
   {
@@ -6824,7 +6825,7 @@
    "md5": "1d9b6b6a3f5edbef770a2f2b1d35e3fa",
    "changelog": "[Xiaomi HyperIsland]\nEverything you need to keep an eye on. In one place.\nA new format that combines Notification spotlight and device notifications makes any important updates reach you faster.\nNew UI design lets you see all the details at a glance, with smoother switching between islands.\nNow you can pull down to expand small windows and handle multiple tasks more efficiently.\n\n[Revamped visuals]\nCleaner, more refined visuals throughout.\nRedesigned Home screen icons now look sharper and more detailed.\nThe Home screen grid has been redesigned with more balanced margins and more comfortable spacing.\nThe status bar has a new, cleaner design that's more refined and easier to read.\nA new design system improves color comfort, unifies rounded corners across the entire system, and makes controls easier to use for a more consistent look and feel.\nA new large-clock Lock screen adds more depth and layers to the layout.\nA new all-in-one editor allows you to adjust both the Home screen and Lock screen wallpapers at the same time.\n\n[Comprehensive system app optimization]\nInteraction with apps has become more intuitive and direct.\nGallery:\nNew: New Gallery widgets allow you to select your preferred collections for display.\nNew: You can pin albums now to have quick access to your favorite photos anytime.\n   \nWeather:\nOptimization: Improved content card blur effects for a smoother, more immersive scrolling experience.\n    \nCalendar:\nNew: Week view gives you a clear look at your weekly schedule.\nOptimization: Improved month-view visuals give you clearer highlights for holidays and important events.\n     \nRecorder:\nOptimization: Accurate start page categories let you locate recordings faster with icons.\nOptimization: Improved playback brings you smart noise reduction for clearer voices.\n\n[Interconnectivity]\nCross-ecosystem interconnectivity offers deep compatibility with the Apple ecosystem.\niPad interconnectivity:\nNew: Home screen+ enables Xiaomi phones to mirror screen content to your iPad.\n                 \nMac interconnectivity:\nYou can connect to your Xiaomi phone via hotspot in one tap and view its location on a Mac.\nNow you can open multiple phone apps simultaneously and adjust their window sizes.\n                  \nCross-device unlocking:\nUse the fingerprint or password on your Xiaomi tablet to unlock your Xiaomi phone.\nUnlock your Xiaomi phone quickly using Touch ID, Face ID, or password on an iPhone, iPad, or Mac.\n                   \nInterconnectivity availability:\n* To use interconnectivity with Apple devices, update them to iOS 14, iPadOS 14, or macOS 12 or later.\n* Apple devices must have the latest version of Xiaomi Interconnectivity installed.\n\n[Basic experience]\nSmoother and more stable\nPerformance enhancements:\nOptimization: Refined compiler instructions enhance performance and responsiveness while lowering power use.\nOptimization: Improved memory allocation and recovery increases available system memory.\nOptimization: Improved integrated frequency scheduling boosts system efficiency and reduces power consumption.\nOptimization: Improved short-video playback efficiency for better battery life.\n \nOptimized graphics:\nA new window-rendering mechanism reduces graphics-rendering load.\n  \nSmoother system animations:\nOptimization: Fine-tuned animations across 100+ system scenes for smoother, more natural motion.\n\n[Privacy and security]\nEnhanced protection keeps your data private and safe.\nThe system's privacy and password features have been redesigned with a cleaner, fresher interface.\nAdvanced data protection now uses post-quantum encryption to keep personal data even more secure.",
    "firstSeen": "2026-12-21T08:40:02.492Z",
-   "lastSeen": "2026-12-22T06:23:34.839Z",
+   "lastSeen": "2026-12-22T07:24:58.909Z",
    "current": true
   },
   {
@@ -6838,7 +6839,7 @@
    "md5": "6538a5fb9df6934cd2412d06c5d0b3e2",
    "changelog": "[Xiaomi HyperIsland]\nEverything you need to keep an eye on. In one place.\nA new format that combines Notification spotlight and device notifications makes any important updates reach you faster.\nNew UI design lets you see all the details at a glance, with smoother switching between islands.\nNow you can pull down to expand small windows and handle multiple tasks more efficiently.\n\n[Revamped visuals]\nCleaner, more refined visuals throughout.\nRedesigned Home screen icons now look sharper and more detailed.\nThe Home screen grid has been redesigned with more balanced margins and more comfortable spacing.\nThe status bar has a new, cleaner design that's more refined and easier to read.\nA new design system improves color comfort, unifies rounded corners across the entire system, and makes controls easier to use for a more consistent look and feel.\nA new large-clock Lock screen adds more depth and layers to the layout.\nA new all-in-one editor allows you to adjust both the Home screen and Lock screen wallpapers at the same time.\n\n[Comprehensive system app optimization]\nInteraction with apps has become more intuitive and direct.\nGallery:\nNew: New Gallery widgets allow you to select your preferred collections for display.\nNew: You can pin albums now to have quick access to your favorite photos anytime.\n   \nWeather:\nOptimization: Improved content card blur effects for a smoother, more immersive scrolling experience.\n    \nCalendar:\nNew: Week view gives you a clear look at your weekly schedule.\nOptimization: Improved month-view visuals give you clearer highlights for holidays and important events.\n     \nRecorder:\nOptimization: Accurate start page categories let you locate recordings faster with icons.\nOptimization: Improved playback brings you smart noise reduction for clearer voices.\n\n[Interconnectivity]\nCross-ecosystem interconnectivity offers deep compatibility with the Apple ecosystem.\niPad interconnectivity:\nNew: Home screen+ enables Xiaomi phones to mirror screen content to your iPad.\n                 \nMac interconnectivity:\nYou can connect to your Xiaomi phone via hotspot in one tap and view its location on a Mac.\nNow you can open multiple phone apps simultaneously and adjust their window sizes.\n                  \nCross-device unlocking:\nUse the fingerprint or password on your Xiaomi tablet to unlock your Xiaomi phone.\nUnlock your Xiaomi phone quickly using Touch ID, Face ID, or password on an iPhone, iPad, or Mac.\n                   \nInterconnectivity availability:\n* To use interconnectivity with Apple devices, update them to iOS 14, iPadOS 14, or macOS 12 or later.\n* Apple devices must have the latest version of Xiaomi Interconnectivity installed.\n\n[Basic experience]\nSmoother and more stable\nPerformance enhancements:\nOptimization: Refined compiler instructions enhance performance and responsiveness while lowering power use.\nOptimization: Improved memory allocation and recovery increases available system memory.\nOptimization: Improved integrated frequency scheduling boosts system efficiency and reduces power consumption.\nOptimization: Improved short-video playback efficiency for better battery life.\n \nOptimized graphics:\nA new window-rendering mechanism reduces graphics-rendering load.\n  \nSmoother system animations:\nOptimization: Fine-tuned animations across 100+ system scenes for smoother, more natural motion.\n\n[Privacy and security]\nEnhanced protection keeps your data private and safe.\nThe system's privacy and password features have been redesigned with a cleaner, fresher interface.\nAdvanced data protection now uses post-quantum encryption to keep personal data even more secure.",
    "firstSeen": "2026-12-21T08:40:02.492Z",
-   "lastSeen": "2026-12-22T06:23:34.839Z",
+   "lastSeen": "2026-12-22T07:24:58.909Z",
    "current": true
   },
   {
@@ -6852,7 +6853,7 @@
    "md5": "3593ea299b7dab152c1a5d3dff988f45",
    "changelog": "[Xiaomi HyperIsland]\nEverything you need to keep an eye on. In one place.\nA new format that combines Notification spotlight and device notifications makes any important updates reach you faster.\nNew UI design lets you see all the details at a glance, with smoother switching between islands.\nNow you can pull down to expand small windows and handle multiple tasks more efficiently.\n\n[Revamped visuals]\nCleaner, more refined visuals throughout.\nRedesigned Home screen icons now look sharper and more detailed.\nThe Home screen grid has been redesigned with more balanced margins and more comfortable spacing.\nThe status bar has a new, cleaner design that's more refined and easier to read.\nA new design system improves color comfort, unifies rounded corners across the entire system, and makes controls easier to use for a more consistent look and feel.\nA new large-clock Lock screen adds more depth and layers to the layout.\nA new all-in-one editor allows you to adjust both the Home screen and Lock screen wallpapers at the same time.\n\n[Comprehensive system app optimization]\nInteraction with apps has become more intuitive and direct.\nGallery:\nNew: New Gallery widgets allow you to select your preferred collections for display.\nNew: You can pin albums now to have quick access to your favorite photos anytime.\n   \nWeather:\nOptimization: Improved content card blur effects for a smoother, more immersive scrolling experience.\n    \nCalendar:\nNew: Week view gives you a clear look at your weekly schedule.\nOptimization: Improved month-view visuals give you clearer highlights for holidays and important events.\n     \nRecorder:\nOptimization: Accurate start page categories let you locate recordings faster with icons.\nOptimization: Improved playback brings you smart noise reduction for clearer voices.\n\n[Interconnectivity]\nCross-ecosystem interconnectivity offers deep compatibility with the Apple ecosystem.\niPad interconnectivity:\nNew: Home screen+ enables Xiaomi phones to mirror screen content to your iPad.\n                 \nMac interconnectivity:\nYou can connect to your Xiaomi phone via hotspot in one tap and view its location on a Mac.\nNow you can open multiple phone apps simultaneously and adjust their window sizes.\n                  \nCross-device unlocking:\nUse the fingerprint or password on your Xiaomi tablet to unlock your Xiaomi phone.\nUnlock your Xiaomi phone quickly using Touch ID, Face ID, or password on an iPhone, iPad, or Mac.\n                   \nInterconnectivity availability:\n* To use interconnectivity with Apple devices, update them to iOS 14, iPadOS 14, or macOS 12 or later.\n* Apple devices must have the latest version of Xiaomi Interconnectivity installed.\n\n[Basic experience]\nSmoother and more stable\nPerformance enhancements:\nOptimization: Refined compiler instructions enhance performance and responsiveness while lowering power use.\nOptimization: Improved memory allocation and recovery increases available system memory.\nOptimization: Improved integrated frequency scheduling boosts system efficiency and reduces power consumption.\nOptimization: Improved short-video playback efficiency for better battery life.\n \nOptimized graphics:\nA new window-rendering mechanism reduces graphics-rendering load.\n  \nSmoother system animations:\nOptimization: Fine-tuned animations across 100+ system scenes for smoother, more natural motion.\n\n[Privacy and security]\nEnhanced protection keeps your data private and safe.\nThe system's privacy and password features have been redesigned with a cleaner, fresher interface.\nAdvanced data protection now uses post-quantum encryption to keep personal data even more secure.",
    "firstSeen": "2026-12-21T08:40:02.492Z",
-   "lastSeen": "2026-12-22T06:23:34.839Z",
+   "lastSeen": "2026-12-22T07:24:58.909Z",
    "current": true
   },
   {
@@ -6866,7 +6867,7 @@
    "md5": "f2ccb23ed21135615540a95409a9c937",
    "changelog": "[Xiaomi HyperIsland]\nEverything you need to keep an eye on. In one place.\nA new format that combines Notification spotlight and device notifications makes any important updates reach you faster.\nNew UI design lets you see all the details at a glance, with smoother switching between islands.\nNow you can pull down to expand small windows and handle multiple tasks more efficiently.\n\n[Revamped visuals]\nCleaner, more refined visuals throughout.\nRedesigned Home screen icons now look sharper and more detailed.\nThe Home screen grid has been redesigned with more balanced margins and more comfortable spacing.\nThe status bar has a new, cleaner design that's more refined and easier to read.\nA new design system improves color comfort, unifies rounded corners across the entire system, and makes controls easier to use for a more consistent look and feel.\nA new large-clock Lock screen adds more depth and layers to the layout.\nA new all-in-one editor allows you to adjust both the Home screen and Lock screen wallpapers at the same time.\n\n[Comprehensive system app optimization]\nInteraction with apps has become more intuitive and direct.\nGallery:\nNew: New Gallery widgets allow you to select your preferred collections for display.\nNew: You can pin albums now to have quick access to your favorite photos anytime.\n   \nWeather:\nOptimization: Improved content card blur effects for a smoother, more immersive scrolling experience.\n    \nCalendar:\nNew: Week view gives you a clear look at your weekly schedule.\nOptimization: Improved month-view visuals give you clearer highlights for holidays and important events.\n     \nRecorder:\nOptimization: Accurate start page categories let you locate recordings faster with icons.\nOptimization: Improved playback brings you smart noise reduction for clearer voices.\n\n[Interconnectivity]\nCross-ecosystem interconnectivity offers deep compatibility with the Apple ecosystem.\niPad interconnectivity:\nNew: Home screen+ enables Xiaomi phones to mirror screen content to your iPad.\n                 \nMac interconnectivity:\nYou can connect to your Xiaomi phone via hotspot in one tap and view its location on a Mac.\nNow you can open multiple phone apps simultaneously and adjust their window sizes.\n                  \nCross-device unlocking:\nUse the fingerprint or password on your Xiaomi tablet to unlock your Xiaomi phone.\nUnlock your Xiaomi phone quickly using Touch ID, Face ID, or password on an iPhone, iPad, or Mac.\n                   \nInterconnectivity availability:\n* To use interconnectivity with Apple devices, update them to iOS 14, iPadOS 14, or macOS 12 or later.\n* Apple devices must have the latest version of Xiaomi Interconnectivity installed.\n\n[Basic experience]\nSmoother and more stable\nPerformance enhancements:\nOptimization: Refined compiler instructions enhance performance and responsiveness while lowering power use.\nOptimization: Improved memory allocation and recovery increases available system memory.\nOptimization: Improved integrated frequency scheduling boosts system efficiency and reduces power consumption.\nOptimization: Improved short-video playback efficiency for better battery life.\n \nOptimized graphics:\nA new window-rendering mechanism reduces graphics-rendering load.\n  \nSmoother system animations:\nOptimization: Fine-tuned animations across 100+ system scenes for smoother, more natural motion.\n\n[Privacy and security]\nEnhanced protection keeps your data private and safe.\nThe system's privacy and password features have been redesigned with a cleaner, fresher interface.\nAdvanced data protection now uses post-quantum encryption to keep personal data even more secure.",
    "firstSeen": "2026-12-21T08:40:02.492Z",
-   "lastSeen": "2026-12-22T06:23:34.839Z",
+   "lastSeen": "2026-12-22T07:24:58.909Z",
    "current": true
   },
   {
@@ -6880,7 +6881,7 @@
    "md5": "20cd32d00efa82391768d5ce1f45a865",
    "changelog": "[Xiaomi HyperIsland]\nEverything you need to keep an eye on. In one place.\nA new format that combines Notification spotlight and device notifications makes any important updates reach you faster.\nNew UI design lets you see all the details at a glance, with smoother switching between islands.\nNow you can pull down to expand small windows and handle multiple tasks more efficiently.\n\n[Revamped visuals]\nCleaner, more refined visuals throughout.\nRedesigned Home screen icons now look sharper and more detailed.\nThe Home screen grid has been redesigned with more balanced margins and more comfortable spacing.\nThe status bar has a new, cleaner design that's more refined and easier to read.\nA new design system improves color comfort, unifies rounded corners across the entire system, and makes controls easier to use for a more consistent look and feel.\nA new large-clock Lock screen adds more depth and layers to the layout.\nA new all-in-one editor allows you to adjust both the Home screen and Lock screen wallpapers at the same time.\n\n[Comprehensive system app optimization]\nInteraction with apps has become more intuitive and direct.\nGallery:\nNew: New Gallery widgets allow you to select your preferred collections for display.\nNew: You can pin albums now to have quick access to your favorite photos anytime.\n   \nWeather:\nOptimization: Improved content card blur effects for a smoother, more immersive scrolling experience.\n    \nCalendar:\nNew: Week view gives you a clear look at your weekly schedule.\nOptimization: Improved month-view visuals give you clearer highlights for holidays and important events.\n     \nRecorder:\nOptimization: Accurate start page categories let you locate recordings faster with icons.\nOptimization: Improved playback brings you smart noise reduction for clearer voices.\n\n[Interconnectivity]\nCross-ecosystem interconnectivity offers deep compatibility with the Apple ecosystem.\niPad interconnectivity:\nNew: Home screen+ enables Xiaomi phones to mirror screen content to your iPad.\n                 \nMac interconnectivity:\nYou can connect to your Xiaomi phone via hotspot in one tap and view its location on a Mac.\nNow you can open multiple phone apps simultaneously and adjust their window sizes.\n                  \nCross-device unlocking:\nUse the fingerprint or password on your Xiaomi tablet to unlock your Xiaomi phone.\nUnlock your Xiaomi phone quickly using Touch ID, Face ID, or password on an iPhone, iPad, or Mac.\n                   \nInterconnectivity availability:\n* To use interconnectivity with Apple devices, update them to iOS 14, iPadOS 14, or macOS 12 or later.\n* Apple devices must have the latest version of Xiaomi Interconnectivity installed.\n\n[Basic experience]\nSmoother and more stable\nPerformance enhancements:\nOptimization: Refined compiler instructions enhance performance and responsiveness while lowering power use.\nOptimization: Improved memory allocation and recovery increases available system memory.\nOptimization: Improved integrated frequency scheduling boosts system efficiency and reduces power consumption.\nOptimization: Improved short-video playback efficiency for better battery life.\n \nOptimized graphics:\nA new window-rendering mechanism reduces graphics-rendering load.\n  \nSmoother system animations:\nOptimization: Fine-tuned animations across 100+ system scenes for smoother, more natural motion.\n\n[Privacy and security]\nEnhanced protection keeps your data private and safe.\nThe system's privacy and password features have been redesigned with a cleaner, fresher interface.\nAdvanced data protection now uses post-quantum encryption to keep personal data even more secure.",
    "firstSeen": "2026-12-21T08:40:02.492Z",
-   "lastSeen": "2026-12-22T06:23:34.839Z",
+   "lastSeen": "2026-12-22T07:24:58.909Z",
    "current": true
   },
   {
@@ -6924,6 +6925,4877 @@
    "changelog": "[System]\nUpdated the security patch to August 2026. Increased system security.",
    "firstSeen": "2026-12-22T06:05:33.080Z",
    "lastSeen": "2026-12-22T06:05:33.080Z"
+  }
+ ],
+ "custom": [
+  {
+   "id": 289,
+   "date": "2026-12-16",
+   "key": "yaap",
+   "name": "YAAP",
+   "build": "YAAP 17",
+   "android": 17,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@EphitaphX",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://drive.google.com/file/d/1w2spqFMkCa_p9N0deMcxO_lX3Iuh6gmH/view?usp=sharing"
+    }
+   ],
+   "guide": "https://telegra.ph/How-to-flash-AOSP-ROMs-04-13",
+   "changelog": null,
+   "screenshots": "https://t.me/easyscree/15",
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/289"
+  },
+  {
+   "id": 288,
+   "date": "2026-12-08",
+   "key": "projectinfinityx",
+   "name": "Project Infinity X",
+   "build": "Project InfinityX v4.3",
+   "android": 17,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@stepoff_buddy",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://artifacts.serverhive.in/?id=project-infinity-x-duchamp-20261205-105454583020"
+    }
+   ],
+   "guide": "https://telegra.ph/How-to-flash-AOSP-ROMs-04-13",
+   "changelog": "https://t.me/ProjectInfinityX/2050",
+   "screenshots": "https://t.me/Atharva_Build_Duchamp/56?single",
+   "bugs": [],
+   "flash": "update",
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/288"
+  },
+  {
+   "id": 287,
+   "date": "2026-12-04",
+   "key": "mistos",
+   "name": "MistOS",
+   "build": "MistOS v5.2 Stable Cinnamon Bun",
+   "android": 17,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@AkariYO",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://drive.google.com/drive/folders/1sdx9GACGhaMxhmdjiBbIXNrvoIBtsUun?usp=sharing"
+    }
+   ],
+   "guide": "https://t.me/shadowsparkledevel/68",
+   "changelog": "https://projectmistos.in/changelog",
+   "screenshots": "https://t.me/sanwisegdev/281",
+   "bugs": [],
+   "flash": "update",
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/287"
+  },
+  {
+   "id": 286,
+   "date": "2026-12-03",
+   "key": "nothingos",
+   "name": "NothingOS",
+   "build": "NothingOS 5 - Port",
+   "android": 17,
+   "status": null,
+   "kind": "port",
+   "maintainer": "@wectazz",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://pixeldrain.com/u/pzjcFmoP"
+    },
+    {
+     "label": "Mirror",
+     "href": "https://gofile.io/d/GjxXHFIp"
+    }
+   ],
+   "guide": "https://telegra.ph/How-to-flash-08-19",
+   "changelog": "https://telegra.ph/Changelog-12-03-9",
+   "screenshots": "https://t.me/DuchampROM_screenshots/453",
+   "bugs": [
+    "Autobrightness"
+   ],
+   "flash": null,
+   "eol": false,
+   "rooted": true,
+   "url": "https://t.me/DuchampUpdates/286"
+  },
+  {
+   "id": 285,
+   "date": "2026-11-28",
+   "key": "axionos",
+   "name": "AxionOS",
+   "build": "AxionOS v2.9",
+   "android": 16,
+   "status": "official",
+   "kind": "aosp",
+   "maintainer": "@Saikrishna1504",
+   "downloads": [
+    {
+     "label": "With Google apps",
+     "href": "https://cdn.axionos.org/duchamp/axion-2.9-NOESIS-20261128-OFFICIAL-GMS-duchamp.zip"
+    },
+    {
+     "label": "Without Google apps",
+     "href": "https://cdn.axionos.org/duchamp/axion-2.9-NOESIS-20261128-OFFICIAL-VANILLA-duchamp.zip"
+    },
+    {
+     "label": "Recovery images",
+     "href": "https://t.me/pocox6pro_discussion/486142"
+    }
+   ],
+   "guide": "https://github.com/AxionAOSP/official_devices/blob/main/Wiki/duchamp.md",
+   "changelog": "https://raw.githubusercontent.com/AxionAOSP/official_devices/refs/heads/main/OTA/CHANGELOG/duchamp.txt",
+   "screenshots": "https://t.me/AxionOS_android/951?single",
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/285"
+  },
+  {
+   "id": 284,
+   "date": "2026-11-28",
+   "key": "mistos",
+   "name": "MistOS",
+   "build": "MistOS v5.2 Stable Cinnamon Bun",
+   "android": 17,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@AkariYO",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://drive.google.com/drive/folders/1eRJhFvdgROJKYmsQZH-oyUgJTT7ANjZC?usp=sharing"
+    }
+   ],
+   "guide": "https://t.me/shadowsparkledevel/68",
+   "changelog": "https://projectmistos.in/changelog",
+   "screenshots": "https://t.me/sanwisegdev/281",
+   "bugs": [],
+   "flash": "update",
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/284"
+  },
+  {
+   "id": 283,
+   "date": "2026-11-25",
+   "key": "alphadroid",
+   "name": "AlphaDroid",
+   "build": "AlphaDroid 16",
+   "android": 16,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@sempaz_guhzkx",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://gofile.io/d/ErpPe8So"
+    }
+   ],
+   "guide": null,
+   "changelog": "https://raw.githubusercontent.com/SeMpAz-guhzkx/duchamp-changelog/main/changelog.txt",
+   "screenshots": "https://t.me/sempaz_guhzkx7/26?single",
+   "bugs": [],
+   "flash": "clean",
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/283"
+  },
+  {
+   "id": 282,
+   "date": "2026-11-21",
+   "key": "voltageos",
+   "name": "VoltageOS",
+   "build": "VoltageOS v6.3",
+   "android": 17,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@Luxured",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://sourceforge.net/projects/voltageos-duchamp/files/voltage6.3/"
+    }
+   ],
+   "guide": "https://t.me/pocox6pro_discussion/86063",
+   "changelog": "https://t.me/voltageosannouncements/748",
+   "screenshots": "https://t.me/voltageosannouncements/752",
+   "bugs": [],
+   "flash": "update",
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/282"
+  },
+  {
+   "id": 280,
+   "date": "2026-11-20",
+   "key": "derpfest",
+   "name": "DerpFest",
+   "build": "DerpFest",
+   "android": 17,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@Jose_Mirinda",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://drive.google.com/drive/folders/1jurMavo5v0B25n77yHGdl9ltLxWsIohp?usp=sharing"
+    }
+   ],
+   "guide": "https://t.me/pocox6pro_discussion/86063",
+   "changelog": "https://github.com/josemiranda512/derpfest_duchamp/blob/main/Changelogs",
+   "screenshots": "https://t.me/duchamp_discusiones/430525",
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/280"
+  },
+  {
+   "id": 279,
+   "date": "2026-11-19",
+   "key": "mistos",
+   "name": "MistOS",
+   "build": "MistOS 5.1 BETA Cinnamon Bun",
+   "android": 17,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@AkariYO",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://drive.google.com/drive/folders/160yYlw4JJ8CREQXI_1dAfMZKD2QLmr5P?usp=sharing"
+    }
+   ],
+   "guide": "https://t.me/shadowsparkledevel/68",
+   "changelog": "https://projectmistos.in/changelog",
+   "screenshots": "https://t.me/sanwisegdev/246",
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/279"
+  },
+  {
+   "id": 278,
+   "date": "2026-11-17",
+   "key": "resurrectedremix",
+   "name": "Resurrected Remix",
+   "build": "Resurrected Remix",
+   "android": 17,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@Luxured",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://sourceforge.net/projects/resurrectedremix-duchamp/files/"
+    },
+    {
+     "label": "Mirror",
+     "href": "https://artifacts.serverhive.in/?id=resurrected-remix-os-duchamp-20261117-114228131369"
+    }
+   ],
+   "guide": "https://youtu.be/TV3vQ6xufAk",
+   "changelog": null,
+   "screenshots": "https://t.me/aospbyluxured/217336",
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/278"
+  },
+  {
+   "id": 277,
+   "date": "2026-11-14",
+   "key": "coloros",
+   "name": "ColorOS",
+   "build": "ColorOS 17 - PORT",
+   "android": 17,
+   "status": null,
+   "kind": "port",
+   "maintainer": "@saan9078",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://buzzheavier.com/ztcgc2sr39p7"
+    },
+    {
+     "label": "Mirror",
+     "href": "https://drive.google.com/file/d/1Ka9abINOng13yJyEyIjEBXyAypIVahc7/view?usp=sharing"
+    },
+    {
+     "label": "Mirror",
+     "href": "https://gofile.io/d/DBJY3947"
+    }
+   ],
+   "guide": null,
+   "changelog": "https://telegra.ph/Changelogs-11-14-16",
+   "screenshots": "https://t.me/saanos_screenshots_files/394?single",
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/277"
+  },
+  {
+   "id": 276,
+   "date": "2026-11-13",
+   "key": "risingosrevived",
+   "name": "RisingOS Revived",
+   "build": "RisingOS Revived 9-elefthería",
+   "android": 17,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@AkariYO",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://drive.google.com/drive/folders/1nE0hAaqXR3bGJ8J6EZtMSwQgpKjCBMqa?usp=sharing"
+    }
+   ],
+   "guide": "https://t.me/shadowsparkledevel/68",
+   "changelog": "https://projectmistos.in/changelog",
+   "screenshots": "https://t.me/sanwisegdev/246",
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/276"
+  },
+  {
+   "id": 275,
+   "date": "2026-11-13",
+   "key": "lunarisaosp",
+   "name": "Lunaris AOSP",
+   "build": "Lunaris-AOSP v3.13",
+   "android": 16,
+   "status": "official",
+   "kind": "aosp",
+   "maintainer": "@adarsh_8300u",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://sourceforge.net/projects/ghosuto/files/duchamp/Lunaris-AOSP-duchamp-OFFICIAL-3.13-GMS-2026111305.zip/download"
+    }
+   ],
+   "guide": "https://t.me/adarshsbuildlab/151944",
+   "changelog": "https://t.me/lunaris_update/584",
+   "screenshots": "https://t.me/adarshsbuildlab/168434?single",
+   "bugs": [],
+   "flash": "update",
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/275"
+  },
+  {
+   "id": 274,
+   "date": "2026-11-12",
+   "key": "mistos",
+   "name": "MistOS",
+   "build": "MistOS 5.1 BETA Cinnamon Bun",
+   "android": 17,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@AkariYO",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://drive.google.com/drive/folders/1G8aIQ-zdrREkNIq-EjM2Q92O7AlTOrku?usp=sharing"
+    }
+   ],
+   "guide": "https://t.me/shadowsparkledevel/68",
+   "changelog": "https://projectmistos.in/changelog",
+   "screenshots": "https://t.me/sanwisegdev/246",
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/274"
+  },
+  {
+   "id": 273,
+   "date": "2026-11-07",
+   "key": "projectinfinityx",
+   "name": "Project Infinity X",
+   "build": "Project InfinityX v4.2",
+   "android": 17,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@stepoff_buddy",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://artifacts.serverhive.in/?id=project-infinity-x-duchamp-20261107-112914196842"
+    }
+   ],
+   "guide": "https://telegra.ph/How-to-flash-AOSP-ROMs-04-13",
+   "changelog": "https://t.me/ProjectInfinityX/2049",
+   "screenshots": "https://t.me/Atharva_Build_Duchamp/47",
+   "bugs": [],
+   "flash": "update",
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/273"
+  },
+  {
+   "id": 272,
+   "date": "2026-11-05",
+   "key": "shinkaiproject",
+   "name": "Shinkai Project",
+   "build": "Shinkai Project",
+   "android": 17,
+   "status": null,
+   "kind": "aosp",
+   "maintainer": "@DavDroid",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://drive.google.com/drive/folders/1Fau_UrFquVkYTFhjbjn1Nug3PqM7MhEI"
+    }
+   ],
+   "guide": "https://t.me/pocox6pro_discussion/86063",
+   "changelog": "https://github.com/ShinkaiProject/Changelogs",
+   "screenshots": "https://t.me/duchamp_discusiones/428106?single",
+   "bugs": [],
+   "flash": "clean",
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/272"
+  },
+  {
+   "id": 271,
+   "date": "2026-11-02",
+   "key": "projectinfinityx",
+   "name": "Project Infinity X",
+   "build": "Project InfinityX v4.1",
+   "android": 17,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@stepoff_buddy",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://artifacts.serverhive.in/?id=project-infinity-x-duchamp-20261102-090238021250"
+    }
+   ],
+   "guide": "https://telegra.ph/How-to-flash-AOSP-ROMs-04-13",
+   "changelog": "https://t.me/ProjectInfinityX/2048?single",
+   "screenshots": "https://t.me/Atharva_Build_Chat/5",
+   "bugs": [],
+   "flash": "clean",
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/271"
+  },
+  {
+   "id": 270,
+   "date": "2026-10-31",
+   "key": "mistos",
+   "name": "MistOS",
+   "build": "MistOS 5.1 BETA Cinnamon Bun",
+   "android": 17,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "AkariYO",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://drive.google.com/drive/folders/1ysHjrboDHllqlg5EfkDXsRWwPGNo8QBm?usp=sharing"
+    }
+   ],
+   "guide": "https://t.me/shadowsparkledevel/68",
+   "changelog": "https://projectmistos.in/changelog",
+   "screenshots": "https://t.me/sanwisegdev/246",
+   "bugs": [],
+   "flash": "clean",
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/270"
+  },
+  {
+   "id": 269,
+   "date": "2026-10-29",
+   "key": "coloros",
+   "name": "ColorOS",
+   "build": "ColorOS 17 Global - Port",
+   "android": 17,
+   "status": null,
+   "kind": "port",
+   "maintainer": "@wectazz",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://drive.google.com/file/d/1Kmqz3vonF4WPlQ2yGsjG3JK3ldlXJujK/view?usp=sharing"
+    }
+   ],
+   "guide": "https://telegra.ph/How-to-flash-08-19",
+   "changelog": "https://telegra.ph/Changelog-10-29-17",
+   "screenshots": "https://t.me/DuchampROM_screenshots/391",
+   "bugs": [
+    "Autobrightness"
+   ],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/269"
+  },
+  {
+   "id": 268,
+   "date": "2026-10-25",
+   "key": "projectinfinityx",
+   "name": "Project Infinity X",
+   "build": "Infinity-X - 4.1",
+   "android": 17,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@AdiHuVro",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://drive.google.com/file/d/10VKxvFiUcy2nBDlvKkovqoU6xoRRJZBQ/view?usp=drivesdk"
+    },
+    {
+     "label": "Mirror",
+     "href": "https://t.me/ash_builds_787/93"
+    },
+    {
+     "label": "Mirror",
+     "href": "https://t.me/ash_builds_787/92"
+    }
+   ],
+   "guide": "https://t.me/pocox6pro_discussion/86063",
+   "changelog": "https://t.me/ProjectInfinityX/2038?single",
+   "screenshots": "https://t.me/ash_builds_787/74",
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/268"
+  },
+  {
+   "id": 267,
+   "date": "2026-10-25",
+   "key": "shinkaiproject",
+   "name": "Shinkai Project",
+   "build": "Shinkai Project",
+   "android": 17,
+   "status": null,
+   "kind": "aosp",
+   "maintainer": "@DavDroid",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://drive.google.com/drive/folders/1Fau_UrFquVkYTFhjbjn1Nug3PqM7MhEI"
+    }
+   ],
+   "guide": "https://t.me/pocox6pro_discussion/86063",
+   "changelog": "https://github.com/ShinkaiProject/Changelogs",
+   "screenshots": "https://t.me/Screenshot404stuff/1165?single",
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/267"
+  },
+  {
+   "id": 266,
+   "date": "2026-10-23",
+   "key": "crdroid",
+   "name": "crDroid",
+   "build": "crDroid 13",
+   "android": 17,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@HaSK110",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://drive.google.com/drive/folders/1JEEsPX-AagAzOjdXd7sZTHt-S1OcwME_?usp=sharing"
+    }
+   ],
+   "guide": "https://t.me/duchamp_by_hsk/26",
+   "changelog": "https://crdroid.net/blog/2026-10-11-crDroid-13-is-now-rolling-out",
+   "screenshots": "https://t.me/duchamp_by_hsk/3754",
+   "bugs": [],
+   "flash": "update",
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/266"
+  },
+  {
+   "id": 265,
+   "date": "2026-10-21",
+   "key": "voltageos",
+   "name": "VoltageOS",
+   "build": "VoltageOS v6.2",
+   "android": 17,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@Luxured",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://sourceforge.net/projects/voltageos-duchamp/files/voltage6.2/"
+    },
+    {
+     "label": "With Google apps",
+     "href": "https://github.com/MindTheGapps/17.0.0-arm64/releases/tag/MindTheGapps-17.0.0-arm64-20261006_111038"
+    }
+   ],
+   "guide": "https://t.me/pocox6pro_discussion/86063",
+   "changelog": "https://t.me/voltageosannouncements/732",
+   "screenshots": "https://t.me/LuxuredAOSP/346",
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/265"
+  },
+  {
+   "id": 263,
+   "date": "2026-10-18",
+   "key": "crdroid",
+   "name": "crDroid",
+   "build": "crDroid 13",
+   "android": 17,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@HaSK110",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://drive.google.com/drive/folders/1JEEsPX-AagAzOjdXd7sZTHt-S1OcwME_?usp=sharing"
+    }
+   ],
+   "guide": "https://t.me/duchamp_by_hsk/26",
+   "changelog": "https://crdroid.net/blog/2026-10-11-crDroid-13-is-now-rolling-out",
+   "screenshots": "https://t.me/duchamp_by_hsk/3754",
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/263"
+  },
+  {
+   "id": 262,
+   "date": "2026-10-17",
+   "key": "projectinfinityx",
+   "name": "Project Infinity X",
+   "build": "Infinity-X - 4.1",
+   "android": 17,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@AdiHuVro",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://drive.google.com/file/d/1OJ0tFTi7jjSF9FHpi-UMP3Qhydn-WKJ7/view?usp=sharing"
+    },
+    {
+     "label": "Mirror",
+     "href": "https://t.me/ash_builds_787/87"
+    },
+    {
+     "label": "Mirror",
+     "href": "https://t.me/ash_builds_787/88"
+    }
+   ],
+   "guide": "https://t.me/pocox6pro_discussion/86063",
+   "changelog": "https://t.me/ProjectInfinityX/2028",
+   "screenshots": "https://t.me/ash_builds_787/74",
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/262"
+  },
+  {
+   "id": 261,
+   "date": "2026-10-11",
+   "key": "projectinfinityx",
+   "name": "Project Infinity X",
+   "build": "Infinity-X - 4.0",
+   "android": 17,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@AdiHuVro",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://drive.google.com/file/d/1rFq1BaBMzbn9NsHWwoRZyUbmgAZXQHs7/view?usp=drivesdk"
+    },
+    {
+     "label": "Mirror",
+     "href": "https://t.me/ash_builds_chat/5980"
+    },
+    {
+     "label": "Mirror",
+     "href": "https://t.me/ash_builds_chat/5997"
+    }
+   ],
+   "guide": "https://t.me/pocox6pro_discussion/86063",
+   "changelog": "https://t.me/ProjectInfinityX/2017",
+   "screenshots": "https://t.me/ProjectInfinityX/1915?single",
+   "bugs": [],
+   "flash": "clean",
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/261"
+  },
+  {
+   "id": 260,
+   "date": "2026-10-05",
+   "key": "axionos",
+   "name": "AxionOS",
+   "build": "AxionOS v2.8",
+   "android": 16,
+   "status": "official",
+   "kind": "aosp",
+   "maintainer": "@Saikrishna1504",
+   "downloads": [
+    {
+     "label": "With Google apps",
+     "href": "https://cdn.axionos.org/duchamp/axion-2.8-ONEIRA_FINAL-20261005-OFFICIAL-GMS-duchamp.zip"
+    },
+    {
+     "label": "Without Google apps",
+     "href": "https://cdn.axionos.org/duchamp/axion-2.8-ONEIRA_FINAL-20261005-OFFICIAL-VANILLA-duchamp.zip"
+    },
+    {
+     "label": "Recovery images",
+     "href": "https://t.me/pocox6pro_discussion/461606"
+    }
+   ],
+   "guide": "https://github.com/AxionAOSP/official_devices/blob/main/Wiki/duchamp.md",
+   "changelog": "https://raw.githubusercontent.com/AxionAOSP/official_devices/refs/heads/main/OTA/CHANGELOG/duchamp.txt",
+   "screenshots": "https://t.me/AxionOS_android/951?single",
+   "bugs": [],
+   "flash": "clean",
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/260"
+  },
+  {
+   "id": 259,
+   "date": "2026-09-18",
+   "key": "voltageos",
+   "name": "VoltageOS",
+   "build": "VoltageOS v6.1",
+   "android": 17,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@Luxured",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://sourceforge.net/projects/voltageos-duchamp/files/voltage6.1/"
+    },
+    {
+     "label": "With Google apps",
+     "href": "https://github.com/MindTheGapps/17.0.0-arm64/releases/tag/MindTheGapps-17.0.0-arm64-20260915_222140"
+    }
+   ],
+   "guide": "https://t.me/pocox6pro_discussion/86063",
+   "changelog": null,
+   "screenshots": "https://t.me/LuxuredAOSP/346",
+   "bugs": [],
+   "flash": "clean",
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/259"
+  },
+  {
+   "id": 258,
+   "date": "2026-09-14",
+   "key": "crdroid",
+   "name": "crDroid",
+   "build": "crDroid 12.12",
+   "android": 16,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@HaSK110",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://drive.google.com/drive/folders/15bePojVcguCP7oxJT676eDr3qUIv-6cr?usp=sharing"
+    }
+   ],
+   "guide": "https://t.me/duchamp_by_hsk/26",
+   "changelog": "https://crdroid.net/blog/2026-09-11-crDroid-12.12-is-now-ready",
+   "screenshots": "https://t.me/duchamp_by_hsk/2306",
+   "bugs": [],
+   "flash": "update",
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/258"
+  },
+  {
+   "id": 257,
+   "date": "2026-09-12",
+   "key": "projectinfinityx",
+   "name": "Project Infinity X",
+   "build": "Infinity-X - 3.12",
+   "android": 16,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@AdiHuVro",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://drive.google.com/file/d/16m7JJF_jkqZhBvaGMvZy0SOJGoUVQiWc/view?usp=drivesdk"
+    },
+    {
+     "label": "Mirror",
+     "href": "https://gofile.io/d/y2HLGrZL"
+    },
+    {
+     "label": "Mirror",
+     "href": "https://t.me/ash_builds_787/71"
+    }
+   ],
+   "guide": "https://t.me/pocox6pro_discussion/86063",
+   "changelog": "https://t.me/ProjectInfinityX/1903",
+   "screenshots": "https://t.me/ash_builds_787/68?single",
+   "bugs": [],
+   "flash": "clean",
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/257"
+  },
+  {
+   "id": 256,
+   "date": "2026-08-27",
+   "key": "voltageos",
+   "name": "VoltageOS",
+   "build": "VoltageOS v6.0",
+   "android": 17,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@Luxured",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://sourceforge.net/projects/voltageos-duchamp/files/voltage6.0/"
+    },
+    {
+     "label": "With Google apps",
+     "href": "https://github.com/MindTheGapps/17.0.0-arm64/releases/download/MindTheGapps-17.0.0-arm64-20260630_115006/MindTheGapps-17.0.0-arm64-20260630_115006.zip"
+    }
+   ],
+   "guide": "https://t.me/pocox6pro_discussion/86063",
+   "changelog": "https://telegra.ph/VoltageOS-511-EOL-Duchamp-Changelog-08-18",
+   "screenshots": "https://t.me/aospbyluxured/185848",
+   "bugs": [],
+   "flash": "clean",
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/256"
+  },
+  {
+   "id": 255,
+   "date": "2026-08-21",
+   "key": "lunarisaosp",
+   "name": "Lunaris AOSP",
+   "build": "Lunaris-AOSP v3.12",
+   "android": 16,
+   "status": "official",
+   "kind": "aosp",
+   "maintainer": "@adarsh_8300u",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://sourceforge.net/projects/ghosuto/files/duchamp/Lunaris-AOSP-duchamp-OFFICIAL-3.12-GMS-2026081811.zip/download"
+    }
+   ],
+   "guide": "https://t.me/adarshsbuildlab/151944",
+   "changelog": "https://t.me/lunaris_update/337",
+   "screenshots": "https://t.me/adarshsbuildlab/161255?single",
+   "bugs": [],
+   "flash": "update",
+   "eol": true,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/255"
+  },
+  {
+   "id": 254,
+   "date": "2026-08-20",
+   "key": "crdroid",
+   "name": "crDroid",
+   "build": "crDroid 12.11",
+   "android": 16,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@HaSK110",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://drive.google.com/drive/folders/15bePojVcguCP7oxJT676eDr3qUIv-6cr?usp=sharing"
+    }
+   ],
+   "guide": "https://t.me/duchamp_by_hsk/26",
+   "changelog": "https://crdroid.net/blog/2026-05-10-crDroid-12.10-is-here",
+   "screenshots": "https://t.me/duchamp_by_hsk/2306",
+   "bugs": [],
+   "flash": "update",
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/254"
+  },
+  {
+   "id": 253,
+   "date": "2026-08-18",
+   "key": "voltageos",
+   "name": "VoltageOS",
+   "build": "VoltageOS v5.11-EOL",
+   "android": 16,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@Luxured",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://sourceforge.net/projects/voltageos-duchamp/files/voltage-5.11-EOL-duchamp-20260818-1125-UNOFFICIAL.zip/download"
+    },
+    {
+     "label": "Recovery images",
+     "href": "https://sourceforge.net/projects/voltageos-duchamp/files/"
+    },
+    {
+     "label": "With Google apps",
+     "href": "https://github.com/MindTheGapps/16.0.0-arm64/releases/download/MindTheGapps-16.0.0-arm64-20260409_073023/MindTheGapps-16.0.0-arm64-20260409_073023.zip"
+    }
+   ],
+   "guide": "https://t.me/pocox6pro_discussion/86063",
+   "changelog": "https://telegra.ph/VoltageOS-511-EOL-Duchamp-Changelog-08-18",
+   "screenshots": "https://t.me/LuxuredAOSP/308",
+   "bugs": [],
+   "flash": "update",
+   "eol": true,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/253"
+  },
+  {
+   "id": 252,
+   "date": "2026-08-10",
+   "key": "luminedroid",
+   "name": "LumineDroid",
+   "build": "LumineDroid",
+   "android": 16,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@AdiHuVro",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://drive.google.com/file/d/1ZubJae780eXKXxj9c9sOTeoN_bmsO05D/view?usp=drivesdk"
+    },
+    {
+     "label": "Mirror",
+     "href": "https://gofile.io/d/CgoKsx"
+    }
+   ],
+   "guide": "https://t.me/pocox6pro_discussion/86063",
+   "changelog": "https://luminedroid.pages.dev/changelog",
+   "screenshots": "https://t.me/ash_builds_787/57",
+   "bugs": [],
+   "flash": "clean",
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/252"
+  },
+  {
+   "id": 251,
+   "date": "2026-08-09",
+   "key": "dragonx",
+   "name": "DragonX",
+   "build": "DragonX 3 GLOBAL",
+   "android": 16,
+   "status": null,
+   "kind": "hyperos",
+   "maintainer": "Nader",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://romaxx.vercel.app/rom/5359ed36-d316-4d75-80e6-557c048fb46f"
+    }
+   ],
+   "guide": "https://graph.org/vTelegraphBot-07-09-38",
+   "changelog": "https://graph.org/vTelegraphBot-08-08-51",
+   "screenshots": "https://t.me/ROBINHOOD_SCREENSHOT/462?single",
+   "bugs": [],
+   "flash": "clean",
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/251"
+  },
+  {
+   "id": 250,
+   "date": "2026-08-03",
+   "key": "dragonx",
+   "name": "DragonX",
+   "build": "DragonX 3.1 CN",
+   "android": 16,
+   "status": null,
+   "kind": "hyperos",
+   "maintainer": "Nader",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://romaxx.vercel.app/rom/0861872f-8f76-4715-a961-5183dfd75a2a"
+    }
+   ],
+   "guide": "https://graph.org/vTelegraphBot-07-09-38",
+   "changelog": "https://graph.org/vTelegraphBot-08-03-74",
+   "screenshots": "https://t.me/ROBINHOOD_SCREENSHOT/462?single",
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/250"
+  },
+  {
+   "id": 249,
+   "date": "2026-07-26",
+   "key": "orangefoxrecovery",
+   "name": "OrangeFox Recovery",
+   "build": "OrangeFox Recovery 12.1",
+   "android": 16,
+   "status": null,
+   "kind": "recovery",
+   "maintainer": "@Terminator130",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://github.com/Dip184/android_device_xiaomi_duchamp/releases/tag/Custom_Recovery"
+    }
+   ],
+   "guide": "https://telegra.ph/OrangeFox-Recovery--Flashing-Guide-07-26-2",
+   "changelog": null,
+   "screenshots": null,
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/249"
+  },
+  {
+   "id": 248,
+   "date": "2026-07-25",
+   "key": "voltageos",
+   "name": "VoltageOS",
+   "build": "VoltageOS v5.11-EOL",
+   "android": 16,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@Luxured",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://sourceforge.net/projects/personal-roms/files/voltageos/5.11/voltage-5.11-EOL-duchamp-20260725-1544-UNOFFICIAL.zip/download"
+    },
+    {
+     "label": "Recovery images",
+     "href": "https://sourceforge.net/projects/personal-roms/files/voltageos/5.11/"
+    },
+    {
+     "label": "With Google apps",
+     "href": "https://github.com/MindTheGapps/16.0.0-arm64/releases/download/MindTheGapps-16.0.0-arm64-20260409_073023/MindTheGapps-16.0.0-arm64-20260409_073023.zip"
+    }
+   ],
+   "guide": "https://t.me/pocox6pro_discussion/86063",
+   "changelog": "https://telegra.ph/VoltageOS-511-EOL-Duchamp-Changelog-07-25",
+   "screenshots": "https://t.me/LuxuredAOSP/308",
+   "bugs": [],
+   "flash": "clean",
+   "eol": true,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/248"
+  },
+  {
+   "id": 247,
+   "date": "2026-07-25",
+   "key": "crdroid",
+   "name": "crDroid",
+   "build": "crDroid 12.11",
+   "android": 16,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@HaSK110",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://drive.google.com/drive/folders/15bePojVcguCP7oxJT676eDr3qUIv-6cr?usp=sharing"
+    }
+   ],
+   "guide": "https://t.me/duchamp_by_hsk/26",
+   "changelog": "https://crdroid.net/blog/2026-05-10-crDroid-12.10-is-here",
+   "screenshots": "https://t.me/duchamp_by_hsk/2306",
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/247"
+  },
+  {
+   "id": 246,
+   "date": "2026-07-24",
+   "key": "mistos",
+   "name": "MistOS",
+   "build": "MistOS 4.8 Opaline",
+   "android": 16,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "AkariYO",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://drive.google.com/drive/folders/11EZtpFkQAA1M5VbWBJOFlCKg8BN2QREI?usp=drive_link"
+    }
+   ],
+   "guide": "https://t.me/shadowsparkledevel/2472",
+   "changelog": "https://projectmistos.in/changelog",
+   "screenshots": "https://t.me/sanwisegdev/194",
+   "bugs": [],
+   "flash": "clean",
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/246"
+  },
+  {
+   "id": 245,
+   "date": "2026-07-15",
+   "key": "projectsakura",
+   "name": "Project Sakura",
+   "build": "Project Sakura 16.3.0",
+   "android": 16,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@HaSK110",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://drive.google.com/drive/folders/14HrwpIP_7Hma249atLqVDj4CRXhglCEv?usp=sharing"
+    }
+   ],
+   "guide": "https://t.me/duchamp_by_hsk/26",
+   "changelog": null,
+   "screenshots": "https://t.me/duchamp_by_hsk/192",
+   "bugs": [],
+   "flash": "update",
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/245"
+  },
+  {
+   "id": 242,
+   "date": "2026-07-06",
+   "key": "lunarisaosp",
+   "name": "Lunaris AOSP",
+   "build": "Lunaris-AOSP v3.12",
+   "android": 16,
+   "status": "official",
+   "kind": "aosp",
+   "maintainer": "@adarsh_8300u",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://sourceforge.net/projects/adarsh8300u/files/AOSP_duchamp/Lunaris-AOSP/Lunaris-AOSP-duchamp-OFFICIAL-3.12-GMS-2026070509.zip/download"
+    },
+    {
+     "label": "Mirror",
+     "href": "https://drive.google.com/uc?id=18V2VP3bF00FlvoOt6NNA6eU1kUIvHy85&export=download"
+    }
+   ],
+   "guide": "https://t.me/adarshsbuildlab/151944",
+   "changelog": "https://t.me/lunaris_update/337",
+   "screenshots": "https://t.me/adarshsbuildlab/161255?single",
+   "bugs": [],
+   "flash": "update",
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/242"
+  },
+  {
+   "id": 241,
+   "date": "2026-07-05",
+   "key": "halcyon",
+   "name": "Halcyon",
+   "build": "Halcyon -16.2",
+   "android": 16,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@AdiHuVro",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://drive.google.com/file/d/1OeWh1gxw2XdQs3cINOj_rI7kVqnSHZQR/view?usp=drive_link"
+    }
+   ],
+   "guide": "https://t.me/pocox6pro_discussion/86063",
+   "changelog": "https://t.me/hlcynprjct/727",
+   "screenshots": "https://t.me/ash_builds_787/44",
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/241"
+  },
+  {
+   "id": 238,
+   "date": "2026-06-28",
+   "key": "eixos",
+   "name": "EixOS",
+   "build": "EixOS 3.1 EU",
+   "android": 16,
+   "status": null,
+   "kind": "hyperos",
+   "maintainer": "@EndoXx0",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://drive.google.com/file/d/15sJ7VF3rJchHo3EuBs0wi68jjLorKuHc/view?usp=drivesdk"
+    }
+   ],
+   "guide": null,
+   "changelog": "https://telegra.ph/Changelog-EixOS-for-duchamp-26626-06-27",
+   "screenshots": "https://t.me/EixOS_Screenshots/3",
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/238"
+  },
+  {
+   "id": 237,
+   "date": "2026-06-24",
+   "key": "projectmatrixx",
+   "name": "Project Matrixx",
+   "build": "Project Matrixx - v12.4",
+   "android": 16,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@AdiHuVro",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://drive.google.com/file/d/1eVHMRA29JQStz2RqubaF69bm2rU6S1oq/view?usp=drivesdk"
+    }
+   ],
+   "guide": "https://t.me/pocox6pro_discussion/86063",
+   "changelog": "https://www.projectmatrixx.com/changelog",
+   "screenshots": "https://t.me/ash_builds_787/26",
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/237"
+  },
+  {
+   "id": 236,
+   "date": "2026-06-23",
+   "key": "crdroid",
+   "name": "crDroid",
+   "build": "crDroid 12.11",
+   "android": 16,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@HaSK110",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://drive.google.com/drive/folders/15bePojVcguCP7oxJT676eDr3qUIv-6cr?usp=sharing"
+    }
+   ],
+   "guide": "https://t.me/duchamp_by_hsk/26",
+   "changelog": "https://crdroid.net/blog/2026-05-10-crDroid-12.10-is-here",
+   "screenshots": "https://t.me/duchamp_by_hsk/2306",
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/236"
+  },
+  {
+   "id": 235,
+   "date": "2026-06-23",
+   "key": "lunarisaosp",
+   "name": "Lunaris AOSP",
+   "build": "Lunaris-AOSP v3.11",
+   "android": 16,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@adarsh_8300u",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://sourceforge.net/projects/adarsh8300u/files/AOSP_duchamp/Lunaris-AOSP/Lunaris-AOSP-duchamp-UNOFFICIAL-3.11-GMS-2026062204.zip/download"
+    },
+    {
+     "label": "Mirror",
+     "href": "https://gofile.io/d/OA67BJ"
+    }
+   ],
+   "guide": "https://t.me/adarshsbuildlab/151944",
+   "changelog": "https://t.me/lunaris_update/290",
+   "screenshots": "https://t.me/adarshsbuildlab/161255?single",
+   "bugs": [],
+   "flash": "update",
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/235"
+  },
+  {
+   "id": 234,
+   "date": "2026-06-22",
+   "key": "pixelos",
+   "name": "PixelOS",
+   "build": "PixelOS",
+   "android": 16,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@Jose_Mirinda",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://drive.google.com/drive/folders/1QGZM_1eGwy2_inppLwR_KPUqK6N2EdX2"
+    }
+   ],
+   "guide": "https://t.me/pocox6pro_discussion/86063",
+   "changelog": "https://blog.pixelos.net/changelogs/",
+   "screenshots": "https://t.me/duchamp_discusiones/387387",
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/234"
+  },
+  {
+   "id": 233,
+   "date": "2026-06-22",
+   "key": "luminedroid",
+   "name": "LumineDroid",
+   "build": "LumineDroid",
+   "android": 16,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@AdiHuVro",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://drive.google.com/file/d/1WY2BstOj0XPwcnHYz15Sf_n4CbYlQr3d/view?usp=drivesdk"
+    }
+   ],
+   "guide": "https://t.me/pocox6pro_discussion/86063",
+   "changelog": "https://luminedroid.pages.dev/changelog",
+   "screenshots": "https://t.me/ash_builds_787/7",
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/233"
+  },
+  {
+   "id": 231,
+   "date": "2026-06-19",
+   "key": "mistos",
+   "name": "MistOS",
+   "build": "MistOS 4.8 Opaline",
+   "android": 16,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "AkariYO",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://drive.google.com/drive/folders/1q67s-3_XRD5wmE0g08oln09Odk2QaxVz?usp=sharing"
+    }
+   ],
+   "guide": "https://t.me/shadowsparkledevel/2472",
+   "changelog": "https://projectmistos.in/changelog",
+   "screenshots": "https://t.me/sanwisegdev/194",
+   "bugs": [],
+   "flash": "update",
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/231"
+  },
+  {
+   "id": 230,
+   "date": "2026-06-14",
+   "key": "alphadroid",
+   "name": "AlphaDroid",
+   "build": "AlphaDroid 4.5",
+   "android": 16,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "AkariYO",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://drive.google.com/drive/folders/196RBbQHndWnTN3kwfARQox20cQOx0jEo"
+    }
+   ],
+   "guide": "https://t.me/shadowsparkledevel/2472",
+   "changelog": "https://t.me/alphadroid_releases/560",
+   "screenshots": "https://t.me/sanwisegdev/173",
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/230"
+  },
+  {
+   "id": 229,
+   "date": "2026-06-14",
+   "key": "derpfest",
+   "name": "DerpFest",
+   "build": "DerpFest",
+   "android": 16,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@Jose_Mirinda",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://drive.google.com/drive/folders/1Uuqva0m69zKwNMl99GFZt_f-rDYCUSsP?usp=drive_link"
+    }
+   ],
+   "guide": "https://t.me/pocox6pro_discussion/86063",
+   "changelog": "https://github.com/josemiranda512/derpfest_duchamp/blob/main/Changelogs",
+   "screenshots": "https://t.me/duchamp_discusiones/384761",
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/229"
+  },
+  {
+   "id": 228,
+   "date": "2026-06-13",
+   "key": "projectinfinityx",
+   "name": "Project Infinity X",
+   "build": "Infinity-X v3.11",
+   "android": 16,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@Dp_Xarma",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://drive.google.com/file/d/10nyaLos8S01igrdaJhRpbc9RKI5aKFYw/view?usp=drivesdk"
+    },
+    {
+     "label": "Recovery images",
+     "href": "https://t.me/adarshsbuildlab/160663?single"
+    }
+   ],
+   "guide": "https://t.me/adarshsbuildlab/151944",
+   "changelog": "https://t.me/ProjectInfinityX/1882",
+   "screenshots": "https://t.me/adarshsbuildlab/157560?single",
+   "bugs": [],
+   "flash": "update",
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/228"
+  },
+  {
+   "id": 224,
+   "date": "2026-06-04",
+   "key": "axionos",
+   "name": "AxionOS",
+   "build": "AxionOS v2.7",
+   "android": 16,
+   "status": "official",
+   "kind": "aosp",
+   "maintainer": "@Saikrishna1504",
+   "downloads": [
+    {
+     "label": "With Google apps",
+     "href": "https://cdn.axionos.org/duchamp/axion-2.7-PROXIMA_BETA-20260605-OFFICIAL-CORE-duchamp.zip"
+    },
+    {
+     "label": "Without Google apps",
+     "href": "https://cdn.axionos.org/duchamp/axion-2.7-PROXIMA_BETA-20260605-OFFICIAL-VANILLA-duchamp.zip"
+    }
+   ],
+   "guide": "https://github.com/AxionAOSP/official_devices/blob/main/Wiki/duchamp.md",
+   "changelog": "https://raw.githubusercontent.com/AxionAOSP/official_devices/refs/heads/main/OTA/CHANGELOG/duchamp.txt",
+   "screenshots": "https://t.me/AxionOS_android/775?single",
+   "bugs": [],
+   "flash": "update",
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/224"
+  },
+  {
+   "id": 223,
+   "date": "2026-05-25",
+   "key": "mistos",
+   "name": "MistOS",
+   "build": "MistOS 4.7 Aether",
+   "android": 16,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "AkariYO",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://drive.google.com/drive/folders/13KXUnt-rFIwzWJ5PItBo-eEEOgOwniE9?usp=drive_link"
+    }
+   ],
+   "guide": "https://t.me/shadowsparkledevel/2472",
+   "changelog": "https://t.me/MistOSDiscussion/38535",
+   "screenshots": "https://t.me/sanwisegdev/143",
+   "bugs": [],
+   "flash": "update",
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/223"
+  },
+  {
+   "id": 221,
+   "date": "2026-05-23",
+   "key": "evolutionx",
+   "name": "Evolution X",
+   "build": "EvolutionX 11.7",
+   "android": 16,
+   "status": "official",
+   "kind": "aosp",
+   "maintainer": "@MT6897A",
+   "downloads": [
+    {
+     "label": "With Google apps",
+     "href": "https://cdn.evolution-x.org/duchamp/16/EvolutionX-16.0-20260521-duchamp-11.7-Official.zip"
+    },
+    {
+     "label": "Without Google apps",
+     "href": "https://cdn.evolution-x.org/duchamp/16_vanilla/EvolutionX-16.0-20260521-duchamp-11.7-Vanilla-Official.zip"
+    },
+    {
+     "label": "Recovery images",
+     "href": "https://cdn.evolution-x.org/duchamp"
+    }
+   ],
+   "guide": "https://t.me/pocox6pro_discussion/86063",
+   "changelog": "https://raw.githubusercontent.com/Evolution-X/OTA/930331a946dd1d760fe88dd8b296dd4a63690cff/changelogs/duchamp.txt",
+   "screenshots": "https://t.me/bootromteam/245",
+   "bugs": [],
+   "flash": "update",
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/221"
+  },
+  {
+   "id": 220,
+   "date": "2026-05-22",
+   "key": "axionos",
+   "name": "AxionOS",
+   "build": "AxionOS v2.6",
+   "android": 16,
+   "status": "official",
+   "kind": "aosp",
+   "maintainer": "@Saikrishna1504",
+   "downloads": [
+    {
+     "label": "With Google apps",
+     "href": "https://cdn.axionos.org/duchamp/axion-2.6-QUASIS-20260522-OFFICIAL-CORE-duchamp.zip"
+    },
+    {
+     "label": "Without Google apps",
+     "href": "https://cdn.axionos.org/duchamp/axion-2.6-QUASIS-20260522-OFFICIAL-VANILLA-duchamp.zip"
+    }
+   ],
+   "guide": "https://github.com/AxionAOSP/official_devices/blob/main/Wiki/duchamp.md",
+   "changelog": "https://raw.githubusercontent.com/AxionAOSP/official_devices/refs/heads/main/OTA/CHANGELOG/duchamp.txt",
+   "screenshots": "https://t.me/AxionOS_android/708?single",
+   "bugs": [],
+   "flash": "update",
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/220"
+  },
+  {
+   "id": 219,
+   "date": "2026-05-11",
+   "key": "crdroid",
+   "name": "crDroid",
+   "build": "crDroid 12.10",
+   "android": 16,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@HaSK110",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://drive.google.com/drive/folders/15bePojVcguCP7oxJT676eDr3qUIv-6cr?usp=sharing"
+    }
+   ],
+   "guide": "https://t.me/duchamp_by_hsk/26",
+   "changelog": "https://crdroid.net/blog/2026-05-10-crDroid-12.10-is-here",
+   "screenshots": null,
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/219"
+  },
+  {
+   "id": 218,
+   "date": "2026-05-08",
+   "key": "projectinfinityx",
+   "name": "Project Infinity X",
+   "build": "Infinity-X v3.10",
+   "android": 16,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@Dp_Xarma",
+   "downloads": [
+    {
+     "label": "Recovery images",
+     "href": "https://t.me/adarshsbuildlab/157576?single"
+    }
+   ],
+   "guide": "https://t.me/adarshsbuildlab/151944",
+   "changelog": "https://t.me/ProjectInfinityX/1877",
+   "screenshots": "https://t.me/adarshsbuildlab/157560?single",
+   "bugs": [],
+   "flash": "update",
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/218"
+  },
+  {
+   "id": 217,
+   "date": "2026-05-08",
+   "key": "lineageosmod",
+   "name": "LineageOS Mod",
+   "build": "LINEAGEOS MOD 23.2",
+   "android": 16,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@Luxured",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://pixeldrain.com/l/2kgiAx2k"
+    },
+    {
+     "label": "Mirror",
+     "href": "https://sourceforge.net/projects/personal-roms/files/LineageOS-personal/"
+    }
+   ],
+   "guide": "https://t.me/pocox6pro_discussion/86063",
+   "changelog": null,
+   "screenshots": "https://t.me/aospbyluxured/154441",
+   "bugs": [],
+   "flash": "update",
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/217"
+  },
+  {
+   "id": 216,
+   "date": "2026-05-08",
+   "key": "alphadroid",
+   "name": "AlphaDroid",
+   "build": "AlphaDroid 4.4",
+   "android": 16,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@HaSK110",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://drive.google.com/drive/folders/1PKmgS47UD-rkfOWDQk21N4og5VaB5VSj?usp=sharing"
+    }
+   ],
+   "guide": "https://t.me/duchamp_by_hsk/26",
+   "changelog": "https://t.me/alphadroid_releases/568",
+   "screenshots": "https://t.me/duchamp_by_hsk/1254",
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/216"
+  },
+  {
+   "id": 215,
+   "date": "2026-05-08",
+   "key": "lunarisaosp",
+   "name": "Lunaris AOSP",
+   "build": "Lunaris-AOSP v3.10",
+   "android": 16,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@adarsh_8300u",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://sourceforge.net/projects/adarsh8300u/files/AOSP_Duchamp/Lunaris-AOSP/Lunaris-AOSP-duchamp-UNOFFICIAL-3.10-GMS-2026050613.zip/download"
+    },
+    {
+     "label": "Mirror",
+     "href": "https://drive.google.com/uc?id=1gDJb1LXa28FF9SBxj_7lzgvrT-S-HeVb&export=download"
+    }
+   ],
+   "guide": "https://t.me/adarshsbuildlab/151944",
+   "changelog": "https://t.me/lunaris_update/242",
+   "screenshots": "https://t.me/Ghost_OS/995?single",
+   "bugs": [],
+   "flash": "update",
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/215"
+  },
+  {
+   "id": 213,
+   "date": "2026-04-29",
+   "key": "lineageos",
+   "name": "LineageOS",
+   "build": "LineageOS 23.2",
+   "android": 16,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@rio113",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://github.com/mt6897-devs/OTA/releases/tag/8.0"
+    },
+    {
+     "label": "With Google apps",
+     "href": "https://github.com/MindTheGapps/16.0.0-arm64/releases/latest"
+    }
+   ],
+   "guide": "https://t.me/pocox6pro_discussion/86063",
+   "changelog": null,
+   "screenshots": null,
+   "bugs": [
+    "Bluetooth LE audio will not work"
+   ],
+   "flash": null,
+   "eol": true,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/213"
+  },
+  {
+   "id": 212,
+   "date": "2026-04-27",
+   "key": "mistos",
+   "name": "MistOS",
+   "build": "MistOS 4.6.1 Lucent (HOTFIX)",
+   "android": 16,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "AkariYO",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://sourceforge.net/projects/patatateam/files/MistOS/Duchamp/MistOS-4.6.1-Lucent-HotFix-16.0-GAPPS-20260425-2318-duchamp-UNOFFICIAL.zip/download"
+    }
+   ],
+   "guide": "https://t.me/shadowsparkledevel/2472",
+   "changelog": "https://t.me/MistOSDiscussion/35353",
+   "screenshots": "https://t.me/MistOSDiscussion/35262",
+   "bugs": [],
+   "flash": "update",
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/212"
+  },
+  {
+   "id": 211,
+   "date": "2026-04-17",
+   "key": "afterlifeos",
+   "name": "AfterLife OS",
+   "build": "AFTERLIFE OS 8.4",
+   "android": 16,
+   "status": "official",
+   "kind": "aosp",
+   "maintainer": "@Luxured",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://afterlifeos.com/download/?search=duchamp"
+    },
+    {
+     "label": "Recovery images",
+     "href": "https://sourceforge.net/projects/personal-roms/files/afterlife/8.4/"
+    }
+   ],
+   "guide": "https://t.me/pocox6pro_discussion/86063",
+   "changelog": "https://afterlifeos.com/changelog/",
+   "screenshots": "https://t.me/aospbyluxured/149299",
+   "bugs": [],
+   "flash": "clean",
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/211"
+  },
+  {
+   "id": 210,
+   "date": "2026-04-14",
+   "key": "mistos",
+   "name": "MistOS",
+   "build": "MistOS 4.6.1 Lucent (Hotfix)",
+   "android": 16,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "AkariYO",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://sourceforge.net/projects/patatateam/files/MistOS/Duchamp/MistOS-4.6.1-Lucent-HotFix-16.0-GAPPS-20260412-2007-duchamp-UNOFFICIAL.zip/download"
+    }
+   ],
+   "guide": "https://t.me/shadowsparkledevel/2472",
+   "changelog": "https://t.me/MistOSDiscussion/35353",
+   "screenshots": "https://t.me/MistOSDiscussion/35262",
+   "bugs": [],
+   "flash": "update",
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/210"
+  },
+  {
+   "id": 209,
+   "date": "2026-04-13",
+   "key": "projectmatrixx",
+   "name": "Project Matrixx",
+   "build": "Matrixx v12.2 AURORA",
+   "android": 16,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@Dp_Xarma",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://drive.google.com/file/d/1giF-sSHi1R1HQvVHuRaPFwtDxIaMDXBd/view?usp=drive_link"
+    },
+    {
+     "label": "Recovery images",
+     "href": "https://t.me/adarshsbuildlab/153998?single"
+    }
+   ],
+   "guide": "https://t.me/adarshsbuildlab/151944",
+   "changelog": "https://www.projectmatrixx.org/changelog",
+   "screenshots": "https://t.me/adarshsbuildlab/153955?single",
+   "bugs": [],
+   "flash": "clean",
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/209"
+  },
+  {
+   "id": 208,
+   "date": "2026-04-11",
+   "key": "projectsakura",
+   "name": "Project Sakura",
+   "build": "Project Sakura 16.2.1",
+   "android": 16,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@HaSK110",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://drive.google.com/drive/folders/14HrwpIP_7Hma249atLqVDj4CRXhglCEv?usp=sharing"
+    }
+   ],
+   "guide": "https://t.me/duchamp_by_hsk/26",
+   "changelog": "https://telegra.ph/Project-Sakura--Changelog-12-20",
+   "screenshots": "https://t.me/duchamp_by_hsk/192",
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/208"
+  },
+  {
+   "id": 207,
+   "date": "2026-04-11",
+   "key": "projectinfinityx",
+   "name": "Project Infinity X",
+   "build": "Infinity-X v3.9",
+   "android": 16,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@Dp_Xarma",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://drive.google.com/file/d/1hctUttpvRnvKq11bq5pGVMVI-vw8v6Mw/view?usp=drive_link"
+    },
+    {
+     "label": "Recovery images",
+     "href": "https://t.me/adarshsbuildlab/153589?single"
+    }
+   ],
+   "guide": "https://t.me/adarshsbuildlab/151944",
+   "changelog": "https://t.me/ProjectInfinityX/1847",
+   "screenshots": "https://t.me/adarshsbuildlab/153523?single",
+   "bugs": [],
+   "flash": "clean",
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/207"
+  },
+  {
+   "id": 206,
+   "date": "2026-04-09",
+   "key": "axionos",
+   "name": "AxionOS",
+   "build": "AxionOS v2.5",
+   "android": 16,
+   "status": "official",
+   "kind": "aosp",
+   "maintainer": "@Saikrishna1504",
+   "downloads": [
+    {
+     "label": "With Google apps",
+     "href": "https://cdn.axionos.org/duchamp/axion-2.5-REVERIE-20260409-OFFICIAL-GMS-duchamp.zip"
+    },
+    {
+     "label": "Without Google apps",
+     "href": "https://cdn.axionos.org/duchamp/axion-2.5-REVERIE-20260409-OFFICIAL-VANILLA-duchamp.zip"
+    },
+    {
+     "label": "Recovery images",
+     "href": "https://t.me/c/3483505718/80686"
+    }
+   ],
+   "guide": "https://github.com/AxionAOSP/official_devices/blob/main/Wiki/duchamp.md",
+   "changelog": "https://raw.githubusercontent.com/AxionAOSP/official_devices/refs/heads/main/OTA/CHANGELOG/duchamp.txt",
+   "screenshots": "https://t.me/AxionOS_android/562?single",
+   "bugs": [],
+   "flash": "clean",
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/206"
+  },
+  {
+   "id": 205,
+   "date": "2026-04-06",
+   "key": "lunarisaosp",
+   "name": "Lunaris AOSP",
+   "build": "Lunaris-AOSP v3.9",
+   "android": 16,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@adarsh_8300u",
+   "downloads": [
+    {
+     "label": "With Google apps",
+     "href": "https://sourceforge.net/projects/adarsh8300u/files/AOSP_Duchamp/Lunaris-AOSP/Lunaris-AOSP-duchamp-UNOFFICIAL-3.9-GMS.zip/download"
+    },
+    {
+     "label": "Mirror",
+     "href": "https://drive.usercontent.google.com/download?id=1wMxO15lKAV_GoUDus0sTVnUmVr8Enx1v&export=download"
+    },
+    {
+     "label": "Without Google apps",
+     "href": "https://sourceforge.net/projects/adarsh8300u/files/AOSP_Duchamp/Lunaris-AOSP/Lunaris-AOSP-duchamp-UNOFFICIAL-3.9-VANILLA.zip/download"
+    },
+    {
+     "label": "Mirror",
+     "href": "https://drive.usercontent.google.com/download?id=1xZyfBNBde4M_L6Vo3_EEpb-LPaCwYYdW&export=download"
+    }
+   ],
+   "guide": "https://t.me/adarshsbuildlab/151944",
+   "changelog": "https://t.me/lunaris_update/209",
+   "screenshots": "https://t.me/adarshsbuildlab/152785",
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/205"
+  },
+  {
+   "id": 202,
+   "date": "2026-03-31",
+   "key": "cloverproject",
+   "name": "Clover Project",
+   "build": "Clover Project 3.8",
+   "android": 16,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@akrapoglu",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://pixeldrain.com/u/74sbLVxm"
+    },
+    {
+     "label": "Recovery images",
+     "href": "https://t.me/akrapogluhell/61"
+    }
+   ],
+   "guide": "https://t.me/pocox6pro_discussion/86063",
+   "changelog": "https://github.com/mt6897-devs/device_xiaomi_duchamp",
+   "screenshots": "https://t.me/akrapogluhell/23?single",
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/202"
+  },
+  {
+   "id": 201,
+   "date": "2026-03-31",
+   "key": "crdroid",
+   "name": "crDroid",
+   "build": "crDroid 12.8",
+   "android": 16,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@HaSK110",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://drive.google.com/drive/folders/15bePojVcguCP7oxJT676eDr3qUIv-6cr?usp=sharing"
+    }
+   ],
+   "guide": "https://t.me/duchamp_by_hsk/26",
+   "changelog": "https://crdroid.net/blog/2026-03-13-crDroid-12.8-is-now-released",
+   "screenshots": "https://t.me/duchamp_by_hsk/85",
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/201"
+  },
+  {
+   "id": 200,
+   "date": "2026-03-28",
+   "key": "evolutionx",
+   "name": "Evolution X",
+   "build": "EvolutionX 11.6.2",
+   "android": 16,
+   "status": "official",
+   "kind": "aosp",
+   "maintainer": "@MT6897A",
+   "downloads": [
+    {
+     "label": "With Google apps",
+     "href": "https://cdn.evolution-x.org/duchamp/16/EvolutionX-16.0-20260327-duchamp-11.6.2-Official.zip/download"
+    },
+    {
+     "label": "Without Google apps",
+     "href": "https://cdn.evolution-x.org/duchamp/16_vanilla/EvolutionX-16.0-20260327-duchamp-11.6.2-Vanilla-Official.zip/download"
+    },
+    {
+     "label": "Recovery images",
+     "href": "https://cdn.evolution-x.org/duchamp"
+    }
+   ],
+   "guide": "https://t.me/pocox6pro_discussion/86063",
+   "changelog": "https://github.com/Evolution-X/OTA/blob/b4465aa61377f88c0be7b91ba3d1cb65d9d425ed/changelogs/duchamp.txt",
+   "screenshots": "https://t.me/bootromteam/190?single",
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/200"
+  },
+  {
+   "id": 199,
+   "date": "2026-03-26",
+   "key": "mistos",
+   "name": "MistOS",
+   "build": "MistOS 4.5 Velour",
+   "android": 16,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "AkariYO",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://sourceforge.net/projects/patatateam/files/MistOS/Duchamp/MistOS-4.5-Velour-16.0-MINI-20260326-1758-duchamp-UNOFFICIAL.zip/download"
+    }
+   ],
+   "guide": "https://t.me/shadowsparkledevel/2472",
+   "changelog": null,
+   "screenshots": "https://t.me/MistOSDiscussion/33218",
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/199"
+  },
+  {
+   "id": 198,
+   "date": "2026-03-23",
+   "key": "luminedroid",
+   "name": "LumineDroid",
+   "build": "LumineDroid",
+   "android": 16,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@HaSK110",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://drive.google.com/drive/folders/1wtnm0t_XeMwFblTfpsk3AGUDkxvts3bb"
+    }
+   ],
+   "guide": "https://t.me/duchamp_by_hsk/26",
+   "changelog": "https://t.me/LumineDroidChat/4340",
+   "screenshots": "https://t.me/LumineDroidChat/4416?single",
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/198"
+  },
+  {
+   "id": 197,
+   "date": "2026-03-22",
+   "key": "aicpicecoldproject",
+   "name": "AICP (Ice Cold Project)",
+   "build": "Ice Cold Project 21.2",
+   "android": 16,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "AkariYO",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://drive.google.com/drive/folders/1UMXwgt9tQFFlnU2ReEv5MscbSrRUmPYb?usp=sharing"
+    }
+   ],
+   "guide": "https://t.me/shadowsparkledevel/2472",
+   "changelog": null,
+   "screenshots": "https://t.me/sanwisegdev/128?single",
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/197"
+  },
+  {
+   "id": 196,
+   "date": "2026-03-22",
+   "key": "pixelos",
+   "name": "PixelOS",
+   "build": "PixelOS",
+   "android": 16,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@Jose_Mirinda",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://drive.google.com/drive/folders/1QGZM_1eGwy2_inppLwR_KPUqK6N2EdX2?usp=sharing"
+    }
+   ],
+   "guide": "https://t.me/pocox6pro_discussion/86063",
+   "changelog": "https://blog.pixelos.net/changelogs/",
+   "screenshots": "https://t.me/duchamp_discusiones/357639?single",
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/196"
+  },
+  {
+   "id": 195,
+   "date": "2026-03-16",
+   "key": "mistos",
+   "name": "MistOS",
+   "build": "MistOS 4.5 Velour",
+   "android": 16,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "AkariYO",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://drive.google.com/drive/folders/1qiw4m7KrwHFey3_hMsr9x1sn6HXZYbG1?usp=drive_link"
+    }
+   ],
+   "guide": "https://t.me/shadowsparkledevel/2472",
+   "changelog": null,
+   "screenshots": "https://t.me/MistOSDiscussion/33218",
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/195"
+  },
+  {
+   "id": 194,
+   "date": "2026-03-11",
+   "key": "afterlifeos",
+   "name": "AfterLife OS",
+   "build": "AFTERLIFE OS 8.3",
+   "android": 16,
+   "status": "official",
+   "kind": "aosp",
+   "maintainer": "@Luxured",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://afterlifeos.com/download/?search=duchamp"
+    },
+    {
+     "label": "Mirror",
+     "href": "https://sourceforge.net/projects/personal-roms/files/afterlife/8.3/"
+    }
+   ],
+   "guide": "https://t.me/pocox6pro_discussion/86063",
+   "changelog": null,
+   "screenshots": "https://t.me/aospbyluxured/144043",
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/194"
+  },
+  {
+   "id": 193,
+   "date": "2026-03-10",
+   "key": "cloverproject",
+   "name": "Clover Project",
+   "build": "Clover Project 3.7",
+   "android": 16,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@akrapoglu",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://pixeldrain.com/u/d6fx2ehB"
+    },
+    {
+     "label": "Recovery images",
+     "href": "https://t.me/akrapogluhell/32"
+    }
+   ],
+   "guide": "https://t.me/pocox6pro_discussion/86063",
+   "changelog": "https://github.com/freek1e/device_xiaomi_duchamp",
+   "screenshots": "https://t.me/akrapogluhell/23?single",
+   "bugs": [
+    "AI Wallpaper is not working. (Source-side bug)"
+   ],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/193"
+  },
+  {
+   "id": 192,
+   "date": "2026-02-25",
+   "key": "saanos",
+   "name": "SaanOS",
+   "build": "SaanOS 3.0.300.4",
+   "android": 16,
+   "status": null,
+   "kind": "hyperos",
+   "maintainer": "@saan9078",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://pixeldrain.com/u/Tmws9Bup"
+    },
+    {
+     "label": "Mirror",
+     "href": "https://gofile.io/d/6KTvI1"
+    }
+   ],
+   "guide": null,
+   "changelog": "https://telegra.ph/Changelogs-02-18-8",
+   "screenshots": "https://t.me/saan_os_discussion/517?single",
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/192"
+  },
+  {
+   "id": 191,
+   "date": "2026-02-24",
+   "key": "projectinfinityx",
+   "name": "Project Infinity X",
+   "build": "Project InfinityX v3.7",
+   "android": 16,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@stepoff_buddy",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://drive.google.com/file/d/1cPNI5aJTrj7Y8XlrzirE5fEzUc3Kc9Ac/view?usp=drive_link"
+    }
+   ],
+   "guide": "https://telegra.ph/How-to-flash-AOSP-ROMs-04-13",
+   "changelog": "https://t.me/ProjectInfinityX/1800",
+   "screenshots": "https://t.me/Atharva_Dump_Updates/62",
+   "bugs": [],
+   "flash": "update",
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/191"
+  },
+  {
+   "id": 190,
+   "date": "2026-02-21",
+   "key": "derpfest",
+   "name": "DerpFest",
+   "build": "DerpFest",
+   "android": 16,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@Jose_Mirinda",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://drive.google.com/drive/folders/1gCOMQV_IC4aUkNO--wuQrgbh39pZVZZk?usp=sharing"
+    }
+   ],
+   "guide": "https://t.me/pocox6pro_discussion/86063",
+   "changelog": null,
+   "screenshots": "https://t.me/duchamp_discusiones/346968?single",
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/190"
+  },
+  {
+   "id": 189,
+   "date": "2026-02-16",
+   "key": "projectinfinityx",
+   "name": "Project Infinity X",
+   "build": "Project InfinityX v3.7",
+   "android": 16,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@stepoff_buddy",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://drive.google.com/file/d/1-sIW-ScCszoZdiKcZQzV_CfxiI_tO8rB/view?usp=sharing"
+    }
+   ],
+   "guide": "https://telegra.ph/How-to-flash-AOSP-ROMs-04-13",
+   "changelog": "https://t.me/ProjectInfinityX/1799",
+   "screenshots": "https://t.me/Atharva_Dump_Updates/62",
+   "bugs": [],
+   "flash": "update",
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/189"
+  },
+  {
+   "id": 188,
+   "date": "2026-02-10",
+   "key": "lineageos",
+   "name": "LineageOS",
+   "build": "LineageOS 23.2",
+   "android": 16,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@rio113",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://github.com/mt6897-devs/OTA/releases/tag/7.0"
+    },
+    {
+     "label": "With Google apps",
+     "href": "https://github.com/MindTheGapps/16.0.0-arm64/releases/latest"
+    }
+   ],
+   "guide": "https://t.me/pocox6pro_discussion/86063",
+   "changelog": null,
+   "screenshots": null,
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/188"
+  },
+  {
+   "id": 187,
+   "date": "2026-02-05",
+   "key": "projectinfinityx",
+   "name": "Project Infinity X",
+   "build": "Project InfinityX v3.7",
+   "android": 16,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@stepoff_buddy",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://drive.google.com/file/d/1daTxoDkqWIMYgUsQb-MtOLPEVZ9lASf5/view?usp=sharing"
+    }
+   ],
+   "guide": "https://telegra.ph/How-to-flash-AOSP-ROMs-04-13",
+   "changelog": "https://t.me/ProjectInfinityX/1774",
+   "screenshots": "https://t.me/ProjectInfinityX/1694",
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/187"
+  },
+  {
+   "id": 186,
+   "date": "2026-01-31",
+   "key": "evolutionx",
+   "name": "Evolution X",
+   "build": "EvolutionX 11.6",
+   "android": 16,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@MT6897A",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://drive.usercontent.google.com/download?id=1EaG2gSfgva7y19-qVimU6fGkibuPFvGC&export=download"
+    },
+    {
+     "label": "Mirror",
+     "href": "https://drive.serverhive.in/drive/2ka4jcosZ3byEDEeFH9FDMzx/duchamp/2026-01-31/EvolutionX-16.0-20260131-duchamp-11.6-Unofficial.zip"
+    },
+    {
+     "label": "Recovery images",
+     "href": "https://t.me/duchamp_evox_duscussion/1627?single"
+    }
+   ],
+   "guide": "https://t.me/pocox6pro_discussion/86063",
+   "changelog": "https://telegra.ph/Evox-116-Changelog-01-31",
+   "screenshots": "https://t.me/bootromteam/116?single",
+   "bugs": [
+    "Wpa3 & 5 GHz Hotspot (I'm lazy)"
+   ],
+   "flash": "clean",
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/186"
+  },
+  {
+   "id": 185,
+   "date": "2026-01-28",
+   "key": "axionos",
+   "name": "AxionOS",
+   "build": "AxionOS v2.4",
+   "android": 16,
+   "status": "official",
+   "kind": "aosp",
+   "maintainer": "@Saikrishna1504",
+   "downloads": [
+    {
+     "label": "With Google apps",
+     "href": "https://sourceforge.net/projects/axionosduchamp/files/axion-2.4-SOLACE-20260128-OFFICIAL-GMS-duchamp.zip/download"
+    },
+    {
+     "label": "Without Google apps",
+     "href": "https://sourceforge.net/projects/axionosduchamp/files/axion-2.4-SOLACE-20260128-OFFICIAL-VANILLA-duchamp.zip/download"
+    },
+    {
+     "label": "Recovery images",
+     "href": "https://t.me/c/3483505718/44646"
+    }
+   ],
+   "guide": "https://www.saikrishna.live/flashing_guide/duchamp/",
+   "changelog": "https://raw.githubusercontent.com/AxionAOSP/official_devices/refs/heads/main/OTA/CHANGELOG/duchamp.txt",
+   "screenshots": "https://t.me/AxionOS_android/402?single",
+   "bugs": [],
+   "flash": "update",
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/185"
+  },
+  {
+   "id": 184,
+   "date": "2026-01-26",
+   "key": "sleepbro",
+   "name": "Sleep Bro",
+   "build": "Sleep Bro",
+   "android": 16,
+   "status": null,
+   "kind": "hyperos",
+   "maintainer": "@Alokduchamp",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://www.mediafire.com/file/52e6ux18tx67fn9/SOJARE.zip/file"
+    }
+   ],
+   "guide": null,
+   "changelog": "https://graph.org/vTelegraphBot-01-25-54",
+   "screenshots": "https://t.me/LELERomRom/8?single",
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/184"
+  },
+  {
+   "id": 183,
+   "date": "2026-01-16",
+   "key": "axionos",
+   "name": "AxionOS",
+   "build": "AxionOS v2.3",
+   "android": 16,
+   "status": "official",
+   "kind": "aosp",
+   "maintainer": "@Saikrishna1504",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://devuploads.com/kl98l8hr6meg"
+    },
+    {
+     "label": "Mirror",
+     "href": "https://sourceforge.net/projects/axionosduchamp/files/axion-2.3-TELOS-20260116-OFFICIAL-GMS-duchamp.zip/download"
+    },
+    {
+     "label": "Recovery images",
+     "href": "https://t.me/c/3483505718/36531"
+    }
+   ],
+   "guide": "https://www.saikrishna.live/flashing_guide/duchamp/",
+   "changelog": "https://raw.githubusercontent.com/AxionAOSP/official_devices/refs/heads/main/OTA/CHANGELOG/duchamp.txt",
+   "screenshots": "https://t.me/AxionOS_android/326?single",
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/183"
+  },
+  {
+   "id": 182,
+   "date": "2026-01-10",
+   "key": "projectinfinityx",
+   "name": "Project Infinity X",
+   "build": "Project InfinityX v3.6",
+   "android": 16,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@stepoff_buddy",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://drive.google.com/file/d/1l-8Y4nR4LqSvIOc5AkWvcBn-jFX2Ujos/view?usp=drivesdk"
+    }
+   ],
+   "guide": "https://telegra.ph/How-to-flash-AOSP-ROMs-04-13",
+   "changelog": "https://t.me/ProjectInfinityX/1689",
+   "screenshots": "https://t.me/Atharva_Dump_Updates/45?single",
+   "bugs": [],
+   "flash": "clean",
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/182"
+  },
+  {
+   "id": 181,
+   "date": "2026-01-09",
+   "key": "lineageos",
+   "name": "LineageOS",
+   "build": "LineageOS 23.1",
+   "android": 16,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@rio113",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://github.com/mt6897-devs/OTA/releases/tag/6.0"
+    },
+    {
+     "label": "With Google apps",
+     "href": "https://github.com/MindTheGapps/16.0.0-arm64/releases/latest"
+    }
+   ],
+   "guide": "https://t.me/pocox6pro_discussion/86063",
+   "changelog": null,
+   "screenshots": null,
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/181"
+  },
+  {
+   "id": 180,
+   "date": "2026-01-03",
+   "key": "zendroid",
+   "name": "ZenDroid",
+   "build": "ZenDroid V1",
+   "android": 16,
+   "status": null,
+   "kind": "hyperos",
+   "maintainer": "@Alokduchamp",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://www.mediafire.com/file/1o2q0w8esmunwbs/ZENDRIOD_V1.999.zip/file"
+    }
+   ],
+   "guide": null,
+   "changelog": "https://graph.org/vTelegraphBot-01-03-33",
+   "screenshots": "https://t.me/ZenDroid_Support/33350?single",
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/180"
+  },
+  {
+   "id": 178,
+   "date": "2025-12-30",
+   "key": "crdroid",
+   "name": "crDroid",
+   "build": "CrDroid 12.5",
+   "android": 16,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@DavDroid",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://drive.google.com/drive/folders/1RgU04P7ZOJ5C77KWGtLSNUAaUaIkOUdB"
+    },
+    {
+     "label": "With Google apps",
+     "href": "https://github.com/MindTheGapps/16.0.0-arm64/releases/tag/MindTheGapps-16.0.0-arm64-20250812_214353"
+    }
+   ],
+   "guide": "https://t.me/pocox6pro_discussion/86063",
+   "changelog": "https://raw.githubusercontent.com/DxvDroid/changelog_duchamp/refs/heads/main/crDroid/changelog.json",
+   "screenshots": "https://t.me/duchamp_discusiones/321793?single",
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/178"
+  },
+  {
+   "id": 176,
+   "date": "2025-12-17",
+   "key": "axionos",
+   "name": "AxionOS",
+   "build": "AxionOS v2.2.1",
+   "android": 16,
+   "status": "official",
+   "kind": "aosp",
+   "maintainer": "@Saikrishna1504",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://devuploads.com/ah8ti2b324ny"
+    },
+    {
+     "label": "Mirror",
+     "href": "https://sourceforge.net/projects/axionosduchamp/files/axion-2.2.1-NIGHTLY-20251217-OFFICIAL-GMS-duchamp.zip/download"
+    },
+    {
+     "label": "Recovery images",
+     "href": "https://t.me/c/3483505718/12632"
+    }
+   ],
+   "guide": "https://t.me/c/3483505718/12616",
+   "changelog": "https://raw.githubusercontent.com/AxionAOSP/official_devices/617793afd47e08af192cbbf427aacb3e2bea0b09/OTA/CHANGELOG/duchamp.txt",
+   "screenshots": "https://t.me/AxionOS_android/107?single",
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/176"
+  },
+  {
+   "id": 175,
+   "date": "2025-12-13",
+   "key": "lunarisaosp",
+   "name": "Lunaris AOSP",
+   "build": "LunarisAOSP",
+   "android": 16,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@MT6897A",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://drive.google.com/open?id=1Nq0EmiqDU7OMgNqUSoMrHPfFc9nw3PvA"
+    },
+    {
+     "label": "Mirror",
+     "href": "https://drive.serverhive.in/drive/2ka4jcosZ3byEDEeFH9FDMzx/duchamp/2025-12-12/Lunaris-AOSP-duchamp-Community-3.6-Core-2025121212.zip"
+    }
+   ],
+   "guide": "https://t.me/pocox6pro_discussion/86063",
+   "changelog": "https://t.me/lunaris_dailyUP",
+   "screenshots": "https://t.me/bootromteam/126?single",
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/175"
+  },
+  {
+   "id": 173,
+   "date": "2025-12-12",
+   "key": "evolutionx",
+   "name": "Evolution X",
+   "build": "EvolutionX 11.5",
+   "android": 16,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@MT6897A",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://drive.google.com/open?id=1ejeeXXzkV4BauUiudx1V94r2BkZPIN3Y"
+    },
+    {
+     "label": "Mirror",
+     "href": "https://drive.serverhive.in/drive/2ka4jcosZ3byEDEeFH9FDMzx/duchamp/2025-12-11/EvolutionX-16.0-20251211-duchamp-11.5-Unofficial.zip"
+    }
+   ],
+   "guide": "https://t.me/pocox6pro_discussion/86063",
+   "changelog": "https://telegra.ph/Evox-115-Changelog-12-12",
+   "screenshots": "https://t.me/bootromteam/111",
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/173"
+  },
+  {
+   "id": 172,
+   "date": "2025-12-12",
+   "key": "pixelos",
+   "name": "PixelOS",
+   "build": "PixelOS",
+   "android": 16,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@Jose_Mirinda",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://drive.google.com/drive/folders/1PlTFCbkrDxSU6vMBxFDe7BP0zGEOLA62?usp=sharing"
+    }
+   ],
+   "guide": "https://t.me/pocox6pro_discussion/86063",
+   "changelog": "https://blog.pixelos.net/changelogs/",
+   "screenshots": "https://t.me/duchamp_discusiones/308449",
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/172"
+  },
+  {
+   "id": 171,
+   "date": "2025-12-03",
+   "key": "voltageos",
+   "name": "VoltageOS",
+   "build": "VoltageOS v5.3",
+   "android": 16,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@Saikrishna1504",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://devuploads.com/11zekrsu2acr"
+    },
+    {
+     "label": "Mirror",
+     "href": "https://sourceforge.net/projects/vosduchamp/files/voltage-5.3-duchamp-20251203-1006-UNOFFICIAL.zip/download"
+    }
+   ],
+   "guide": "https://t.me/sai26918/399038",
+   "changelog": "https://raw.githubusercontent.com/Saikrishna1504/OTA/refs/heads/16/changelog_duchamp.txt",
+   "screenshots": "https://t.me/sai_hub/350",
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/171"
+  },
+  {
+   "id": 170,
+   "date": "2025-11-23",
+   "key": "axionos",
+   "name": "AxionOS",
+   "build": "AxionOS v2.2.1",
+   "android": 16,
+   "status": "official",
+   "kind": "aosp",
+   "maintainer": "@Saikrishna1504",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://devuploads.com/ii840yorys32"
+    },
+    {
+     "label": "Mirror",
+     "href": "https://sourceforge.net/projects/axionosduchamp/files/axion-2.2.1-NIGHTLY-20251123-OFFICIAL-GMS-duchamp.zip/download"
+    },
+    {
+     "label": "Recovery images",
+     "href": "https://t.me/sai26918/551926?single"
+    }
+   ],
+   "guide": "https://t.me/sai26918/399038",
+   "changelog": "https://raw.githubusercontent.com/AxionAOSP/official_devices/refs/heads/main/OTA/CHANGELOG/duchamp.txt",
+   "screenshots": "https://t.me/AxionOS_android/135?single",
+   "bugs": [],
+   "flash": "clean",
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/170"
+  },
+  {
+   "id": 169,
+   "date": "2025-11-21",
+   "key": "evolutionx",
+   "name": "Evolution X",
+   "build": "EvolutionX 11.4.1",
+   "android": 16,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@MT6897A",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://drive.google.com/file/d/1ytPgls9oXb3Ky3q0moUTWKGd2beWj-an/view"
+    },
+    {
+     "label": "Mirror",
+     "href": "https://drive.serverhive.in/drive/2ka4jcosZ3byEDEeFH9FDMzx/duchamp/2025-11-21/EvolutionX-16.0-20251120-duchamp-11.4.1-Unofficial.zip"
+    }
+   ],
+   "guide": "https://t.me/pocox6pro_discussion/86063",
+   "changelog": "https://telegra.ph/Device-Changes-EvoX-1141-11-19",
+   "screenshots": "https://t.me/bootromteam/6",
+   "bugs": [],
+   "flash": "update",
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/169"
+  },
+  {
+   "id": 168,
+   "date": "2025-11-14",
+   "key": "luminedroidbynx",
+   "name": "LumineDroid Bynx",
+   "build": "LumineDroid Bynx",
+   "android": 16,
+   "status": "official",
+   "kind": "aosp",
+   "maintainer": "@luxured",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://sourceforge.net/projects/luminedroid/files/duchamp/bynx/LumineDroid-bynx-20251113-OFFICIAL-duchamp.zip/download"
+    },
+    {
+     "label": "Mirror",
+     "href": "https://pixeldrain.com/l/vUk6fktm"
+    }
+   ],
+   "guide": null,
+   "changelog": "https://t.me/LumineDroidNews/173",
+   "screenshots": "https://t.me/aospbyluxured/119073",
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/168"
+  },
+  {
+   "id": 167,
+   "date": "2025-11-13",
+   "key": "axionos",
+   "name": "AxionOS",
+   "build": "AxionOS v2.2",
+   "android": 16,
+   "status": "official",
+   "kind": "aosp",
+   "maintainer": "@Saikrishna1504",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://devuploads.com/ufbdg93s8vjq"
+    },
+    {
+     "label": "Mirror",
+     "href": "https://sourceforge.net/projects/axionosduchamp/files/axion-2.2-NIGHTLY-20251113-OFFICIAL-GMS-duchamp.zip/download"
+    }
+   ],
+   "guide": "https://t.me/sai26918/399038",
+   "changelog": "https://raw.githubusercontent.com/AxionAOSP/official_devices/refs/heads/main/OTA/CHANGELOG/duchamp.txt",
+   "screenshots": "https://t.me/AxionOS_android/107?single",
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/167"
+  },
+  {
+   "id": 166,
+   "date": "2025-11-12",
+   "key": "projectinfinityx",
+   "name": "Project Infinity X",
+   "build": "Project InfinityX v3.4",
+   "android": 16,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@stepoff_buddy",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://drive.google.com/file/d/1Rmqrz4O7wDmek7cZvfWDkk-HWsco-pON/view?usp=sharing"
+    },
+    {
+     "label": "Mirror",
+     "href": "https://drive.serverhive.in/drive/CfRRMXOYgQTThF0Fz6AwsCRK/duchamp/2025-11-11/Project_Infinity-X-3.4-duchamp-11.11.2025-GAPPS-UNOFFICIAL.zip"
+    },
+    {
+     "label": "Mirror",
+     "href": "https://drive.google.com/open?id=168FZiq0zwjHFZHyA4i0d1B5aZUf_cXOV"
+    }
+   ],
+   "guide": "https://telegra.ph/How-to-flash-AOSP-ROMs-04-13",
+   "changelog": "https://t.me/ProjectInfinityX/1610",
+   "screenshots": "https://t.me/Atharva_Dump_Updates/18",
+   "bugs": [],
+   "flash": "clean",
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/166"
+  },
+  {
+   "id": 165,
+   "date": "2025-11-10",
+   "key": "crdroid",
+   "name": "crDroid",
+   "build": "CrDroid 12.3",
+   "android": 16,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@DavDroid",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://drive.google.com/uc?export=download&id=1yMp4wBh0AzOgAJvX6nsHQZr-TUZhf2hD"
+    },
+    {
+     "label": "With Google apps",
+     "href": "https://github.com/MindTheGapps/16.0.0-arm64/releases/tag/MindTheGapps-16.0.0-arm64-20250812_214353"
+    }
+   ],
+   "guide": "https://t.me/pocox6pro_discussion/86063",
+   "changelog": null,
+   "screenshots": "https://t.me/duchampdiscusiones/288255?single",
+   "bugs": [],
+   "flash": "clean",
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/165"
+  },
+  {
+   "id": 164,
+   "date": "2025-11-06",
+   "key": "evolutionx",
+   "name": "Evolution X",
+   "build": "EvolutionX 11.4",
+   "android": 16,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@MT6897A",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://drive.google.com/open?id=1G0Bz6gflQQN_MHwSrsVCeAHqrlTO4QqE"
+    },
+    {
+     "label": "Mirror",
+     "href": "https://drive.serverhive.in/drive/x4gRK6KElzOMrlB2dIMhxbbp/duchamp/2025-11-05/EvolutionX-16.0-20251105-duchamp-11.4-Unofficial.zip"
+    }
+   ],
+   "guide": "https://t.me/pocox6pro_discussion/86063",
+   "changelog": "https://telegra.ph/Device-Changelog-Evox-114-11-05",
+   "screenshots": "https://t.me/bootromteam/6",
+   "bugs": [
+    "Stock camera app doesn't save images | FIX"
+   ],
+   "flash": "update",
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/164"
+  },
+  {
+   "id": 163,
+   "date": "2025-11-03",
+   "key": "lunarisaosp",
+   "name": "Lunaris AOSP",
+   "build": "LunarisAOSP 3.5",
+   "android": 16,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@luxured",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://sourceforge.net/projects/lunaris-aosp-duchamp/files/11-2025/Lunaris-AOSP-duchamp-Community-3.5-Core-2025110309.zip/download?use_mirror=autoselect"
+    }
+   ],
+   "guide": null,
+   "changelog": "https://t.me/lunaris_dailyUP",
+   "screenshots": "https://t.me/aospbyluxured/102245",
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/163"
+  },
+  {
+   "id": 162,
+   "date": "2025-10-25",
+   "key": "risingosrevived",
+   "name": "RisingOS Revived",
+   "build": "RisingOS Revived v8.1.1",
+   "android": 16,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@adarsh_8300u",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://sourceforge.net/projects/adarsh8300u/files/AOSP_Duchamp/RisingOS/RisingOS_Revived-8.1.1-GAPPS-COMMUNITY-duchamp.zip/download"
+    },
+    {
+     "label": "Mirror",
+     "href": "https://drive.google.com/open?id=19gV4EBqr6E04NkLCpXI3KhvYpAHNF478"
+    }
+   ],
+   "guide": "https://t.me/hyperosandaospbyadarsh/102945",
+   "changelog": null,
+   "screenshots": "https://t.me/hyperosandaospbyadarsh/139778?single",
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/162"
+  },
+  {
+   "id": 161,
+   "date": "2025-10-23",
+   "key": "pixelos",
+   "name": "PixelOS",
+   "build": "PixelOS",
+   "android": 16,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@Jose_Mirinda",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://drive.google.com/drive/folders/13S7bNpkae1l_rGjtpZctODikC3ew1w1y?usp=sharing"
+    }
+   ],
+   "guide": "https://t.me/pocox6pro_discussion/86063",
+   "changelog": "https://github.com/josemiranda512/pos_duchamp",
+   "screenshots": "https://t.me/duchampdiscusiones/274435?single",
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/161"
+  },
+  {
+   "id": 160,
+   "date": "2025-10-21",
+   "key": "cloverproject",
+   "name": "Clover Project",
+   "build": "Clover Project",
+   "android": 16,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@kemjipsu",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://pixeldra.in/u/7Pp5Ew6d"
+    }
+   ],
+   "guide": "https://t.me/jikembuh/5",
+   "changelog": "https://github.com/Kaedo17/device-xiaomi-duchamp-changelogs/blob/main/README.md",
+   "screenshots": null,
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/160"
+  },
+  {
+   "id": 158,
+   "date": "2025-10-14",
+   "key": "axionos",
+   "name": "AxionOS",
+   "build": "AxionOS v2.1",
+   "android": 16,
+   "status": "official",
+   "kind": "aosp",
+   "maintainer": "@Saikrishna1504",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://devuploads.com/btexa9h6cjz8"
+    },
+    {
+     "label": "Mirror",
+     "href": "https://sourceforge.net/projects/axionosduchamp/files/axion-2.1-NIGHTLY-20251014-OFFICIAL-GMS-duchamp.zip/download"
+    }
+   ],
+   "guide": "https://t.me/sai26918/399038",
+   "changelog": "https://raw.githubusercontent.com/AxionAOSP/official_devices/refs/heads/main/OTA/CHANGELOG/duchamp.txt",
+   "screenshots": "https://t.me/sai_hub/375?single",
+   "bugs": [],
+   "flash": "update",
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/158"
+  },
+  {
+   "id": 157,
+   "date": "2025-10-13",
+   "key": "derpfest",
+   "name": "Derpfest",
+   "build": "Derpfest v16.0",
+   "android": 16,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@kemjipsu",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://pixeldra.in/l/wEP4FgxG"
+    }
+   ],
+   "guide": "https://t.me/jikembuh/5",
+   "changelog": "https://github.com/Kaedo17/device-xiaomi-duchamp-changelogs/blob/main/README.md",
+   "screenshots": null,
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/157"
+  },
+  {
+   "id": 156,
+   "date": "2025-10-13",
+   "key": "voltageos",
+   "name": "VoltageOS",
+   "build": "VoltageOS v5.2",
+   "android": 16,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@Saikrishna1504",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://devuploads.com/2oqa8xgdqijf"
+    },
+    {
+     "label": "Mirror",
+     "href": "https://sourceforge.net/projects/vosduchamp/files/voltage-5.2-duchamp-20251013-0617-UNOFFICIAL.zip/download"
+    }
+   ],
+   "guide": "https://t.me/sai26918/399038",
+   "changelog": "https://raw.githubusercontent.com/Saikrishna1504/OTA/refs/heads/16/changelog_duchamp.txt",
+   "screenshots": "https://t.me/sai_hub/350",
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/156"
+  },
+  {
+   "id": 154,
+   "date": "2025-10-05",
+   "key": "voltageos",
+   "name": "VoltageOS",
+   "build": "VoltageOS v5.1",
+   "android": 16,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@Saikrishna1504",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://devuploads.com/ryp21v6jrxl5"
+    },
+    {
+     "label": "Mirror",
+     "href": "https://sourceforge.net/projects/vosduchamp/files/voltage-5.1-duchamp-20251005-1402-UNOFFICIAL.zip/download"
+    }
+   ],
+   "guide": "https://t.me/sai26918/399038",
+   "changelog": "https://raw.githubusercontent.com/Saikrishna1504/OTA/refs/heads/16/changelog_duchamp.txt",
+   "screenshots": "https://t.me/sai_hub/350",
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/154"
+  },
+  {
+   "id": 153,
+   "date": "2025-10-05",
+   "key": "projectinfinityx",
+   "name": "Project Infinity X",
+   "build": "Project InfinityX v3.2",
+   "android": 16,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@stepoff_buddy",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://drive.google.com/file/d/1-0wXbVVxcWoID-hxQsJrPOR-pDHmiaZO/view?usp=sharing"
+    }
+   ],
+   "guide": "https://telegra.ph/How-to-flash-AOSP-ROMs-04-13",
+   "changelog": "https://t.me/ProjectInfinityX/1494",
+   "screenshots": "https://t.me/Atharva_Dump_Updates/3",
+   "bugs": [],
+   "flash": "clean",
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/153"
+  },
+  {
+   "id": 152,
+   "date": "2025-10-04",
+   "key": "lunarisaosp",
+   "name": "Lunaris AOSP",
+   "build": "LunarisAOSP 3.3 V2",
+   "android": 16,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@luxured",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://albvertising.com/mirror/?url=https%3A%2F%2Fsourceforge.net%2Fprojects%2Flunaris-aosp-duchamp%2Ffiles%2F10-2025%2FLunaris-AOSP-duchamp-Community-3.3-Core-2025100410.zip%2Fdownload"
+    },
+    {
+     "label": "Mirror",
+     "href": "https://drive.google.com/open?id=15zf7ivB_SVoLD8W5niwjq-e1yXbOOsf2"
+    }
+   ],
+   "guide": null,
+   "changelog": "https://t.me/lunaris_dailyUP",
+   "screenshots": "https://t.me/aospbyluxured/102245",
+   "bugs": [],
+   "flash": "update",
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/152"
+  },
+  {
+   "id": 151,
+   "date": "2025-10-03",
+   "key": "lineageos",
+   "name": "LineageOS",
+   "build": "LineageOS 23.0",
+   "android": 16,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@rio113",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://github.com/mt6897-devs/OTA/releases/tag/5.0"
+    },
+    {
+     "label": "With Google apps",
+     "href": "https://github.com/MindTheGapps/16.0.0-arm64/releases/latest"
+    }
+   ],
+   "guide": "https://t.me/pocox6pro_discussion/86063",
+   "changelog": null,
+   "screenshots": null,
+   "bugs": [
+    "Stock camera app doesn't save images"
+   ],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/151"
+  },
+  {
+   "id": 150,
+   "date": "2025-10-03",
+   "key": "projectinfinityx",
+   "name": "Project Infinity X",
+   "build": "InfinityX v3.2",
+   "android": 16,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@kemjipsu",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://pixeldra.in/l/uQt1Ueur"
+    }
+   ],
+   "guide": "https://t.me/jikembuh/5",
+   "changelog": "https://github.com/Kaedo17/device-xiaomi-duchamp-changelogs/blob/main/README.md",
+   "screenshots": null,
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/150"
+  },
+  {
+   "id": 149,
+   "date": "2025-09-24",
+   "key": "hyperosgranate",
+   "name": "HyperOS GRANATE",
+   "build": "HyperOS GRANATE V1",
+   "android": 15,
+   "status": null,
+   "kind": "aosp",
+   "maintainer": "@AgentSheld",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://drive.google.com/file/d/18euzbSyzl2RK4X9zV4Uov7E4caJcXw_X/view?usp=drivesdk"
+    }
+   ],
+   "guide": null,
+   "changelog": "https://telegra.ph/HyperOS-Granate-08-24",
+   "screenshots": "https://t.me/CatUITeamChat/10932?single",
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/149"
+  },
+  {
+   "id": 147,
+   "date": "2025-09-17",
+   "key": "axionos",
+   "name": "AxionOS",
+   "build": "AxionOS v2.0",
+   "android": 16,
+   "status": "official",
+   "kind": "aosp",
+   "maintainer": "@Saikrishna1504",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://devuploads.com/r00rfsi5fy0r"
+    },
+    {
+     "label": "Mirror",
+     "href": "https://sourceforge.net/projects/axionosduchamp/files/axion-2.0-BETA-20250916-OFFICIAL-GMS-duchamp.zip/download"
+    }
+   ],
+   "guide": "https://t.me/sai26918/399038",
+   "changelog": "https://raw.githubusercontent.com/Saikrishna1504/OTA/refs/heads/16/axion_duhcamp_changelog.txt",
+   "screenshots": "https://t.me/sai_hub/335?single",
+   "bugs": [],
+   "flash": "update",
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/147"
+  },
+  {
+   "id": 146,
+   "date": "2025-09-12",
+   "key": "mistos",
+   "name": "MistOS",
+   "build": "MistOS 4.1 Mizzle",
+   "android": 16,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "AkariYO",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://pixeldrain.com/l/vcaoALuz"
+    }
+   ],
+   "guide": "https://t.me/shadowsparkledevel/2472",
+   "changelog": null,
+   "screenshots": "https://t.me/MistOSDiscussion/24411?single",
+   "bugs": [],
+   "flash": "clean",
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/146"
+  },
+  {
+   "id": 145,
+   "date": "2025-09-08",
+   "key": "lunarisaosp",
+   "name": "Lunaris AOSP",
+   "build": "Lunaris-AOSP 3.2",
+   "android": 16,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@luxured",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://sourceforge.net/projects/lunaris-aosp-duchamp/files/09-2025/"
+    },
+    {
+     "label": "Mirror",
+     "href": "https://drive.google.com/open?id=1NHlaD2f1zXw_Ln2GpFRjmKLSKelwPEYo"
+    }
+   ],
+   "guide": null,
+   "changelog": "https://t.me/lunaris_dailyUP",
+   "screenshots": "https://t.me/c/2479579213/88136",
+   "bugs": [
+    "SOFOD (screen off fingerprint on display) doesn't work for FocalTech"
+   ],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/145"
+  },
+  {
+   "id": 143,
+   "date": "2025-08-28",
+   "key": "risingosrevived",
+   "name": "RisingOS Revived",
+   "build": "RisingOS Revived v8.1",
+   "android": 16,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@adarsh_8300u",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://sourceforge.net/projects/adarsh8300u/files/AOSP_Duchamp/RisingOS/RisingOS_Revived-8.1-GAPPS-COMMUNITY-duchamp.zip/download"
+    },
+    {
+     "label": "Mirror",
+     "href": "https://drive.google.com/open?id=1Wx_2iN0f01ImAY-VIcluucH8ZwZwpfTG"
+    }
+   ],
+   "guide": "https://t.me/hyperosandaospbyadarsh/102945",
+   "changelog": "https://github.com/RisingOS-Revived/risingOS_changelogs",
+   "screenshots": "https://t.me/hyperosandaospbyadarsh/139778?single",
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/143"
+  },
+  {
+   "id": 142,
+   "date": "2025-08-27",
+   "key": "axionos",
+   "name": "AxionOS",
+   "build": "AxionOS v2.0",
+   "android": 16,
+   "status": "official",
+   "kind": "aosp",
+   "maintainer": "@Saikrishna1504",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://devuploads.com/5hhkxkf80zpw"
+    },
+    {
+     "label": "Mirror",
+     "href": "https://sourceforge.net/projects/axionosduchamp/files/axion-2.0-BETA-20250827-OFFICIAL-GMS-duchamp.zip/download"
+    }
+   ],
+   "guide": "https://t.me/sai26918/399038",
+   "changelog": "https://raw.githubusercontent.com/Saikrishna1504/OTA/refs/heads/16/axion_duhcamp_changelog.txt",
+   "screenshots": "https://t.me/sai_hub/335?single",
+   "bugs": [],
+   "flash": "clean",
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/142"
+  },
+  {
+   "id": 141,
+   "date": "2025-08-26",
+   "key": "derpfest",
+   "name": "Derpfest",
+   "build": "Derpfest v16.0",
+   "android": 16,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@kemjipsu",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://sourceforge.net/projects/evox-duchamp-releases/files/releases/A16/DerpFest-v16.0-20250826-duchamp-Unofficial-Stable.zip/download"
+    }
+   ],
+   "guide": "https://t.me/jikembuh/5",
+   "changelog": null,
+   "screenshots": null,
+   "bugs": [
+    "SOFOD for FPC not working",
+    "HTSR not working"
+   ],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/141"
+  },
+  {
+   "id": 140,
+   "date": "2025-08-24",
+   "key": "voltageos",
+   "name": "VoltageOS",
+   "build": "VoltageOS v5.0",
+   "android": 16,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@Saikrishna1504",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://devuploads.com/azynij5ildj2"
+    },
+    {
+     "label": "Mirror",
+     "href": "https://sourceforge.net/projects/vosduchamp/files/voltage-5.0-duchamp-20250824-0329-UNOFFICIAL.zip/download"
+    }
+   ],
+   "guide": "https://t.me/sai26918/399038",
+   "changelog": "https://raw.githubusercontent.com/Saikrishna1504/OTA/refs/heads/16/changelog_duchamp.txt",
+   "screenshots": "https://t.me/sai_hub/350",
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/140"
+  },
+  {
+   "id": 139,
+   "date": "2025-08-23",
+   "key": "lunarisaosp",
+   "name": "Lunaris AOSP",
+   "build": "Lunaris-AOSP 3.2",
+   "android": 16,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@luxured",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://pixeldrain.com/l/MnmqwhT1"
+    },
+    {
+     "label": "Mirror",
+     "href": "https://drive.google.com/open?id=1ycL6oOYTa7qypzUivqFYYJmi9uUFcrGL"
+    }
+   ],
+   "guide": null,
+   "changelog": "https://t.me/lunaris_dailyUP",
+   "screenshots": "https://t.me/c/2479579213/88136",
+   "bugs": [
+    "High Touch Sampling Rate not working",
+    "SOFOD (screen off fingerprint on display) doesn't work for FocalTech"
+   ],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/139"
+  },
+  {
+   "id": 138,
+   "date": "2025-08-07",
+   "key": "evolutionx",
+   "name": "Evolution X",
+   "build": "EvolutionX v10.7",
+   "android": 15,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@kemjipsu",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://sourceforge.net/projects/evox-duchamp-releases/files/releases/EvolutionX-15.0-20250807-duchamp-10.7-Unofficial.zip/download"
+    }
+   ],
+   "guide": "https://t.me/jikembuh/5",
+   "changelog": "https://github.com/Kaedo17/evolutionx_ota/blob/vic/changelogs/duchamp.txt",
+   "screenshots": "https://t.me/jikembuh/9",
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/138"
+  },
+  {
+   "id": 137,
+   "date": "2025-08-04",
+   "key": "yaap",
+   "name": "YAAP",
+   "build": "YAAP-15",
+   "android": 15,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@zenin1504",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://gitea.com/zenin/YAAP/releases/tag/YAAP-15-HOMEMADE-duchamp-20250803"
+    }
+   ],
+   "guide": "https://t.me/zeninlounge/14415",
+   "changelog": "https://gitea.com/zenin/YAAP/raw/branch/yaap-15/duchamp.txt",
+   "screenshots": null,
+   "bugs": [],
+   "flash": "update",
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/137"
+  },
+  {
+   "id": 135,
+   "date": "2025-07-29",
+   "key": "evolutionx",
+   "name": "Evolution X",
+   "build": "EvolutionX v10.7",
+   "android": 15,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@kemjipsu",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://drive.google.com/file/d/1gx91jNAhbFyYLj5h2x_k_ZLArsHbXlyC/view?usp=sharing"
+    }
+   ],
+   "guide": "https://t.me/jikembuh/5",
+   "changelog": null,
+   "screenshots": "https://t.me/jikembuh/9",
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/135"
+  },
+  {
+   "id": 133,
+   "date": "2025-07-21",
+   "key": "axionos",
+   "name": "AxionOS",
+   "build": "AxionOS v1.6",
+   "android": 15,
+   "status": "official",
+   "kind": "aosp",
+   "maintainer": "@Saikrishna1504",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://devuploads.com/lrg76g0vg5r9"
+    },
+    {
+     "label": "Mirror",
+     "href": "https://sourceforge.net/projects/axionosduchamp/files/axion-1.6-FINAL-20250721-OFFICIAL-GMS-duchamp.zip/download"
+    }
+   ],
+   "guide": "https://t.me/sai26918/399038",
+   "changelog": "https://github.com/AxionAOSP/official_devices/blob/main/OTA/CHANGELOG/duchamp.txt",
+   "screenshots": "https://t.me/sai_hub/280?single",
+   "bugs": [],
+   "flash": "clean",
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/133"
+  },
+  {
+   "id": 132,
+   "date": "2025-07-17",
+   "key": "yaap",
+   "name": "YAAP",
+   "build": "YAAP-15",
+   "android": 15,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@zenin1504",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://github.com/Neon-Duchamp/YAAP/releases/tag/YAAP-15-HOMEMADE-duchamp-20250717"
+    }
+   ],
+   "guide": "https://t.me/zeninlounge/14415",
+   "changelog": "https://github.com/Neon-Duchamp/YAAP/blob/YAAP-15/duchamp.txt",
+   "screenshots": null,
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/132"
+  },
+  {
+   "id": 131,
+   "date": "2025-07-16",
+   "key": "lineageos",
+   "name": "LineageOS",
+   "build": "LineageOS 22.2",
+   "android": 15,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@rio113",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://github.com/mt6897-devs/OTA/releases/tag/4.0"
+    },
+    {
+     "label": "With Google apps",
+     "href": "https://github.com/MindTheGapps/15.0.0-arm64/releases/latest"
+    }
+   ],
+   "guide": "https://t.me/pocox6pro_discussion/86063",
+   "changelog": null,
+   "screenshots": null,
+   "bugs": [
+    "Some devices' front camera will not work"
+   ],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/131"
+  },
+  {
+   "id": 130,
+   "date": "2025-07-14",
+   "key": "voltageos",
+   "name": "VoltageOS",
+   "build": "VoltageOS v4.5",
+   "android": 15,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@Saikrishna1504",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://saikrishna1504.github.io/roms/"
+    }
+   ],
+   "guide": "https://t.me/sai26918/399038",
+   "changelog": "https://raw.githubusercontent.com/Saikrishna1504/OTA/refs/heads/15/changelog_duchamp.txt",
+   "screenshots": "https://t.me/sai_hub/258?single",
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/130"
+  },
+  {
+   "id": 128,
+   "date": "2025-07-06",
+   "key": "projectinfinityx",
+   "name": "Project Infinity X",
+   "build": "Project InfinityX v2.9",
+   "android": 15,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@zyzzbrahhhh",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://drive.google.com/file/d/11Zdk7ikfaEkGFISMEypBuoxP0t_THQHy/view?usp=drivesdk"
+    }
+   ],
+   "guide": "https://telegra.ph/How-to-flash-AOSP-ROMs-04-13",
+   "changelog": "https://t.me/ProjectInfinityX/1295",
+   "screenshots": "https://t.me/Atharva_Builds_Duchamp/68?single",
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/128"
+  },
+  {
+   "id": 126,
+   "date": "2025-07-01",
+   "key": "risingosrevived",
+   "name": "RisingOS Revived",
+   "build": "RisingOS Revived v7.1",
+   "android": 15,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@adarsh_8300u",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://sourceforge.net/projects/adarsh8300u/files/AOSP_Duchamp/RisingOS/RisingOS_Revived-7.1-250630-1051-GAPPS-COMMUNITY-duchamp.zip/download"
+    },
+    {
+     "label": "Mirror",
+     "href": "https://drive.google.com/open?id=1TWsRHiqIwXirI_kSLvY0Xt8UaVYUJc_1"
+    }
+   ],
+   "guide": "https://t.me/hyperosandaospbyadarsh/102945",
+   "changelog": null,
+   "screenshots": "https://t.me/hyperosandaospbyadarsh/127217?single",
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/126"
+  },
+  {
+   "id": 125,
+   "date": "2025-06-30",
+   "key": "hyperosmodbypiggu",
+   "name": "HyperOS Mod By Piggu",
+   "build": "HyperOS Mod By Piggu 2.0.201.0",
+   "android": 15,
+   "status": null,
+   "kind": "hyperos",
+   "maintainer": "@kamarik_artem",
+   "downloads": [],
+   "guide": null,
+   "changelog": "https://telegra.ph/HyperOS-EEA-MOD-202010VNLEUXM-06-30",
+   "screenshots": null,
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/125"
+  },
+  {
+   "id": 124,
+   "date": "2025-06-23",
+   "key": "horizondroid",
+   "name": "HorizonDroid",
+   "build": "HorizonDroid 5.4 \"Hyperion\"",
+   "android": 15,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@Jose_Mirinda",
+   "downloads": [
+    {
+     "label": "With Google apps",
+     "href": "https://drive.google.com/drive/folders/1XgQDQ7D6cQgNmU18rrjiVw65bp-men5h"
+    },
+    {
+     "label": "Without Google apps",
+     "href": "https://drive.google.com/file/d/1AIkMaYTmJM1E7Ryt52i25RiblTpvldso/view?usp=drivesdk"
+    }
+   ],
+   "guide": "https://t.me/sai26918/399038",
+   "changelog": "https://github.com/josemiranda512/horizon_duchamp/blob/main/HorizonDroid_Changelogs_Duchamp",
+   "screenshots": "https://t.me/duchampdiscusiones/158741",
+   "bugs": [],
+   "flash": "clean",
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/124"
+  },
+  {
+   "id": 123,
+   "date": "2025-06-22",
+   "key": "mistos",
+   "name": "MistOS",
+   "build": "MistOS 3.5 Drizzle",
+   "android": 15,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@AkariYO",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://sourceforge.net/projects/patatateam/files/MistOS/Duchamp/MistOS-3.5-Drizzle-15.0-MINI-20250619-duchamp-UNOFFICIAL.zip/download"
+    },
+    {
+     "label": "Mirror",
+     "href": "https://t.me/shadowsparkledevel/2009"
+    }
+   ],
+   "guide": "https://t.me/shadowsparkledevel/68",
+   "changelog": null,
+   "screenshots": "https://t.me/MistOSDiscussion/18858",
+   "bugs": [],
+   "flash": "clean",
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/123"
+  },
+  {
+   "id": 122,
+   "date": "2025-06-20",
+   "key": "axionosduchamp",
+   "name": "AxionOS Duchamp",
+   "build": "AxionOS Duchamp",
+   "android": 15,
+   "status": "official",
+   "kind": "aosp",
+   "maintainer": "Zenin",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://sourceforge.net/projects/axionduchamp/files/axion-1.6-FINAL-20250620-OFFICIAL-GMS-duchamp.zip/download"
+    }
+   ],
+   "guide": "https://t.me/zeninlounge/14415",
+   "changelog": "https://raw.githubusercontent.com/AxionAOSP/official_devices/main/OTA/CHANGELOG/duchamp.txt",
+   "screenshots": "https://t.me/zeninhub/216?single",
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/122"
+  },
+  {
+   "id": 121,
+   "date": "2025-06-18",
+   "key": "pixelos",
+   "name": "PixelOS",
+   "build": "PixelOS",
+   "android": 15,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@Singularity_139",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://pixeldrain.com/u/cepidKgQ"
+    },
+    {
+     "label": "Mirror",
+     "href": "https://pd.cybar.xyz/cepidKgQ"
+    }
+   ],
+   "guide": "https://t.me/pocox6pro_discussion/86063",
+   "changelog": "http://telegra.ph/Changelogs-for-pixelOS-june-update-06-19",
+   "screenshots": null,
+   "bugs": [
+    "FTS display panel DON'T FLASH THIS BUILD",
+    "Fingerprint might not work for some FPC FP users",
+    "Maybe more"
+   ],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/121"
+  },
+  {
+   "id": 120,
+   "date": "2025-06-13",
+   "key": "projectpixelage",
+   "name": "ProjectPixelage",
+   "build": "ProjectPixelage",
+   "android": 15,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "Zenin",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://sourceforge.net/projects/custom-builds/files/Duchamp-roms/ProjectPixelage-v2.8-duchamp-15.0-UNOFFICIAL-20250613-2050.zip/download"
+    }
+   ],
+   "guide": "https://t.me/zeninlounge/14415",
+   "changelog": "https://telegra.ph/Changelog-for-ProjectPixelage---Duchamp-06-13",
+   "screenshots": null,
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/120"
+  },
+  {
+   "id": 119,
+   "date": "2025-06-12",
+   "key": "lineageos",
+   "name": "LineageOS",
+   "build": "LineageOS 22.2",
+   "android": 15,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@rio113",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://github.com/mt6897-devs/OTA/releases/tag/3.0"
+    },
+    {
+     "label": "With Google apps",
+     "href": "https://github.com/MindTheGapps/15.0.0-arm64/releases/latest"
+    }
+   ],
+   "guide": "https://t.me/pocox6pro_discussion/86063",
+   "changelog": null,
+   "screenshots": null,
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/119"
+  },
+  {
+   "id": 118,
+   "date": "2025-06-09",
+   "key": "horizondroid",
+   "name": "HorizonDroid",
+   "build": "HorizonDroid 5.4 \"Hyperion\"",
+   "android": 15,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@Jose_Mirinda",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://drive.google.com/drive/u/0/folders/1TmS2CAqs2A8fH1fho7RYsuoNORvmezeR"
+    }
+   ],
+   "guide": "https://t.me/sai26918/399038",
+   "changelog": "https://github.com/josemiranda512/horizon_duchamp/blob/main/HorizonDroid_Changelogs_Duchamp",
+   "screenshots": "https://t.me/duchampdiscusiones/158741",
+   "bugs": [
+    "Some games will not work properly",
+    "Fingerprint might not work for some fpc users",
+    "Flickering fix | alternate"
+   ],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/118"
+  },
+  {
+   "id": 116,
+   "date": "2025-06-03",
+   "key": "pixelos",
+   "name": "PixelOS",
+   "build": "PixelOS",
+   "android": 15,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@Singularity_139",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://pixeldrain.com/u/zBfkkKbB"
+    }
+   ],
+   "guide": "https://t.me/pocox6pro_discussion/86063",
+   "changelog": null,
+   "screenshots": "https://t.me/pocox6pro_discussion/269780?single",
+   "bugs": [
+    "Some games will not work properly",
+    "Fingerprint might not work for some fpc users",
+    "Maybe more",
+    "Flickering fix | alternate"
+   ],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/116"
+  },
+  {
+   "id": 115,
+   "date": "2025-05-31",
+   "key": "crdroid",
+   "name": "crDroid",
+   "build": "crDroid v11.5",
+   "android": 15,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@Saikrishna1504",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://saikrishna1504.github.io/roms/"
+    }
+   ],
+   "guide": "https://t.me/sai26918/399038",
+   "changelog": "https://raw.githubusercontent.com/Saikrishna1504/OTA/refs/heads/cr/changelog_duchamp.txt",
+   "screenshots": "https://t.me/sai_hub/269?single",
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/115"
+  },
+  {
+   "id": 113,
+   "date": "2025-05-31",
+   "key": "hyperosmod",
+   "name": "HyperOS Mod",
+   "build": "HyperOS Mod 2.0.201.3",
+   "android": 15,
+   "status": null,
+   "kind": "hyperos",
+   "maintainer": "@kamarik_artem",
+   "downloads": [],
+   "guide": null,
+   "changelog": "https://telegra.ph/Changelogs-HyperOS-MOD-By-Piggu-290525-05-29",
+   "screenshots": null,
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/113"
+  },
+  {
+   "id": 111,
+   "date": "2025-05-18",
+   "key": "voltageos",
+   "name": "VoltageOS",
+   "build": "VoltageOS v4.4",
+   "android": 15,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@Saikrishna1504",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://saikrishna1504.github.io/roms/"
+    }
+   ],
+   "guide": "https://t.me/sai26918/399038",
+   "changelog": "https://raw.githubusercontent.com/Saikrishna1504/OTA/refs/heads/15/changelog_duchamp.txt",
+   "screenshots": "https://t.me/sai_hub/258?single",
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/111"
+  },
+  {
+   "id": 110,
+   "date": "2025-05-11",
+   "key": "blackiron",
+   "name": "BlackIron",
+   "build": "BlackIron 5.8",
+   "android": 15,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@adarsh_8300u",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://sourceforge.net/projects/adarsh8300u/files/AOSP_Duchamp/BlackIron/Blackiron-5.8_duchamp-15-VANILLA-UNOFFICIAL.zip/download"
+    },
+    {
+     "label": "Mirror",
+     "href": "https://drive.google.com/uc?id=18xJk6rtN9o17bzi127HEHIfS5XRP65BJ&export=download"
+    }
+   ],
+   "guide": "https://t.me/hyperosandaospbyadarsh/102945",
+   "changelog": "https://github.com/Black-Iron-Project/OTA/blob/v15/changelog.md",
+   "screenshots": "https://t.me/hyperosandaospbyadarsh/103240",
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/110"
+  },
+  {
+   "id": 109,
+   "date": "2025-05-08",
+   "key": "projectinfinityx",
+   "name": "Project Infinity X",
+   "build": "Project InfinityX v2.8",
+   "android": 15,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@zyzzbrahhhh",
+   "downloads": [
+    {
+     "label": "Without Google apps",
+     "href": "https://t.me/Atharva_Builds_Duchamp/46"
+    },
+    {
+     "label": "Mirror",
+     "href": "https://drive.google.com/uc?id=17MumCmKVGZU4mxTheQkUrrSqCFiNRLbv&export=download"
+    }
+   ],
+   "guide": "https://telegra.ph/How-to-flash-AOSP-ROMs-04-13",
+   "changelog": "https://t.me/ProjectInfinityX/1110",
+   "screenshots": "https://t.me/Atharva_Builds_Duchamp/44",
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": true,
+   "url": "https://t.me/DuchampUpdates/109"
+  },
+  {
+   "id": 108,
+   "date": "2025-05-08",
+   "key": "axionosduchamp",
+   "name": "AxionOS Duchamp",
+   "build": "AxionOS Duchamp",
+   "android": 15,
+   "status": "official",
+   "kind": "aosp",
+   "maintainer": "Zenin",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://sourceforge.net/projects/axionduchamp/files/axion-1.4-NIGHTLY-20250508-OFFICIAL-GMS-duchamp.zip/download"
+    }
+   ],
+   "guide": "https://t.me/zeninlounge/1380",
+   "changelog": "https://raw.githubusercontent.com/AxionAOSP/official_devices/main/OTA/CHANGELOG/duchamp.txt",
+   "screenshots": "https://t.me/zeninhub/216?single",
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/108"
+  },
+  {
+   "id": 107,
+   "date": "2025-05-06",
+   "key": "voltageos",
+   "name": "VoltageOS",
+   "build": "VoltageOS v4.3",
+   "android": 15,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@Saikrishna1504",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://saikrishna1504.github.io/roms/"
+    }
+   ],
+   "guide": "https://t.me/sai26918/399038",
+   "changelog": "https://raw.githubusercontent.com/Saikrishna1504/OTA/refs/heads/15/changelog_duchamp.txt",
+   "screenshots": "https://t.me/sai_hub/258?single",
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/107"
+  },
+  {
+   "id": 105,
+   "date": "2025-05-05",
+   "key": "risingosrevived",
+   "name": "RisingOS Revived",
+   "build": "RisingOS Revived v7.0",
+   "android": 15,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@adarsh_8300u",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://sourceforge.net/projects/adarsh8300u/files/AOSP_Duchamp/RisingOS/RisingOS_Revived-7.0-GAPPS-COMMUNITY-duchamp.zip/download"
+    },
+    {
+     "label": "Mirror",
+     "href": "https://drive.google.com/uc?id=1xNYJnumF8ZFnDJhKgZ1XNkeHo99unoYy&export=download"
+    }
+   ],
+   "guide": "https://t.me/hyperosandaospbyadarsh/102945",
+   "changelog": null,
+   "screenshots": "https://t.me/hyperosandaospbyadarsh/102819",
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/105"
+  },
+  {
+   "id": 104,
+   "date": "2025-05-05",
+   "key": "projectinfinityx",
+   "name": "Project Infinity X",
+   "build": "Project InfinityX v2.7",
+   "android": 15,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@zyzzbrahhhh",
+   "downloads": [
+    {
+     "label": "Without Google apps",
+     "href": "https://drive.google.com/file/d/14_qia945MvPr_Txg2OBq0p1i005Riq6A/view?usp=drivesdk"
+    }
+   ],
+   "guide": "https://telegra.ph/How-to-flash-AOSP-ROMs-04-13",
+   "changelog": "https://t.me/ProjectInfinityX/1081",
+   "screenshots": "https://t.me/Atharva_Builds_Duchamp/28?single",
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": true,
+   "url": "https://t.me/DuchampUpdates/104"
+  },
+  {
+   "id": 103,
+   "date": "2025-05-03",
+   "key": "blackiron",
+   "name": "BlackIron",
+   "build": "BlackIron 5.7",
+   "android": 15,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@adarsh_8300u",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://sourceforge.net/projects/adarsh8300u/files/AOSP_Duchamp/BlackIron/Blackiron-5.7_duchamp-15-VANILLA-UNOFFICIAL.zip/download"
+    },
+    {
+     "label": "Mirror",
+     "href": "https://drive.google.com/uc?id=1qjSHv1qBXowiC_POCV853rmLpsa_QWeH&export=download"
+    }
+   ],
+   "guide": "https://t.me/hyperosandaospbyadarsh/102945",
+   "changelog": null,
+   "screenshots": "https://t.me/hyperosandaospbyadarsh/103240",
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/103"
+  },
+  {
+   "id": 102,
+   "date": "2025-05-01",
+   "key": "catuilitemod",
+   "name": "CatUI Lite mod",
+   "build": "CatUI Lite mod",
+   "android": 15,
+   "status": null,
+   "kind": "hyperos",
+   "maintainer": "@AgentSheld",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://drive.google.com/file/d/1QdMtfkDqhQP1ifA2NPCPCYSOyPEFsf_E/view?usp=sharing"
+    }
+   ],
+   "guide": null,
+   "changelog": null,
+   "screenshots": null,
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/102"
+  },
+  {
+   "id": 101,
+   "date": "2025-04-26",
+   "key": "castoricekernel",
+   "name": "Castorice Kernel",
+   "build": "Castorice Kernel - v1.0",
+   "android": 14,
+   "status": null,
+   "kind": "aosp",
+   "maintainer": "@zenin1504 and @shirayuki_428",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://pixeldrain.com/u/oHsAaGQE"
+    },
+    {
+     "label": "Mirror",
+     "href": "https://t.me/shirayukicloud/187"
+    }
+   ],
+   "guide": null,
+   "changelog": null,
+   "screenshots": null,
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/101"
+  },
+  {
+   "id": 99,
+   "date": "2025-04-14",
+   "key": "projectinfinityx",
+   "name": "Project Infinity X",
+   "build": "Project InfinityX v2.7",
+   "android": 15,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@zyzzbrahhhh",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://t.me/Atharva_Builds_Duchamp/29"
+    },
+    {
+     "label": "Mirror",
+     "href": "https://drive.google.com/uc?id=1ln97z0SEYFU2QtrnbJmjuyUuMx319HdK&export=download"
+    }
+   ],
+   "guide": "https://telegra.ph/How-to-flash-AOSP-ROMs-04-13",
+   "changelog": null,
+   "screenshots": "https://t.me/Atharva_Builds_Duchamp/28?single",
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/99"
+  },
+  {
+   "id": 98,
+   "date": "2025-04-13",
+   "key": "crdroid",
+   "name": "crDroid",
+   "build": "crDroid v11.4",
+   "android": 15,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@Saikrishna1504",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://saikrishna1504.github.io/roms/"
+    }
+   ],
+   "guide": "https://t.me/sai26918/399038",
+   "changelog": "https://raw.githubusercontent.com/Saikrishna1504/OTA/refs/heads/cr/changelog_duchamp.txt",
+   "screenshots": "https://t.me/sai_hub/269?single",
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/98"
+  },
+  {
+   "id": 97,
+   "date": "2025-04-07",
+   "key": "thepixelproject",
+   "name": "The Pixel Project",
+   "build": "The Pixel Project 2.0",
+   "android": 15,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@Luxured",
+   "downloads": [],
+   "guide": null,
+   "changelog": "https://github.com/The-Pixel-Project/TPP_Changelog",
+   "screenshots": "https://t.me/LuxuredAOSP/156",
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/97"
+  },
+  {
+   "id": 96,
+   "date": "2025-04-07",
+   "key": "evolutionx",
+   "name": "Evolution X",
+   "build": "EvolutionX v10.3.1",
+   "android": 15,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@magiiiie",
+   "downloads": [],
+   "guide": "https://t.me/sai26918/399038",
+   "changelog": null,
+   "screenshots": "https://evolution-x.org/",
+   "bugs": [
+    "Flickering bug in app ( FIX )",
+    "Flickering bug in game ( FIX )"
+   ],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/96"
+  },
+  {
+   "id": 95,
+   "date": "2025-03-31",
+   "key": "pirateos",
+   "name": "PirateOS",
+   "build": "PirateOS 2.0.110.0.VNNCNXM -MOD",
+   "android": 15,
+   "status": null,
+   "kind": "hyperos",
+   "maintainer": "@adarsh_8300u",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://sourceforge.net/projects/adarsh8300u/files/PirateOS_2.0.110.0.VNNCNXM_duchamp.zip/download"
+    }
+   ],
+   "guide": null,
+   "changelog": "https://t.me/hyperosandaospbyadarsh/84425",
+   "screenshots": "https://t.me/hyperosandaospbyadarsh/84015?single",
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/95"
+  },
+  {
+   "id": 93,
+   "date": "2025-03-23",
+   "key": "blackiron",
+   "name": "BlackIron",
+   "build": "BlackIron 5.5",
+   "android": 15,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@adarsh_8300u",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://sourceforge.net/projects/adarsh8300u/files/AOSP_Duchamp/BlackIron/Blackiron-5.5_duchamp-15-VANILLA-UNOFFICIAL.zip/download"
+    },
+    {
+     "label": "Mirror",
+     "href": "https://drive.google.com/uc?id=1t0fItDpZpe2XMlA3pOGME3U8_2cJ80Dz&export=download"
+    }
+   ],
+   "guide": "https://t.me/hyperosandaospbyadarsh/70951",
+   "changelog": null,
+   "screenshots": "https://t.me/hyperosandaospbyadarsh/71973",
+   "bugs": [
+    "Flickering bug in game, fix here",
+    "Flickering issue fix here"
+   ],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/93"
+  },
+  {
+   "id": 90,
+   "date": "2025-03-19",
+   "key": "derpfest",
+   "name": "DerpFest",
+   "build": "DerpFest 15.1",
+   "android": 15,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@jow4h",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://sourceforge.net/projects/jow4hbuilds/files/derp/DerpFest-15.1-Community-Stable-duchamp-20250318.zip/download"
+    }
+   ],
+   "guide": "https://t.me/jow4hlounge/3149",
+   "changelog": "https://raw.githubusercontent.com/jow4h/ota-updates/refs/heads/main/changelog_duchamp.txt",
+   "screenshots": "https://t.me/jow4hlounge/3159",
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/90"
+  },
+  {
+   "id": 86,
+   "date": "2025-03-10",
+   "key": "risingosrevived",
+   "name": "RisingOS Revived",
+   "build": "RisingOS Revived v6.2.1",
+   "android": 15,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@adarsh_8300u",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://sourceforge.net/projects/adarsh8300u/files/AOSP_Duchamp/RisingOS/RisingOS_Revived-6.2.1-VANILLA-duchamp.zip/download"
+    },
+    {
+     "label": "Mirror",
+     "href": "https://drive.google.com/uc?id=1SyGZUi0JRn550KyWlaFlznN6DcHQk6eH&export=download"
+    }
+   ],
+   "guide": "https://t.me/hyperosportdiscussion/56112",
+   "changelog": null,
+   "screenshots": "https://t.me/hyperosportdiscussion/58131",
+   "bugs": [
+    "Flickering bug in game, fix here",
+    "Flickering issue fix here"
+   ],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/86"
+  },
+  {
+   "id": 84,
+   "date": "2025-03-09",
+   "key": "evolutionx",
+   "name": "Evolution X",
+   "build": "EvolutionX v10.3",
+   "android": 15,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@magiiiie",
+   "downloads": [],
+   "guide": "https://t.me/sai26918/399038",
+   "changelog": null,
+   "screenshots": "https://evolution-x.org/",
+   "bugs": [
+    "Flickering bug in game ( FIX )"
+   ],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/84"
+  },
+  {
+   "id": 83,
+   "date": "2025-03-07",
+   "key": "mistos",
+   "name": "MistOS",
+   "build": "MistOS 3.3 Anvil",
+   "android": 15,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "AkariYO",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://sourceforge.net/projects/patatateam/files/MistOS/Duchamp/MistOS-3.3-Stable-UNOFFICIAL-20250307-GAPPS-duchamp.zip/download"
+    }
+   ],
+   "guide": "https://t.me/shadowsparkledevel/68",
+   "changelog": "https://telegra.ph/Changelog-Duchamp-03-07",
+   "screenshots": "https://t.me/shadowsparkledevel/85",
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/83"
+  },
+  {
+   "id": 82,
+   "date": "2025-03-07",
+   "key": "axionosduchamp",
+   "name": "AxionOS Duchamp",
+   "build": "AxionOS Duchamp",
+   "android": 15,
+   "status": "official",
+   "kind": "aosp",
+   "maintainer": "Zenin",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://sourceforge.net/projects/axionduchamp/files/axion-1.1-20250306-OFFICIAL-GMS-duchamp.zip/download"
+    }
+   ],
+   "guide": "https://t.me/zeninlounge/1380",
+   "changelog": "https://raw.githubusercontent.com/zenin1504/duchamp_changelog/main/duchamp.txt",
+   "screenshots": "https://t.me/zeninhub/216?single",
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/82"
+  },
+  {
+   "id": 81,
+   "date": "2025-02-24",
+   "key": "derpfest",
+   "name": "DerpFest",
+   "build": "DerpFest 15.1",
+   "android": 15,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@jow4h",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://sourceforge.net/projects/jow4hbuilds/files/derp/DerpFest-15.1-Unofficial-Stable-duchamp-20250224.zip/download"
+    }
+   ],
+   "guide": "https://t.me/jow4hlounge/3149",
+   "changelog": "https://telegra.ph/Derpfest-Changelog-02-24-2",
+   "screenshots": "https://t.me/jow4hlounge/3159",
+   "bugs": [
+    "Some games will have black screen flickering install this to fix"
+   ],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/81"
+  },
+  {
+   "id": 80,
+   "date": "2025-02-24",
+   "key": "pirateos",
+   "name": "PirateOS",
+   "build": "PirateOS 2.0.105.0.VNNCNXM -MOD",
+   "android": 15,
+   "status": null,
+   "kind": "hyperos",
+   "maintainer": "@adarsh_8300u",
+   "downloads": [
+    {
+     "label": "Mirror",
+     "href": "https://drive.google.com/uc?id=1_ivw0LlyNDSeywitH15MWLNX9DU0gfwf&export=download"
+    }
+   ],
+   "guide": null,
+   "changelog": "https://telegra.ph/PirateOS-201050VNNCNXM--Mod-Changelogs-02-24",
+   "screenshots": null,
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/80"
+  },
+  {
+   "id": 78,
+   "date": "2025-02-22",
+   "key": "voltageos",
+   "name": "VoltageOS",
+   "build": "VoltageOS v4.2",
+   "android": 15,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@Saikrishna1504",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://saikrishna1504.github.io/roms/"
+    }
+   ],
+   "guide": "https://t.me/sai26918/399038",
+   "changelog": "https://raw.githubusercontent.com/Saikrishna1504/OTA/refs/heads/15/changelog_duchamp.txt",
+   "screenshots": "https://t.me/sai_hub/258?single",
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/78"
+  },
+  {
+   "id": 77,
+   "date": "2025-02-22",
+   "key": "evolutionx",
+   "name": "Evolution X",
+   "build": "EvolutionX v10.3",
+   "android": 15,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@magiiiie",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://rom.magcloud.fr/Stable/EvolutionX/10.3/02-22-2025/"
+    }
+   ],
+   "guide": "https://t.me/sai26918/399038",
+   "changelog": null,
+   "screenshots": "https://evolution-x.org/",
+   "bugs": [
+    "Flickering bug ( FIX )"
+   ],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/77"
+  },
+  {
+   "id": 75,
+   "date": "2025-02-20",
+   "key": "crdroid",
+   "name": "crDroid",
+   "build": "crDroid v11.2",
+   "android": 15,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "@Saikrishna1504",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://saikrishna1504.github.io/roms/"
+    }
+   ],
+   "guide": "https://t.me/sai26918/399038",
+   "changelog": "https://raw.githubusercontent.com/Saikrishna1504/OTA/refs/heads/cr/changelog_duchamp.txt",
+   "screenshots": "https://t.me/sai_hub/262?single",
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/75"
+  },
+  {
+   "id": 74,
+   "date": "2025-02-19",
+   "key": "xiaomieumod",
+   "name": "Xiaomi EU Mod",
+   "build": "Xiaomi EU Mod",
+   "android": 15,
+   "status": null,
+   "kind": "hyperos",
+   "maintainer": "@RajaaPatel",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://pixeldrain.com/u/hKwiz7Ny"
+    }
+   ],
+   "guide": null,
+   "changelog": "https://telegra.ph/XiaomiEU-by-RajaaPatel-V201020VNLCNXM-02-17",
+   "screenshots": "https://t.me/rajaa_pocox6pro5g/6",
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/74"
+  },
+  {
+   "id": 73,
+   "date": "2025-02-18",
+   "key": "mistos",
+   "name": "MistOS",
+   "build": "MistOS 3.3 Anvil",
+   "android": 15,
+   "status": "unofficial",
+   "kind": "aosp",
+   "maintainer": "AkariYO",
+   "downloads": [
+    {
+     "label": "Download",
+     "href": "https://sourceforge.net/projects/patatateam/files/MistOS/Duchamp/MistOS-3.3-Stable-UNOFFICIAL-20250218-GAPPS-duchamp.zip/download"
+    }
+   ],
+   "guide": "https://t.me/shadowsparkledevel/68",
+   "changelog": "https://telegra.ph/Changelog-02-06-8",
+   "screenshots": "https://t.me/shadowsparkledevel/85",
+   "bugs": [],
+   "flash": null,
+   "eol": false,
+   "rooted": false,
+   "url": "https://t.me/DuchampUpdates/73"
   }
  ]
 }

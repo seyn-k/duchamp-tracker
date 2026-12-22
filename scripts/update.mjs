@@ -18,6 +18,7 @@
 //
 // Usage: node scripts/update.mjs            (Node 18+; no dependencies)
 
+import { CUSTOM, scrapeCustom } from './custom.mjs';
 import { writeFile, readFile, mkdir } from 'node:fs/promises';
 import crypto from 'node:crypto';
 import { dirname, join } from 'node:path';
@@ -492,13 +493,18 @@ const stop = name => e => {
 };
 
 // XiaomiFirmwareUpdater is an extra source: if it fails, its earlier entries are kept.
-const [telegram, latestOfficial, mukul] = await Promise.all([
+const [telegram, latestOfficial, mukul, custom] = await Promise.all([
   scrapeTelegram(previous.telegram || []).catch(stop('Telegram (@miui_download)')),
   fetchOfficial().catch(e => {
     console.warn(`XiaomiFirmwareUpdater fetch failed (${e.message}); keeping previous data`);
     return [];
   }),
   scrapeMukul(previous.mukul || []).catch(stop('Telegram (@tech_mukul)')),
+  // Community ROMs are a side list: a failure here must not hold back HyperOS news.
+  scrapeCustom(previous.custom || [], { get, parsePage, sleep, pages: previous.custom?.length ? 2 : 10 }).catch(e => {
+    console.warn(`Custom ROM channel failed (${e.message}); keeping previous list`);
+    return previous.custom || [];
+  }),
 ]);
 // Ask Xiaomi's server last, from versions every source agrees are public.
 const publicKnown = [
@@ -528,12 +534,14 @@ const data = {
     official: XFU_LATEST,
     stages: `https://t.me/${MUKUL}`,
     server: OTA_URL,
+    custom: `https://t.me/${CUSTOM}`,
   },
   telegram,
   official,
   mukul,
   server,
   probed,
+  custom,
 };
 
 await mkdir(dirname(OUT), { recursive: true });

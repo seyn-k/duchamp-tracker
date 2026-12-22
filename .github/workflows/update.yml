@@ -67,12 +67,12 @@ jobs:
         run: |
           url="https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}/data/builds.json"
           curl -fsS --max-time 30 "$url" -o "$RUNNER_TEMP/live.json" || exit 0
-          node -e "const fs=require('fs'),f='data/builds.json',l=JSON.parse(fs.readFileSync(process.argv[1])),c=JSON.parse(fs.readFileSync(f));if(l.generatedAt>c.generatedAt&&l.telegram?.length>=c.telegram.length){fs.copyFileSync(process.argv[1],f);console.log('Using live data from',l.generatedAt)}" "$RUNNER_TEMP/live.json"
+          node -e "const fs=require('fs'),f='data/builds.json',l=JSON.parse(fs.readFileSync(process.argv[1])),c=JSON.parse(fs.readFileSync(f));if(l.generatedAt>c.generatedAt&&l.telegram?.length>=c.telegram.length&&(l.custom||[]).length>=(c.custom||[]).length){fs.copyFileSync(process.argv[1],f);console.log('Using live data from',l.generatedAt)}" "$RUNNER_TEMP/live.json"
 
       - name: Prepare site
         run: |
           mkdir -p _site/data
-          cp index.html specs.html sw.js manifest.webmanifest _site/
+          cp index.html specs.html custom.html sw.js manifest.webmanifest _site/
           cp -r icons assets _site/
           cp data/builds.json _site/data/
           node scripts/feed.mjs data/builds.json _site/feed.xml

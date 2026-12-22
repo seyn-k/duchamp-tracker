@@ -313,7 +313,7 @@ footer{padding-bottom:96px}
 <nav id="nav" aria-label="Sections">
  <a class="logo" href="#top">duchamp</a>
  <button type="button" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
- <div class="links" id="menu"><a href="#check">Check</a><a href="#board">Regions</a><a href="#wait">Waits</a><a href="#log">Builds</a><a href="#official">ROMs</a><a href="specs.html">Specs</a></div>
+ <div class="links" id="menu"><a href="#check">Check</a><a href="#board">Regions</a><a href="#wait">Waits</a><a href="#log">Builds</a><a href="#official">ROMs</a><a href="custom.html">Custom ROMs</a><a href="specs.html">Specs</a></div>
 </nav>
 <header id="top" class="band">
  <div class="wrap">
@@ -894,6 +894,7 @@ async function start() {
   const render = (official, live) => {
     officialNow = official;
     serverNow = data.server || [];
+    customRoms = newestCustom(data.custom);
     stagesNow = buildStages(data.mukul || []);
     builds = group([...(data.telegram || []), ...official.map(fromOfficial), ...(data.mukul || []).flatMap(fromMukul), ...serverNow.map(fromServer), ...(data.probed || []).map(fromProbe)]);
     const sum = summary();
@@ -958,11 +959,15 @@ const findRegion = q => {
 };
 const findMethod = q => /\b(recovery|ota|zip)\b/.test(q) ? 'Recovery' : /\b(fastboot|tgz|mi ?flash|flash ?tool)\b/.test(q) ? 'Fastboot' : null;
 const regionChips = prefix => regionsKnown().map(r => `${prefix} ${r}`);
-const START_CHIPS = ['Is my phone up to date?', 'Global ROM download', 'Is HyperOS 4 out?', 'Any beta builds?', 'What is an internal build?', 'How do I flash a ROM?', 'Which region is my phone?'];
+const START_CHIPS = ['Is my phone up to date?', 'Global ROM download', 'Is HyperOS 4 out?', 'Any beta builds?', 'What is an internal build?', 'How do I flash a ROM?', 'Any custom ROMs?', 'Which region is my phone?'];
 let chatCtx = { pending: null };
 
 // A reply is a list of lines; a line is a list of pieces: text, {href, label} or {code}.
 const L = (...p) => p;
+// Newest build of each community ROM from the last year (full list: custom.html).
+let customRoms = [];
+const newestCustom = list => { const seen = new Set(); return (list || []).filter(b => Date.now() - Date.parse(b.date) < 365 * 864e5 && !seen.has(b.key) && seen.add(b.key)); };
+const customNamed = q => { const f = q.toLowerCase().replace(/[^a-z0-9]/g, ''); return customRoms.filter(b => f.includes(b.key)); };
 
 function newestOfficial(region, method) {
   const m = new Map();
@@ -1131,6 +1136,7 @@ function answer(raw) {
     : v ? 'version'
     : /^(hi|hello|hey|help|menu|start|yo)\b|what can you|how does this work/.test(q) ? 'hello'
     : /\b(thank|thanks|thx|ty)\b/.test(q) ? 'thanks'
+    : /\b(custom|aosp|gsi|unofficial rom)\b/.test(q) || customNamed(q).length ? 'custom'
     : /\b(md5|checksum|hash|verify|corrupt)/.test(q) ? 'md5'
     : /\b(flash|install|sideload|how to update|how do i update|unlock|bootloader|mi ?flash)\b/.test(q) ? 'flash'
     : /\b(downgrade|rollback|roll back|older version)\b/.test(q) ? 'downgrade'
@@ -1176,6 +1182,15 @@ function answer(raw) {
       if (!region) { chatCtx.pending = 'rom'; return { lines: [L('Which region is your phone? Pick one, or ask "Which region is my phone?".')], chips: regionsKnown() }; }
       return { lines: romReply(region, method), chips: ['How do I flash a ROM?', 'How do I check the MD5?'] };
     case 'status': return { lines: statusReply(region || (said === null && /\bmy\b/.test(q) ? saved : null)) };
+    case 'custom': {
+      const all = customRoms.filter(b => b.kind !== 'recovery'), named = customNamed(q);
+      return { lines: [
+        L(named.length ? 'Newest build posted by its maker:' : `${all.length} custom ROMs had a build in the last year. The newest:`),
+        ...(named.length ? named : all.slice(0, 5)).map(b => L(`${b.build} · Android ${b.android} · ${fmt(b.date)} · `, { href: b.url, label: 'post' })),
+        L('They are not from Xiaomi. You need an unlocked bootloader, and unlocking erases the phone.'),
+        L({ href: 'custom.html', label: 'All custom ROMs, downloads and guides' }),
+      ] };
+    }
     case 'specs': return { lines: [
       L('Both phones: Dimensity 8300-Ultra, 6.67″ 120 Hz AMOLED, 64 MP main camera with OIS, NFC, Bluetooth 5.4, Wi-Fi 6.'),
       L({ b: 'POCO X6 Pro: ' }, '5000 mAh, 67 W, up to 12 GB RAM and 512 GB.'),

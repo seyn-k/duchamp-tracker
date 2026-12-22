@@ -92,4 +92,6 @@ npx esbuild src/scene.js --bundle --minify --format=esm --legal-comments=eof --o
 
 ## Specs page
 
+`custom.html` lists community ROMs. `scripts/custom.mjs` reads them from the public channel [@duchampupdates](https://t.me/duchampupdates) on every run and stores them as `custom` in `data/builds.json`. If that channel cannot be read, the previous list stays and the rest of the update continues.
+
 `specs.html` compares the POCO X6 Pro 5G and Redmi K70E. The values are typed in by hand from Xiaomi's official spec pages and FAQ (linked in its footer); the update script does not touch them.
