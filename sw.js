@@ -1,8 +1,8 @@
 // Offline support for the installed app.
 // Network first for everything on this site, so a new deploy or new build data shows at once;
 // the cached copy is used only when the network fails (offline).
-const CACHE = 'duchamp-v1';
-const SHELL = ['./', 'index.html', 'data/builds.json', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
+const CACHE = 'duchamp-v2';
+const SHELL = ['./', 'index.html', 'data/builds.json', 'manifest.webmanifest', 'assets/scene.js', 'icons/icon-192.png', 'icons/icon-512.png'];
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 
 self.addEventListener('install', e => {

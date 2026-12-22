@@ -17,10 +17,10 @@
 /* All-black gothic theme in every viewer theme: near-black ground, bone text, one blood-red accent. */
 :root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#070607;--panel:#0e0c0d;--ink:#e9e3da;--mute:#8d857d;--rule:#262022;--line:#3a3134;--int:#cfc6bb;--rel:#c1121f}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px;background:var(--bg)}
+html{scroll-padding-top:64px;scroll-behavior:smooth;background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Cormorant Garamond",Garamond,Georgia,serif;line-height:1.02;margin:0;font-weight:700}
-h1{font-size:clamp(34px,5vw,58px);max-width:22ch;letter-spacing:-.01em}
+h1{font-size:clamp(36px,4.6vw,66px);max-width:18ch;letter-spacing:-.015em;text-wrap:balance;font-variant-numeric:lining-nums}
 h2{font-size:clamp(26px,3.2vw,36px)}
 ::selection{background:var(--rel);color:#fff}
 a{color:inherit;text-underline-offset:3px}
@@ -29,8 +29,36 @@ code{font:13px/1.4 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
 .wrap{max-width:1240px;margin-inline:auto}
 .scroll{overflow-x:auto}
 
+/* navigation */
+#nav{position:sticky;top:0;z-index:15;display:flex;align-items:center;gap:20px;height:56px;padding-left:max(5vw,16px,50vw - 620px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,50vw - 620px,env(safe-area-inset-right,0px));background:rgba(7,6,7,.94);border-bottom:1px solid var(--rule)}
+@supports(backdrop-filter:blur(1px)){#nav{background:rgba(7,6,7,.72);backdrop-filter:blur(14px)}}
+.logo{font:700 27px/1 UnifrakturCook,"Old English Text MT",serif;color:#e0303d;text-decoration:none}
+.links{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.links::-webkit-scrollbar{display:none}
+.links a{display:flex;align-items:center;min-height:44px;padding:0 12px;color:var(--mute);text-decoration:none;font-weight:500;font-size:15px;white-space:nowrap;box-shadow:inset 0 0 0 transparent}
+.links a:hover{color:var(--ink)}
+.links a[aria-current]{color:var(--ink);box-shadow:inset 0 -2px var(--rel)}
+
+/* header: text beside the 3D phone */
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:"intro stage" "figs stage";grid-template-rows:1fr auto;gap:0 clamp(20px,4vw,64px)}
+.intro{grid-area:intro;align-self:center}
+.stagebox{grid-area:stage}
+.hero .figs{grid-area:figs}
+.phonebox{position:relative;height:clamp(440px,66vh,680px);display:grid;place-items:center}
+#gl{position:absolute;inset:0;width:100%;height:100%;mask-image:linear-gradient(#000 82%,transparent);cursor:grab;touch-action:pan-y}
+#gl:active{cursor:grabbing}
+#gl[hidden]{display:none}
+/* Without WebGL the same display is shown flat. */
+#screen{position:absolute;inset:5% 0;margin:auto;height:90%;width:auto;border-radius:26px;border:7px solid #171314;outline:1px solid var(--line)}
+.phonebox.on #screen{display:none}
+.pick{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.pick button{min-height:44px;padding:0 13px;border:1px solid transparent;border-radius:22px;background:transparent;color:var(--mute);font:500 14px Inter,sans-serif;cursor:pointer}
+.pick button:hover{color:var(--ink)}
+.pick button[aria-pressed=true]{color:var(--ink);border-color:var(--rel);background:#1c0a0d}
+.cap{margin:6px auto 0;min-height:3.1em;text-align:center;font-size:14px;color:var(--mute);max-width:40ch;text-wrap:balance}
+
 /* top band */
-#top{background:radial-gradient(120% 90% at 85% 0%,#1d0a0d 0%,var(--bg) 60%);border-bottom:1px solid var(--rule)}
+#top{padding-top:clamp(20px,2.4vw,36px);background:radial-gradient(70% 60% at 78% 24%,#1f0a0e 0%,var(--bg) 100%);border-bottom:1px solid var(--rule)}
 .dev{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;font-weight:500;color:var(--mute);margin-bottom:22px}
 .dev b{font-family:UnifrakturCook,"Old English Text MT",serif;font-size:30px;font-weight:700;color:var(--rel);line-height:1}
 .lede{font-size:17px;max-width:62ch;margin:16px 0 0;color:var(--mute)}
@@ -75,12 +103,12 @@ code{font:13px/1.4 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
 
 /* board */
 #board{padding-top:clamp(28px,4vw,48px)}
-.boardin{background:var(--panel);color:var(--ink);border:1px solid var(--rule);border-radius:6px;padding:clamp(14px,2vw,24px)}
+.boardin{background:var(--panel);color:var(--ink);border:1px solid var(--rule);border-radius:16px;padding:clamp(14px,2vw,24px)}
 .bhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;align-items:end;margin-bottom:14px}
 .key{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
 .key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
 .ki{background:var(--int)}.kr{background:var(--rel)}
-.row{display:grid;grid-template-columns:92px minmax(0,1.1fr) minmax(0,1.1fr) minmax(0,2.4fr);gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--rule)}
+.row{display:grid;grid-template-columns:104px minmax(0,1.5fr) minmax(0,1.4fr) minmax(0,1.9fr);gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--rule)}
 .row.h{border-top:0;padding:0 0 6px;font-size:13px;color:var(--mute);font-weight:500}
 .rg{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:22px}
 .cell b{display:block;font:600 14px/1.3 ui-monospace,Consolas,monospace}
@@ -134,7 +162,7 @@ footer{border-top:1px solid var(--rule);font-size:14px;color:var(--mute)}
 footer p{max-width:80ch}
 #err{display:none;background:var(--rel);color:#fff;padding:12px 16px;border-radius:8px;margin-top:18px}
 /* up-to-date checker, saved region, patch level, install */
-.checkin{background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:clamp(16px,2.4vw,28px)}
+.checkin{background:var(--panel);border:1px solid var(--rule);border-radius:16px;padding:clamp(16px,2.4vw,28px)}
 #checkForm{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 10px}
 #myVer{flex:1 1 260px;font:600 16px ui-monospace,Consolas,monospace;min-height:48px;padding:0 14px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);text-transform:uppercase}
 #myVer::placeholder{color:#5d5650;text-transform:none}
@@ -243,17 +271,52 @@ footer{padding-bottom:96px}
  #ob td[colspan]{grid-column:1/-1}
  #chat{right:0;left:0;bottom:0;width:100%;height:min(88dvh,640px);border-radius:12px 12px 0 0;border-bottom:0;padding-bottom:env(safe-area-inset-bottom,0px)}
 }
-@media(prefers-reduced-motion:no-preference){.chips button,.more{transition:background .15s}}
+@media(max-width:860px){
+ .hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "stage" "figs"}
+ .phonebox{height:clamp(360px,54vh,460px)}
+}
+@media(max-width:600px){
+ #nav{height:52px;gap:10px;padding-inline:16px 0}
+ .logo{font-size:23px}
+ .links a{padding:0 9px;font-size:14px}
+ #top{padding-top:18px}
+ .stagebox{margin-top:8px}
+ .pick{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;margin-inline:-16px;padding-inline:16px;scrollbar-width:none}
+ .pick::-webkit-scrollbar{display:none}
+ .pick button{flex:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:no-preference){
+ .chips button,.more,.links a,.pick button{transition:background .15s,color .15s,border-color .15s}
+ /* Wait bars draw themselves as they scroll into view, where the browser supports it. */
+ @supports(animation-timeline:view()){
+  .wbar i{transform-origin:left;animation:grow linear both;animation-timeline:view();animation-range:entry 0% cover 28%}
+  @keyframes grow{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+ }
+}
 </style>
 </head>
 <body>
 
+<nav id="nav" aria-label="Sections">
+ <a class="logo" href="#top">duchamp</a>
+ <div class="links"><a href="#check">Check</a><a href="#board">Regions</a><a href="#wait">Waits</a><a href="#log">Builds</a><a href="#official">ROMs</a></div>
+</nav>
 <header id="top" class="band">
  <div class="wrap">
-  <div class="dev"><b>duchamp</b><span>POCO X6 Pro 5G · Redmi K70E</span><span id="fresh">Loading build data…</span><button type="button" id="installBtn" hidden>Install app</button></div>
+ <div class="hero">
+  <div class="intro">
+  <div class="dev"><span>POCO X6 Pro 5G · Redmi K70E</span><span id="fresh">Loading build data…</span><button type="button" id="installBtn" hidden>Install app</button></div>
   <h1 id="headline">HyperOS builds for duchamp</h1>
   <p class="lede" id="lede">Internal test builds detected on Xiaomi's update server, and public releases, for every duchamp region.</p>
+  </div>
+  <div class="stagebox">
+   <div class="phonebox" id="stage"><canvas id="gl" aria-hidden="true" hidden></canvas><canvas id="screen" width="720" height="1584" aria-hidden="true"></canvas></div>
+   <div class="pick" id="pick" role="group" aria-label="Region shown on the phone"></div>
+   <p class="cap" id="cap" aria-live="polite"></p>
+  </div>
   <div class="figs" id="figs"></div>
+ </div>
   <div id="health" role="status" hidden></div>
   <div class="news" id="newsBox" hidden><h2>What's new</h2><ul id="news"></ul></div>
   <div id="err" role="alert"></div>
@@ -506,6 +569,89 @@ function renderTop(sum, generatedAt) {
   renderHealth(generatedAt);
 }
 
+/* ---------- Phone in the header: a 2D canvas is its display; assets/scene.js shows it in 3D ---------- */
+let scene3d = null, phoneRegion = '', phoneSum = [];
+function drawScreen(s) {
+  const c = $('screen'), x = c.getContext('2d'), w = c.width, h = c.height, mid = w / 2;
+  const os = s.rel ? osOf(s.rel.version) : '–';
+  const text = (t, y, font, color, max = w - 90) => { x.font = font; x.fillStyle = color; x.fillText(t, mid, y, max); };
+  const serif = '"Cormorant Garamond",Garamond,Georgia,serif', sans = 'Inter,system-ui,sans-serif', mono = 'ui-monospace,Consolas,monospace';
+  x.fillStyle = '#070506'; x.fillRect(0, 0, w, h);
+  const g = x.createRadialGradient(mid, h * .43, 20, mid, h * .43, h * .5);
+  g.addColorStop(0, '#5e0b14'); g.addColorStop(.55, '#1f070a'); g.addColorStop(1, '#070506');
+  x.fillStyle = g; x.fillRect(0, 0, w, h);
+  x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+  x.fillStyle = '#000'; x.beginPath(); x.arc(mid, 52, 17, 0, 7); x.fill();
+  text(s.r, 225, `700 118px ${serif}`, '#e9e3da');
+  text('HyperOS', 400, `500 62px ${sans}`, '#cfc6bb');
+  // The serif's figures hang below the line: size and place the number by its real shape.
+  x.font = `700 600px ${serif}`;
+  let m = x.measureText(os), k = Math.min(440 / (m.actualBoundingBoxAscent + m.actualBoundingBoxDescent), (w - 160) / m.width);
+  x.font = `700 ${Math.round(600 * k)}px ${serif}`;
+  x.fillStyle = '#e9e3da'; x.fillText(os, mid, 900 - m.actualBoundingBoxDescent * k);
+  const now = offeredTo(s.r);
+  const all = s.rel && now && now.version === s.rel.version;
+  const next = s.pilot ? ['Mi Pilot testers have', s.pilot.version] : s.ready ? ['Ready, not rolling out', s.ready.version] : s.int && (!s.rel || cmpKey(VKEY(s.int.version), VKEY(s.rel.version)) > 0) ? ['Internal testing', s.int.version] : null;
+  if (s.rel) {
+    text(s.rel.version, 1010, `600 50px ${mono}`, '#e9e3da');
+    text(!now ? 'Public release' : all ? 'On every phone' : 'Rolling out in stages', 1090, `500 48px ${sans}`, '#ff5a63');
+  }
+  if (next) {
+    x.fillStyle = '#4a2a2f'; x.fillRect(mid - 60, 1180, 120, 2);
+    text(next[0], 1290, `500 42px ${sans}`, '#a89f96');
+    text(next[1], 1360, `600 42px ${mono}`, '#cfc6bb');
+  }
+  x.fillStyle = '#e9e3da'; x.fillRect(mid - 110, h - 40, 220, 7);
+  $('cap').textContent = s.rel
+    ? `${s.r}: ${s.rel.version}, public since ${fmt(s.rel.publicDate || s.rel.date)}${!now ? '' : all ? ', on every phone' : ', still rolling out in stages'}.${next ? ` ${next[0]}: ${next[1]}.` : ''}`
+    : `${s.r}: no public release tracked yet.`;
+}
+function showOnPhone(region, turn) {
+  const s = phoneSum.find(s => s.r === region);
+  if (!s) return;
+  phoneRegion = region;
+  drawScreen(s);
+  document.querySelectorAll('#pick button').forEach(b => b.setAttribute('aria-pressed', b.dataset.r === region));
+  scene3d?.refresh(turn);
+}
+function renderPhone(sum) {
+  phoneSum = sum;
+  $('pick').innerHTML = sum.map(s => `<button type="button" data-r="${esc(s.r)}" aria-pressed="false">${esc(s.r)}</button>`).join('');
+  // Start on the visitor's region, else on the region with the newest public release.
+  const newest = builds.find(b => b.type === 'release');
+  showOnPhone([phoneRegion, myRegion(), newest?.region].find(r => sum.some(s => s.r === r)) || sum[0]?.r, false);
+}
+$('pick').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (b && b.dataset.r !== phoneRegion) showOnPhone(b.dataset.r, true);
+});
+async function start3d() {
+  try {
+    await Promise.all(['700 118px "Cormorant Garamond"', '700 190px UnifrakturCook', '500 48px Inter'].map(f => document.fonts.load(f))).catch(() => {});
+    showOnPhone(phoneRegion, false);
+    if (navigator.connection?.saveData || !document.createElement('canvas').getContext('webgl2')) return;
+    const { start } = await import('./assets/scene.js');
+    const flat = () => { scene3d = null; $('gl').hidden = true; $('stage').classList.remove('on'); };
+    $('gl').hidden = false;
+    try {
+      scene3d = start({ stage: $('stage'), canvas: $('gl'), screenCanvas: $('screen'), reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches, onLost: flat });
+      $('stage').classList.add('on');
+    } catch (e) { flat(); throw e; }
+  } catch (e) { console.warn('3D phone not available, showing it flat:', e.message); }
+}
+
+/* ---------- Navigation: mark the section on screen ---------- */
+{
+  const links = [...document.querySelectorAll('.links a')];
+  const seen = new IntersectionObserver(es => {
+    for (const e of es) {
+      const a = links.find(l => l.hash === '#' + e.target.id);
+      if (e.isIntersecting) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    }
+  }, { rootMargin: '-45% 0px -54% 0px' });
+  links.forEach(l => seen.observe(document.querySelector(l.hash)));
+}
+
 /* ---------- Rollout stages: first date of each stage per build ---------- */
 let stagesNow = [];
 const daysBetween = (a, b) => Math.round((day(b) - day(a)) / 864e5);
@@ -732,6 +878,7 @@ async function start() {
     builds = group([...(data.telegram || []), ...official.map(fromOfficial), ...(data.mukul || []).flatMap(fromMukul), ...serverNow.map(fromServer), ...(data.probed || []).map(fromProbe)]);
     const sum = summary();
     renderTop(sum, data.generatedAt);
+    renderPhone(sum);
     renderBoard(sum);
     renderWaits(sum);
     renderNews(data);
@@ -753,6 +900,7 @@ async function start() {
   };
   const stored = data.official || [];
   render(stored, false);
+  start3d();
   setInterval(() => renderHealth(data.generatedAt), 60000);
   // Official ROMs can also refresh live where the host allows it (GitHub raw sends CORS headers).
   try {
@@ -1124,12 +1272,12 @@ function showCheck(raw, save) {
   $('checkOut').replaceChildren(box);
   if (save && r.region) {
     store.set('version', raw.trim().toUpperCase());
-    if (r.region !== myRegion()) { store.set('region', r.region); $('myRegion').value = r.region; renderBoard(summary()); }
+    if (r.region !== myRegion()) { store.set('region', r.region); $('myRegion').value = r.region; renderBoard(summary()); showOnPhone(r.region, false); }
   }
 }
 
 $('checkForm').addEventListener('submit', e => { e.preventDefault(); if ($('myVer').value.trim() && builds.length) showCheck($('myVer').value, true); });
-$('myRegion').addEventListener('change', () => { store.set('region', $('myRegion').value); renderBoard(summary()); });
+$('myRegion').addEventListener('change', () => { store.set('region', $('myRegion').value); renderBoard(summary()); showOnPhone(myRegion(), false); });
 
 /* ---------- Installable app ---------- */
 let installEvt = null;

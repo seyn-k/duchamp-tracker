@@ -80,3 +80,12 @@ Then open http://127.0.0.1:8765/.
 - `scripts/update.mjs`: data collector
 
 Not affiliated with Xiaomi or POCO.
+
+## 3D phone
+
+The header shows a Three.js phone whose display is the page's own 2D canvas (`#screen`). Without WebGL, or with data saver on, that canvas is shown flat. The source is `src/scene.js`; the site serves the built `assets/scene.js`. After changing the source, rebuild it:
+
+```
+npm install --no-save three@0.188.0 esbuild
+npx esbuild src/scene.js --bundle --minify --format=esm --legal-comments=eof --outfile=assets/scene.js
+```
