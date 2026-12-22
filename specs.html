@@ -7,7 +7,7 @@
 <meta name="description" content="Full specifications of the POCO X6 Pro 5G and the Redmi K70E (codename duchamp), side by side, from Xiaomi's official pages.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=UnifrakturCook:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Cinzel:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#070607">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
@@ -25,7 +25,7 @@ a{color:inherit;text-underline-offset:3px}
 :focus-visible{outline:3px solid var(--rel);outline-offset:2px}
 
 #nav{position:sticky;top:0;z-index:15;display:flex;align-items:center;gap:20px;height:56px;padding-inline:var(--pad);background:var(--bg);border-bottom:1px solid var(--rule)}
-.logo{font:700 27px/1 UnifrakturCook,"Old English Text MT",serif;color:#e0303d;text-decoration:none}
+.logo{font:700 20px/1 Cinzel,Georgia,serif;letter-spacing:.14em;text-transform:uppercase;color:#e0303d;text-decoration:none}
 .links{display:flex;gap:4px;margin-left:auto}
 .links a{display:flex;align-items:center;min-height:44px;padding:0 12px;color:var(--mute);text-decoration:none;font-weight:500;font-size:15px}
 .links a:hover{color:var(--ink)}
@@ -327,7 +327,7 @@ function drawScreen() {
   x.fillStyle = g; x.fillRect(0, 0, w, h);
   x.textAlign = 'center';
   x.fillStyle = '#000'; x.beginPath(); x.arc(mid, 52, 17, 0, 7); x.fill();
-  text('duchamp', 300, '700 130px UnifrakturCook,serif', '#e0303d');
+  text('DUCHAMP', 300, '700 100px Cinzel,serif', '#e0303d');
   [['6.67″', '2712 × 1220'], ['8300-Ultra', 'Dimensity, 4 nm'], ['64 MP', 'OIS main camera'], ['16 MP', 'Front camera']].forEach(([a, b], i) => {
     text(a, 540 + i * 235, `700 108px ${serif}`, '#e9e3da');
     text(b, 605 + i * 235, `500 42px ${sans}`, '#a89f96');
@@ -337,7 +337,7 @@ function drawScreen() {
 drawScreen();
 (async () => {
   try {
-    await Promise.all(['700 108px "Cormorant Garamond"', '700 130px UnifrakturCook', '500 42px Inter'].map(f => document.fonts.load(f))).catch(() => {});
+    await Promise.all(['700 108px "Cormorant Garamond"', '700 100px Cinzel', '500 42px Inter'].map(f => document.fonts.load(f))).catch(() => {});
     drawScreen();
     if (navigator.connection?.saveData || !document.createElement('canvas').getContext('webgl2')) return;
     const { start } = await import('./assets/scene.js');

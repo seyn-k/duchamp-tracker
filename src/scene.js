@@ -84,9 +84,9 @@ function buildPhone(screenCanvas, maxAniso) {
   const c = document.createElement('canvas');
   c.width = 1024; c.height = 256;
   const x = c.getContext('2d');
-  x.font = '700 190px UnifrakturCook, "Old English Text MT", serif';
+  x.font = '700 150px Cinzel, Georgia, serif';
   x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#c1121f';
-  x.fillText('duchamp', 512, 128);
+  x.fillText('DUCHAMP', 512, 128);
   const mt = new CanvasTexture(c);
   mt.colorSpace = SRGBColorSpace;
   const mark = new Mesh(new PlaneGeometry(5.4, 1.35), new MeshBasicMaterial({ map: mt, transparent: true, toneMapped: false }));

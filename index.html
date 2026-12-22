@@ -7,7 +7,7 @@
 <meta name="claude:search" content="An update tracker for the POCO X6 Pro 5G and Redmi K70E (codename duchamp) that lists HyperOS internal test builds detected on Xiaomi's servers, stable builds that are ready, Mi Pilot (beta tester) rollouts and public releases per region. A black, gothic-styled status board shows each region's current release, latest internal build and a timeline of recent builds, above a searchable build log and a table of official ROM downloads. A help chat answers questions about ROM links, update status, changelogs and flashing, and a checker tells visitors whether their phone's version is the newest for its region, with security patch levels per region. Installable as an app, with an RSS feed of new builds. Also called a firmware tracker, OTA tracker or HyperOS beta tracker.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=UnifrakturCook:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Cinzel:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#070607">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
@@ -32,7 +32,7 @@ code{font:13px/1.4 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
 /* navigation */
 #nav{position:sticky;top:0;z-index:15;display:flex;align-items:center;gap:20px;height:56px;padding-left:max(5vw,16px,50vw - 620px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,50vw - 620px,env(safe-area-inset-right,0px));background:rgba(7,6,7,.94);border-bottom:1px solid var(--rule)}
 @supports(backdrop-filter:blur(1px)){#nav{background:rgba(7,6,7,.72);backdrop-filter:blur(14px)}}
-.logo{font:700 27px/1 UnifrakturCook,"Old English Text MT",serif;color:#e0303d;text-decoration:none}
+.logo{font:700 20px/1 Cinzel,Georgia,serif;letter-spacing:.14em;text-transform:uppercase;color:#e0303d;text-decoration:none}
 .links{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
 .links::-webkit-scrollbar{display:none}
 .links a{display:flex;align-items:center;min-height:44px;padding:0 12px;color:var(--mute);text-decoration:none;font-weight:500;font-size:15px;white-space:nowrap;box-shadow:inset 0 0 0 transparent}
@@ -61,7 +61,7 @@ code{font:13px/1.4 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
 /* top band */
 #top{padding-top:clamp(20px,2.4vw,36px);background:radial-gradient(70% 60% at 78% 24%,#1f0a0e 0%,var(--bg) 100%);border-bottom:1px solid var(--rule)}
 .dev{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;font-weight:500;color:var(--mute);margin-bottom:22px}
-.dev b{font-family:UnifrakturCook,"Old English Text MT",serif;font-size:30px;font-weight:700;color:var(--rel);line-height:1}
+.dev b{font-family:Cinzel,Georgia,serif;letter-spacing:.12em;text-transform:uppercase;font-size:23px;font-weight:700;color:var(--rel);line-height:1}
 .lede{font-size:17px;max-width:62ch;margin:16px 0 0;color:var(--mute)}
 .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:2px;margin-top:30px;border-top:1px solid var(--rel)}
 .figs div{padding:14px 16px 4px 0}
@@ -640,7 +640,7 @@ $('pick').addEventListener('click', e => {
 });
 async function start3d() {
   try {
-    await Promise.all(['700 118px "Cormorant Garamond"', '700 190px UnifrakturCook', '500 48px Inter'].map(f => document.fonts.load(f))).catch(() => {});
+    await Promise.all(['700 118px "Cormorant Garamond"', '700 150px Cinzel', '500 48px Inter'].map(f => document.fonts.load(f))).catch(() => {});
     showOnPhone(phoneRegion, false);
     if (navigator.connection?.saveData || !document.createElement('canvas').getContext('webgl2')) return;
     const { start } = await import('./assets/scene.js');
