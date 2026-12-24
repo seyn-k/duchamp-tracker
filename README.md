@@ -4,7 +4,7 @@ Tracks HyperOS builds for **duchamp** (POCO X6 Pro 5G / Redmi K70E): internal te
 
 **Live site:** https://seyn-k.github.io/duchamp-tracker/
 
-The [Update data and deploy](.github/workflows/update.yml) workflow runs every 3 hours. It collects new builds, commits `data/builds.json` only when a build was added or changed, and redeploys the site to GitHub Pages. Start it by hand from the Actions tab with "Run workflow". GitHub pauses scheduled workflows after 60 days without repository activity; if that happens, re-enable it in the Actions tab.
+The [Update data and deploy](.github/workflows/update.yml) workflow is scheduled every hour. GitHub skips or delays some scheduled runs when it is busy, so gaps of 2 to 3 hours can still happen. It collects new builds, commits `data/builds.json` only when a build was added or changed, and redeploys the site to GitHub Pages. Start it by hand from the Actions tab with "Run workflow". GitHub pauses scheduled workflows after 60 days without repository activity; if that happens, re-enable it in the Actions tab.
 
 ## Features
 

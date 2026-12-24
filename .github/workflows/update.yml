@@ -2,8 +2,10 @@ name: Update data and deploy
 
 on:
   schedule:
-    # Every 3 hours, at minute 17 (GitHub delays runs at :00 most).
-    - cron: '17 */3 * * *'
+    # Every hour, at minute 43 (GitHub delays runs at :00 most).
+    # GitHub skips many scheduled runs under load: with a 3-hour schedule
+    # only about one run in three happened, so checks were 6-9 hours apart.
+    - cron: '43 * * * *'
   workflow_dispatch:
   push:
     branches: [main]
