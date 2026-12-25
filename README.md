@@ -4,7 +4,17 @@ Tracks HyperOS builds for **duchamp** (POCO X6 Pro 5G / Redmi K70E): internal te
 
 **Live site:** https://seyn-k.github.io/duchamp-tracker/
 
-The [Update data and deploy](.github/workflows/update.yml) workflow is scheduled every hour. GitHub skips or delays some scheduled runs when it is busy, so gaps of 2 to 3 hours can still happen. It collects new builds, commits `data/builds.json` only when a build was added or changed, and redeploys the site to GitHub Pages. Start it by hand from the Actions tab with "Run workflow". GitHub pauses scheduled workflows after 60 days without repository activity; if that happens, re-enable it in the Actions tab.
+The [Update data and deploy](.github/workflows/update.yml) workflow is scheduled every hour. GitHub skips or delays some scheduled runs when it is busy, so gaps of 2 to 3 hours can still happen. In practice it ran only about 3 times a day, so an outside timer also starts the workflow every hour.
+
+### Outside timer
+
+A [cron-job.org](https://cron-job.org) job sends this request every hour:
+
+- `POST https://api.github.com/repos/seyn-k/duchamp-tracker/actions/workflows/update.yml/dispatches`
+- Headers: `Accept: application/vnd.github+json`, `Authorization: Bearer <token>`, `X-GitHub-Api-Version: 2022-11-28`, `Content-Type: application/json`
+- Body: `{"ref":"main"}`. GitHub answers `204 No Content` when it works.
+
+The token is a fine-grained personal access token limited to this repository, with only the **Actions: Read and write** permission. It can start and cancel workflow runs here and nothing else. When it expires, the timer gets `401` and the site falls back to GitHub's own schedule: create a new token and paste it into the cron-job.org job. The workflow's concurrency setting queues overlapping runs, so a timer run and a scheduled run never clash. It collects new builds, commits `data/builds.json` only when a build was added or changed, and redeploys the site to GitHub Pages. Start it by hand from the Actions tab with "Run workflow". GitHub pauses scheduled workflows after 60 days without repository activity; if that happens, re-enable it in the Actions tab.
 
 ## Features
 
