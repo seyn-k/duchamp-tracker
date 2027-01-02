@@ -1,0 +1,61 @@
+@import "tailwindcss" source("./");
+
+@theme {
+  --font-sans: "Geist", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, Consolas, monospace;
+  --color-paper: #f5f4f0;
+  --color-ink: #171717;
+  /* The brief's #777777 is about 4.1:1 on the paper colour; small text needs 4.5:1. */
+  --color-mute: #6b6b6b;
+  --color-line: #e5e5e2;
+  --color-accent: #ff5a1f;
+  --color-graphite: #343434;
+  --color-bone: #b9b3a6;
+}
+
+@layer base {
+  html { scroll-padding-top: 5rem; background: var(--color-paper); }
+  body { @apply bg-paper text-ink font-sans antialiased; }
+  button, select { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--color-ink); outline-offset: 3px; }
+  .on-dark :focus-visible { outline-color: #fff; }
+}
+
+@utility label { @apply font-mono text-xs uppercase tracking-wide; }
+@utility wrap { @apply mx-auto w-full max-w-[80rem] px-5 sm:px-8; }
+@utility display { @apply font-semibold tracking-[-0.045em] leading-[0.98] text-balance; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  @supports (animation-timeline: view()) {
+    .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
+  }
+  .swap { animation: rise .45s cubic-bezier(.2, .7, .2, 1) both; }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(20px); } }
+
+/* Device showcase. Sizes are in em so the whole phone scales with its font-size. */
+.stage { perspective: 1400px; }
+.phone { width: 15em; aspect-ratio: 743 / 1605; border-radius: 2.1em; transform-style: preserve-3d; }
+.phone-front {
+  padding: .5em;
+  background: #0b0b0b;
+  border: .16em solid #55524e;
+  transform: rotateY(-16deg) rotateX(4deg);
+  box-shadow: .12em 0 0 #8d8983, .3em .04em 0 #4a4743, .45em .06em 0 #2a2826, 2.2em 3em 4em -1em rgb(40 30 20 / .42), .8em 1em 1.6em rgb(40 30 20 / .2);
+}
+.phone-back {
+  background: linear-gradient(115deg, #4b4a48, #2c2b2a 45%, #1d1d1c);
+  border: .16em solid #6b6863;
+  transform: rotateY(20deg) rotateX(4deg);
+  box-shadow: -.2em .04em 0 #85817a, -1em 2.6em 3.4em -.8em rgb(40 30 20 / .4);
+}
+.screen {
+  border-radius: 1.55em;
+  background: radial-gradient(120% 60% at 80% 100%, #ff5a1f, #d9420d 32%, #4a1a09 62%, #141110 88%);
+}
+.screen::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit;
+  background: linear-gradient(112deg, rgb(255 255 255 / .13), transparent 34%);
+}
+.lens { border-radius: 50%; background: radial-gradient(circle at 38% 34%, #4f5b66 0 6%, #14181c 22%, #050505 60%); border: .16em solid #7b7771; }

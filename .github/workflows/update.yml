@@ -76,6 +76,7 @@ jobs:
           mkdir -p _site/data
           cp index.html specs.html custom.html sw.js manifest.webmanifest _site/
           cp -r icons assets _site/
+          cp -r v2/dist _site/v2
           cp data/builds.json _site/data/
           node scripts/feed.mjs data/builds.json _site/feed.xml
 

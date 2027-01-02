@@ -4,11 +4,11 @@ Tracks HyperOS builds for **duchamp** (POCO X6 Pro 5G / Redmi K70E): internal te
 
 **Live site:** https://seyn-k.github.io/duchamp-tracker/
 
-The [Update data and deploy](.github/workflows/update.yml) workflow is scheduled every hour. GitHub skips or delays some scheduled runs when it is busy, so gaps of 2 to 3 hours can still happen. In practice it ran only about 3 times a day, so an outside timer also starts the workflow every hour.
+The [Update data and deploy](.github/workflows/update.yml) workflow is scheduled every hour. GitHub skips or delays some scheduled runs when it is busy, so gaps of 2 to 3 hours can still happen. In practice it ran only about 3 times a day, so an outside timer also starts the workflow about every 15 minutes.
 
 ### Outside timer
 
-A [cron-job.org](https://cron-job.org) job sends this request every hour:
+A [cron-job.org](https://cron-job.org) job sends this request about every 15 minutes:
 
 - `POST https://api.github.com/repos/seyn-k/duchamp-tracker/actions/workflows/update.yml/dispatches`
 - Headers: `Accept: application/vnd.github+json`, `Authorization: Bearer <token>`, `X-GitHub-Api-Version: 2022-11-28`, `Content-Type: application/json`
@@ -99,6 +99,21 @@ The header shows a Three.js phone whose display is the page's own 2D canvas (`#s
 npm install --no-save three@0.188.0 esbuild
 npx esbuild src/scene.js --bundle --minify --format=esm --legal-comments=eof --outfile=assets/scene.js
 ```
+
+## Version 2
+
+`v2/` is a redesign in React and Tailwind, published at [/v2/](https://seyn-k.github.io/duchamp-tracker/v2/) next to the first version. It reads the same `data/builds.json`, so it needs no data of its own. The rules in `v2/src/lib/builds.js` copy those in `index.html`; change both together.
+
+The workflow publishes the built files in `v2/dist`, which are committed. After changing the source, test and rebuild them:
+
+```
+cd v2
+npm ci
+npm test
+npm run build
+```
+
+`npm run dev` starts it locally.
 
 ## Specs page
 
